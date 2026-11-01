@@ -88,8 +88,9 @@ var player_starting_position: Vector2
 var isSlowMotion: bool = false
 var deltaTimeScale: float = 1.0
 var input_dir: Vector2
-var input_dir_normal: Vector2
-const state_machine_layer_1: String = "base"
+var input_run: bool
+var anim_dir: Vector2
+const state_machine_layer_1: String = "base_StateMachine/"
 #-------------------------------------------------------------------------------
 const damage_scaling: float = 100
 const armor_scaling: float = 100
@@ -544,6 +545,10 @@ func _ready() -> void:
 	NormalMotion()
 	Create_EnemyBullets_Disabled(2000)
 	#B_Dialogue_Test()
+	#-------------------------------------------------------------------------------
+	for _i in ally_character_party.size():
+		Player_Anim_Walk_1(ally_character_party[_i], Vector2(0,1))
+	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
 func _physics_process(_delta: float) -> void:
 	tween_Array = get_tree().get_processed_tweens()
@@ -565,6 +570,7 @@ func _physics_process(_delta: float) -> void:
 				#-------------------------------------------------------------------------------
 			#-------------------------------------------------------------------------------
 			Player_Movement()
+			#Party_Follow_2()
 		#-------------------------------------------------------------------------------
 		GAME_STATE.IN_BATTLE:
 			Hitbox_Movement()
@@ -584,66 +590,168 @@ func _exit_tree() -> void:
 #region PLAYER FUNCTIONS
 #-------------------------------------------------------------------------------
 func Player_Movement():
-	var _run_flag: bool = Input.is_action_pressed("Input_Run")
+	input_run = Input.is_action_pressed("Input_Run")
 	input_dir = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	#-------------------------------------------------------------------------------
-	if(input_dir.length() > 0.5):
-		#-------------------------------------------------------------------------------
-		if(_run_flag):
-			Set_Dir_Anim_Move(ally_character_party[0], 2.0, 250)
-		#-------------------------------------------------------------------------------
+	#--------------------------------------------------------------------------
+	if(ally_character_party[0].is_moving):
+		#--------------------------------------------------------------------------
+		if(input_dir.length() < 0.5):
+			ally_character_party[0].is_moving = false
+			ally_character_party[0].is_running = false
+			Player_Anim_Idle_1(ally_character_party[0], anim_dir)
+			return
+		#--------------------------------------------------------------------------
+		var _new_velocity: Vector2 = input_dir.normalized()
+		anim_dir = Get_Anim_Dir(_new_velocity)
+		#--------------------------------------------------------------------------
+		if(ally_character_party[0].is_running):
+			_new_velocity *= 250
+			player_characterbody2d.velocity = _new_velocity
+			player_characterbody2d.move_and_slide()
+			Player_Anim_Run_0(ally_character_party[0], anim_dir)
+			#--------------------------------------------------------------------------
+			if(!input_run):
+				ally_character_party[0].is_running = false
+				Player_Anim_Walk_1(ally_character_party[0], anim_dir)
+				return
+			#--------------------------------------------------------------------------
+		#--------------------------------------------------------------------------
 		else:
-			Set_Dir_Anim_Move(ally_character_party[0], 1.0, 100)
-		#-------------------------------------------------------------------------------
+			_new_velocity *= 100
+			player_characterbody2d.velocity = _new_velocity
+			player_characterbody2d.move_and_slide()
+			Player_Anim_Walk_0(ally_character_party[0], anim_dir)
+			#--------------------------------------------------------------------------
+			if(input_run):
+				ally_character_party[0].is_running = true
+				Player_Anim_Run_1(ally_character_party[0], anim_dir)
+				return
+			#--------------------------------------------------------------------------
+		#--------------------------------------------------------------------------
 	#-------------------------------------------------------------------------------
 	else:
-		Set_Character_Anim_Idle(ally_character_party[0])
+		player_characterbody2d.velocity = Vector2.ZERO
+		player_characterbody2d.move_and_slide()
+		#--------------------------------------------------------------------------
+		if(input_dir.length() > 0.5):
+			var _new_velocity: Vector2 = input_dir
+			_new_velocity.normalized()
+			anim_dir = Get_Anim_Dir(_new_velocity)
+			ally_character_party[0].is_moving = true
+			#--------------------------------------------------------------------------
+			if(input_run):
+				ally_character_party[0].is_running = true
+				Player_Anim_Run_1(ally_character_party[0], anim_dir)
+			#--------------------------------------------------------------------------
+			else:
+				ally_character_party[0].is_running = false
+				Player_Anim_Walk_1(ally_character_party[0], anim_dir)
+			#--------------------------------------------------------------------------
+		#--------------------------------------------------------------------------
 	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
-func Player_Movement_2():
-	var _run_flag: bool = Input.is_action_pressed("Input_Run")
-	input_dir = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	#-------------------------------------------------------------------------------
-	if(input_dir.length() > 0.5):
-		#-------------------------------------------------------------------------------
-		if(_run_flag):
-			Set_Dir_Anim_Move(ally_character_party[0], 2.0, 250)
-		#-------------------------------------------------------------------------------
-		else:
-			Set_Dir_Anim_Move(ally_character_party[0], 1.0, 100)
-		#-------------------------------------------------------------------------------
-	#-------------------------------------------------------------------------------
-	else:
-		Set_Character_Anim_Idle(ally_character_party[0])
-	#-------------------------------------------------------------------------------
-#-------------------------------------------------------------------------------
-func Set_Character_Anim_Idle(_character_node:Character_Node):
-	AnimationTree_BlendSpace2D_Set(_character_node.animation_tree, _character_node.locomotion, _character_node.input_anim_idle)
-#-------------------------------------------------------------------------------
-func Set_Dir_Anim_Move(_character_node:Character_Node, _f:float, _velocity:float):
+func Get_Anim_Dir(_input_dir: Vector2) -> Vector2:
 	var _dead_zone: float = 0.2
+	var _v2: Vector2
 	#-------------------------------------------------------------------------------
-	if(input_dir.y < -_dead_zone):
-		_character_node.input_anim_move = Vector2(0, -_f)
-		_character_node.input_anim_idle = Vector2(0, -0.5)
+	if(_input_dir.y < -_dead_zone):
+		_v2 = Vector2(0, -1)
 	#-------------------------------------------------------------------------------
-	elif(input_dir.y > _dead_zone):
-		_character_node.input_anim_move = Vector2(0, _f)
-		_character_node.input_anim_idle = Vector2(0, 0.5)
+	elif(_input_dir.y > _dead_zone):
+		_v2 = Vector2(0, 1)
 	#-------------------------------------------------------------------------------
-	elif(input_dir.x < -_dead_zone):
-		_character_node.input_anim_move = Vector2(-_f, 0)
-		_character_node.input_anim_idle = Vector2(-0.5, 0)
+	elif(_input_dir.x < -_dead_zone):
+		_v2 = Vector2(-1, 0)
 	#-------------------------------------------------------------------------------
-	elif(input_dir.x > _dead_zone):
-		_character_node.input_anim_move = Vector2(_f, 0)
-		_character_node.input_anim_idle = Vector2(0.5, 0)
+	elif(_input_dir.x > _dead_zone):
+		_v2 = Vector2(1, 0)
 	#-------------------------------------------------------------------------------
-	AnimationTree_BlendSpace2D_Set(ally_character_party[0].animation_tree, ally_character_party[0].locomotion, _character_node.input_anim_move)
-	input_dir.normalized()
-	var _new_velocity: Vector2 = input_dir * _velocity
-	player_characterbody2d.velocity = _new_velocity
-	player_characterbody2d.move_and_slide()
+	return _v2
+#-------------------------------------------------------------------------------
+func Player_Anim_Idle_1(_character_node:Character_Node, _v2:Vector2):
+	AnimationTree_StateMachine_Set(_character_node.animation_tree, "base_StateMachine/", "Idle")
+	Player_Anim_Idle_0(_character_node, _v2)
+#-------------------------------------------------------------------------------
+func Player_Anim_Idle_0(_character_node:Character_Node, _v2:Vector2):
+	AnimationTree_BlendSpace2D_Set(_character_node.animation_tree, "base_StateMachine/Idle/", _v2)
+#-------------------------------------------------------------------------------
+func Player_Anim_Walk_1(_character_node:Character_Node, _v2:Vector2):
+	AnimationTree_StateMachine_Set(_character_node.animation_tree, "base_StateMachine/", "Walk")
+	Player_Anim_Walk_0(_character_node, _v2)
+#-------------------------------------------------------------------------------
+func Player_Anim_Walk_0(_character_node:Character_Node, _v2:Vector2):
+	AnimationTree_BlendSpace2D_Set(_character_node.animation_tree, "base_StateMachine/Walk/", _v2)
+#-------------------------------------------------------------------------------
+func Player_Anim_Run_1(_character_node:Character_Node, _v2:Vector2):
+	AnimationTree_StateMachine_Set(_character_node.animation_tree, "base_StateMachine/", "Run")
+	Player_Anim_Run_0(_character_node, _v2)
+#-------------------------------------------------------------------------------
+func Player_Anim_Run_0(_character_node:Character_Node, _v2:Vector2):
+	AnimationTree_BlendSpace2D_Set(_character_node.animation_tree, "base_StateMachine/Run/", _v2)
+#-------------------------------------------------------------------------------
+func Party_Follow_2():
+	#-------------------------------------------------------------------------------
+	if(ally_character_party[0].is_moving):
+		#-------------------------------------------------------------------------------
+		for _i in range(1, ally_character_party.size()):
+			var _position1: Vector2 = ally_character_party[_i-1].global_position
+			var _size: int = ally_character_party[_i].position_history.size()
+			ally_character_party[_i].position_history.push_front(_position1)
+			#-------------------------------------------------------------------------------
+			if(_size > 18):
+				var _position_1: Vector2 = ally_character_party[_i].position_history[_size-1]
+				var _position_2: Vector2 = ally_character_party[_i].position_history[_size-2]
+				#-------------------------------------------------------------------------------
+				ally_character_party[_i].position_history.remove_at(_size-1)
+				ally_character_party[_i].global_position = _position_2
+				#-------------------------------------------------------------------------------
+				var _delta: Vector2 = _position_2 - _position_1
+				#-------------------------------------------------------------------------------
+				if(_delta != Vector2.ZERO):
+					var _anim_dir: Vector2 = Get_Anim_Dir(_delta)
+					Player_Anim_Idle_0(ally_character_party[_i], _anim_dir)
+					Player_Anim_Walk_0(ally_character_party[_i], _anim_dir)
+					Player_Anim_Run_0(ally_character_party[_i], _anim_dir)
+				#-------------------------------------------------------------------------------
+			#-------------------------------------------------------------------------------
+		#-------------------------------------------------------------------------------
+	#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
+func Party_Follow():
+	#-------------------------------------------------------------------------------
+	for _i in range(1, ally_character_party.size()):
+		var _position: Vector2 = ally_character_party[_i-1].global_position
+		#-------------------------------------------------------------------------------
+		if(ally_character_party[0].is_moving):
+			ally_character_party[_i].position_history.push_front(_position)
+			var _size: int = ally_character_party[_i].position_history.size()
+			#-------------------------------------------------------------------------------
+			if(_size > 20):
+				ally_character_party[_i].position_history.remove_at(_size-1)
+			#-------------------------------------------------------------------------------
+		#-------------------------------------------------------------------------------
+		#Remove_Positions_From_Far_Away(ally_character_party[_i], _position)
+	#-------------------------------------------------------------------------------
+	for _i in range(1, ally_character_party.size()):
+		var _size: int = ally_character_party[_i].position_history.size()
+		#-------------------------------------------------------------------------------
+		if(_size > 1):
+			var _position_1: Vector2 = ally_character_party[_i].position_history[_size-1]
+			ally_character_party[_i].global_position = _position_1
+		#-------------------------------------------------------------------------------
+	#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
+func Remove_Positions_From_Far_Away(_character_node:Character_Node, _pos:Vector2):
+	#-------------------------------------------------------------------------------
+	for _i in range(_character_node.position_history.size()-1, -1, -1):
+		var _distance: float = _character_node.position_history[_i].distance_to(_pos)
+		#-------------------------------------------------------------------------------
+		if(_distance > 50):
+			_character_node.position_history.remove_at(_i)
+		#-------------------------------------------------------------------------------
+		else:
+			return
+	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
 #endregion
 #-------------------------------------------------------------------------------
@@ -4204,23 +4312,23 @@ func String_With_Asterisco_and_2_Points(_s:String) -> String:
 #region ANIMATION FUNCTIONS
 #-------------------------------------------------------------------------------
 func AnimationTree_BlendSpace1D_Set(_animation_tree:AnimationTree, _s:StringName, _f:float) -> void:
-	_animation_tree["parameters/"+_s+"_BlendSpace1D/blend_position"] = _f
+	_animation_tree["parameters/"+_s+"blend_position"] = _f
 #-------------------------------------------------------------------------------
 func AnimationTree_BlendSpace1D_Get(_animation_tree:AnimationTree, _s:StringName) -> float:
-	return _animation_tree["parameters/"+_s+"_BlendSpace1D/blend_position"]
+	return _animation_tree["parameters/"+_s+"blend_position"]
 #-------------------------------------------------------------------------------
 func AnimationTree_BlendSpace2D_Set(_animation_tree:AnimationTree, _s:StringName, _v2:Vector2) -> void:
-	_animation_tree["parameters/"+_s+"_BlendSpace2D/blend_position"] = _v2
+	_animation_tree["parameters/"+_s+"blend_position"] = _v2
 #-------------------------------------------------------------------------------
 func AnimationTree_BlendSpace2D_Get(_animation_tree:AnimationTree, _s:StringName) -> float:
-	return _animation_tree["parameters/"+_s+"_BlendSpace2D/blend_position"]
+	return _animation_tree["parameters/"+_s+"blend_position"]
 #-------------------------------------------------------------------------------
 func AnimationTree_BlendSpace2D_Weight(_animation_tree:AnimationTree, _s:StringName, _f:float, _weight:float) -> void:
 	var _value: float = AnimationTree_BlendSpace2D_Get(_animation_tree, _s)
 	AnimationTree_BlendSpace2D_Set(_animation_tree, _s, lerp(_value, _f, _weight))
 #-------------------------------------------------------------------------------
 func AnimationTree_OneShot_Set(_animation_tree:AnimationTree, _s:StringName, _b:bool) -> void:
-	var _path: String = "parameters/"+_s+"_OneShot/request"
+	var _path: String = "parameters/"+_s+"request"
 	#-------------------------------------------------------------------------------
 	if(_b):
 		_animation_tree[_path] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
@@ -4230,28 +4338,24 @@ func AnimationTree_OneShot_Set(_animation_tree:AnimationTree, _s:StringName, _b:
 	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
 func AnimationTree_OneShot_Get(_animation_tree:AnimationTree, _s:StringName) -> bool:
-	return _animation_tree["parameters/"+_s+"_OneShot/active"]
+	return _animation_tree["parameters/"+_s+"active"]
 #-------------------------------------------------------------------------------
 func AnimationTree_TimeSeek(_animation_tree:AnimationTree, _anim:String, _f:float) -> void:
-	_animation_tree["parameters/"+_anim+"_TimeSeek/seek_request"] = _f
+	_animation_tree["parameters/"+_anim+"seek_request"] = _f
 #-------------------------------------------------------------------------------
 func AnimationTree_TimeScale(_animation_tree:AnimationTree, _anim:String, _f:float) -> void:
-	_animation_tree["parameters/"+_anim+"_TimeScale/scale"] = _f
+	_animation_tree["parameters/"+_anim+"scale"] = _f
 #-------------------------------------------------------------------------------
 func AnimationTree_StateMachine_Set(_animation_tree:AnimationTree, _state_machine:String, _anim:String):
-	var _playback: AnimationNodeStateMachinePlayback = _animation_tree.get("parameters/"+_state_machine+"_StateMachine/playback")
-	_playback.call_deferred("travel", _anim)
-#-------------------------------------------------------------------------------
-func AnimationTree_StateMachine_Set_2(_animation_tree:AnimationTree, _anim:String):
-	var _playback: AnimationNodeStateMachinePlayback = _animation_tree.get("parameters/playback")
+	var _playback: AnimationNodeStateMachinePlayback = _animation_tree.get("parameters/"+_state_machine+"playback")
 	_playback.call_deferred("travel", _anim)
 #-------------------------------------------------------------------------------
 func AnimationTree_StateMachine_Get(_animation_tree:AnimationTree, _state_machine:String) -> StringName:
-	var _playback: AnimationNodeStateMachinePlayback = _animation_tree.get("parameters/"+_state_machine+"_StateMachine/playback")
+	var _playback: AnimationNodeStateMachinePlayback = _animation_tree.get("parameters/"+_state_machine+"playback")
 	return _playback.get_current_node()
 #-------------------------------------------------------------------------------
 func AnimationTree_StateMachine_Reply(_animation_tree:AnimationTree, _state_machine:String):
-	var _playback: AnimationNodeStateMachinePlayback = _animation_tree.get("parameters/"+_state_machine+"_StateMachine/playback")
+	var _playback: AnimationNodeStateMachinePlayback = _animation_tree.get("parameters/"+_state_machine+"playback")
 	_playback.call_deferred("travel", _playback.get_current_node())
 #-------------------------------------------------------------------------------
 func Face_Fighter_Left(_user:Fighter_Node, _b:bool):
@@ -4271,7 +4375,11 @@ func Face_Fighter_Left(_user:Fighter_Node, _b:bool):
 func Debug_Information() -> void:
 	var _s: String = ""
 	_s += "* Joystick: " + str(input_dir)+"\n"
-	_s += "* Joystick Normal: " + str(input_dir_normal)+"\n"
+	_s += "* Anim Dir: " + str(anim_dir)+"\n"
+	_s += "* Velocity: " + str(player_characterbody2d.velocity)+"\n"
+	_s += "* Is Moving: " + str(ally_character_party[0].is_moving)+"\n"
+	_s += "* Is Running: " + str(ally_character_party[0].is_running)+"\n"
+	_s += "* Input Run: " + str(input_run)+"\n"
 	_s += "-------------------------------------------------------\n"
 	_s += "* Grab Focus: " + str(get_viewport().gui_get_focus_owner())+"\n"
 	_s += "* All Tweens: "+str(tween_Array.size())+"\n"
@@ -4566,7 +4674,9 @@ func Enable_Pause_Input():
 func Stop_Moving():
 	#-------------------------------------------------------------------------------
 	for _i in ally_character_party.size():
-		Set_Character_Anim_Idle(ally_character_party[_i])
+		ally_character_party[_i].is_moving = false
+		ally_character_party[_i].is_running = false
+		Player_Anim_Idle_1(ally_character_party[0], anim_dir)
 	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
 func Dialogue_with_Face_with_Options(_character_resource:Character_Resource, _text:String, _array_string:Array[String]):
@@ -5817,8 +5927,10 @@ func You_Escape_Fade_In():
 #-------------------------------------------------------------------------------
 func Move_Allies_and_Camera_to_Starting_Position():
 	Set_Ally_Party_Position(player_starting_position)
-	ally_character_party[0].input_anim_idle = Vector2(0, 0.5)
-	Set_Character_Anim_Idle(ally_character_party[0])
+	Player_Anim_Idle_0(ally_character_party[0], Vector2(0, -1))
+	ally_character_party[0].is_moving = false
+	ally_character_party[0].is_running = false
+	Player_Anim_Idle_1(ally_character_party[0], anim_dir)
 	Camera_Set_Target_Position()
 #-------------------------------------------------------------------------------
 func Escape_Common():
@@ -6130,7 +6242,7 @@ func Step_Tween_2(_tween:Tween, _user:Fighter_Node, _color:Color):
 func Play_Action_Animation(_animation_prefab:PackedScene, _target:Fighter_Node):
 	#-------------------------------------------------------------------------------
 	if(_animation_prefab != null):
-		var _animation_node: Animation_Node = _animation_prefab.instantiate() as Animation_Node
+		var _animation_node: Action_Effect = _animation_prefab.instantiate() as Action_Effect
 		world_2d.add_child(_animation_node)
 		_animation_node.global_position = _target.pivot.global_position
 		_animation_node.z_index = battle_layer + 1
@@ -6263,10 +6375,16 @@ func Is_Fighter_Alive(_target:Fighter_Node, _target_party:Array[Fighter_Node]) -
 func Do_Repeat_Action_All(_user:Fighter_Node, _target_array:Array[Fighter_Node]):
 	var _action_serializable: Action_Serializable = _user.action_serializable
 	#-------------------------------------------------------------------------------
-	for _j in _target_array.size():
+	for _i in _target_array.size():
+		Play_Action_Animation(_action_serializable.action_resource.animation_prefab, _target_array[_i])
+		await Seconds(0.3)
+	#-------------------------------------------------------------------------------
+	await Seconds(_action_serializable.action_resource.animation_timer_1)
+	#-------------------------------------------------------------------------------
+	for _i in _target_array.size():
 		#-------------------------------------------------------------------------------
-		for _i in _action_serializable.action_resource.repeat:
-			var _target: Fighter_Node = _target_array[_j]
+		for _j in _action_serializable.action_resource.repeat:
+			var _target: Fighter_Node = _target_array[_i]
 			B_Set_RPG_Calculation_5(_user, _target, _action_serializable.action_resource)
 			await Seconds(0.15)
 		#-------------------------------------------------------------------------------
@@ -6275,10 +6393,67 @@ func Do_Repeat_Action_All(_user:Fighter_Node, _target_array:Array[Fighter_Node])
 func Do_Repeat_Action_Random(_user:Fighter_Node, _target_array:Array[Fighter_Node]):
 	var _action_serializable: Action_Serializable = _user.action_serializable
 	#-------------------------------------------------------------------------------
+	for _i in _target_array.size():
+		Play_Action_Animation(_action_serializable.action_resource.animation_prefab, _target_array[_i])
+		await Seconds(0.3)
+	#-------------------------------------------------------------------------------
+	await Seconds(_action_serializable.action_resource.animation_timer_1)
+	#-------------------------------------------------------------------------------
 	for _i in _action_serializable.action_resource.repeat:
 		var _target: Fighter_Node = _target_array.pick_random()
 		B_Set_RPG_Calculation_5(_user, _target, _action_serializable.action_resource)
 		await Seconds(0.15)
+	#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
+func Do_Target_Animation_Action_Depending_of_Type(_user:Fighter_Node, _target_array:Array[Fighter_Node], _action_serializable:Action_Serializable):
+	#-------------------------------------------------------------------------------
+	match(_action_serializable.action_resource.myACTION_ANIMATION_TYPE):
+		Action_Resource.ACTION_ANIMATION_TYPE.ON_TARGET:
+			#-------------------------------------------------------------------------------
+			match(_action_serializable.action_resource.myTARGET):
+				Action_Resource.TARGET.ENEMY_1:
+					pass
+				#-------------------------------------------------------------------------------
+				Action_Resource.TARGET.ALLY_1:
+					pass
+				#-------------------------------------------------------------------------------
+				Action_Resource.TARGET.ALLY_DOWN_1:
+					pass
+				#-------------------------------------------------------------------------------
+				Action_Resource.TARGET.USER:
+					pass
+				#-------------------------------------------------------------------------------
+				Action_Resource.TARGET.ENEMY_ALL:
+					pass
+				#-------------------------------------------------------------------------------
+				Action_Resource.TARGET.ALLY_ALL:
+					pass
+				#-------------------------------------------------------------------------------
+				Action_Resource.TARGET.ALLY_DOWN_ALL:
+					pass
+				#-------------------------------------------------------------------------------
+				Action_Resource.TARGET.ENEMY_RANDOM:
+					pass
+				#-------------------------------------------------------------------------------
+				Action_Resource.TARGET.ALLY_RANDOM:
+					pass
+				#-------------------------------------------------------------------------------
+			#-------------------------------------------------------------------------------
+		#-------------------------------------------------------------------------------
+		Action_Resource.ACTION_ANIMATION_TYPE.ON_PARTY:
+			pass
+		#-------------------------------------------------------------------------------
+		Action_Resource.ACTION_ANIMATION_TYPE.ON_CENTER:
+			pass
+		#-------------------------------------------------------------------------------
+	#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
+func Play_Action_Animation_on_All():
+	pass
+	#-------------------------------------------------------------------------------
+	#for _i in _target_array.size():
+		#Play_Action_Animation(_action_serializable.action_resource.animation_prefab, _target_array[_i])
+		#await Seconds(0.3)
 	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
 #region CLASSIC RPG MATH FUNCTIONS
@@ -8113,7 +8288,7 @@ func StopEverithing():
 #endregion
 #-------------------------------------------------------------------------------
 func Hitbox_Movement():
-	var _run_flag: bool = Input.is_action_pressed("Input_Run")
+	input_run = Input.is_action_pressed("Input_Run")
 	input_dir = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	var _dead_zone: float = 0.001
 	#-------------------------------------------------------------------------------
@@ -8124,14 +8299,14 @@ func Hitbox_Movement():
 		input_dir.y = 0
 	#-------------------------------------------------------------------------------
 	if(input_dir != Vector2.ZERO):
-		input_dir_normal = input_dir.normalized()
+		var _new_velocity = input_dir.normalized()
 		var _global_position: Vector2 = hitbox.global_position
 		#-------------------------------------------------------------------------------
-		if(_run_flag):
-			_global_position += input_dir_normal * 1 * deltaTimeScale
+		if(input_run):
+			_global_position += _new_velocity * 1 * deltaTimeScale
 		#-------------------------------------------------------------------------------
 		else:
-			_global_position += input_dir_normal * 3 * deltaTimeScale
+			_global_position += _new_velocity * 3 * deltaTimeScale
 		#-------------------------------------------------------------------------------
 		_global_position.y = clampf(_global_position.y, battle_box_limit_up, battle_box_limit_down)
 		_global_position.x = clampf(_global_position.x, battle_box_limit_left, battle_box_limit_right)
@@ -8166,20 +8341,20 @@ func Hitbox_Damage():
 	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
 func HitBox_Animation_Normal():
-	AnimationTree_StateMachine_Set(hitbox.animation_tree, "Base", "Normal")
+	AnimationTree_StateMachine_Set(hitbox.animation_tree, "Base_StateMachine/", "Normal")
 #-------------------------------------------------------------------------------
 func Set_Hitbox_Normal():
 	hitbox.can_be_hit = true
 	HitBox_Animation_Normal()
 #-------------------------------------------------------------------------------
 func HitBox_Animation_Hurt():
-	AnimationTree_StateMachine_Set(hitbox.animation_tree, "Base", "Hurt")
+	AnimationTree_StateMachine_Set(hitbox.animation_tree, "Base_StateMachine/", "Hurt")
 #-------------------------------------------------------------------------------
 func HitBox_Animation_Dead():
-	AnimationTree_StateMachine_Set(hitbox.animation_tree, "Base", "Dead")
+	AnimationTree_StateMachine_Set(hitbox.animation_tree, "Base_StateMachine/", "Dead")
 #-------------------------------------------------------------------------------
 func HitBox_Animation_Graze():
-	AnimationTree_OneShot_Set(hitbox.animation_tree, "Base", true)
+	AnimationTree_OneShot_Set(hitbox.animation_tree, "Base_OneShot/", true)
 #-------------------------------------------------------------------------------
 func Bullet_Grazed_TP_Gain():
 	var _max_tp: int = Get_Max_Tp()

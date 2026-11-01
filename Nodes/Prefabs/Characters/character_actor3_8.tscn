@@ -18,7 +18,7 @@ pivot = NodePath("pivot")
 texture = ExtResource("3_qhbj7")
 offset = Vector2(0, -24)
 hframes = 3
-vframes = 4
+vframes = 5
 frame = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=876288094]
@@ -27,4 +27,6 @@ libraries/ = ExtResource("4_3glwh")
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1542762360]
 tree_root = ExtResource("5_u2si5")
 anim_player = NodePath("../AnimationPlayer")
-parameters/base_StateMachine/locomotion_BlendSpace2D/blend_position = Vector2(-0.0025939941, 0.48401833)
+parameters/base_StateMachine/Idle/blend_position = Vector2(0, 0)
+parameters/base_StateMachine/Run/blend_position = Vector2(0, 0)
+parameters/base_StateMachine/Walk/blend_position = Vector2(0, 0)

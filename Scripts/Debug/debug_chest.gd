@@ -26,5 +26,5 @@ func Interaction():
 	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
 func Chest_Animation(_s:String):
-	singleton.game_system.AnimationTree_StateMachine_Set_2(chest_node.animation_tree, _s)
+	singleton.game_system.AnimationTree_StateMachine_Set(chest_node.animation_tree, "", _s)
 #-------------------------------------------------------------------------------

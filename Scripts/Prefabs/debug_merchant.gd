@@ -9,6 +9,7 @@ extends Node2D
 @export var item_key_array: Array[Key_Serializable]
 #-------------------------------------------------------------------------------
 func _ready() -> void:
+	singleton.game_system.Player_Anim_Walk_1(character_node, Vector2(0, 1))
 	interactable.interactable_by_action = func(): Interaction()
 #-------------------------------------------------------------------------------
 func Interaction():

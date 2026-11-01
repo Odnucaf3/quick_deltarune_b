@@ -3,75 +3,8 @@
 [ext_resource type="Script" uid="uid://cll6ilrja3wgu" path="res://Scripts/Prefabs/character_node.gd" id="1_2hx55"]
 [ext_resource type="Resource" uid="uid://8ekf6ymleltr" path="res://Resources/Characters/character_monster_1.tres" id="2_7fhoc"]
 [ext_resource type="Texture2D" uid="uid://btsianhgo6x37" path="res://Assets/rpg_maker_mv/img/characters/Monster_1.png" id="3_7fhoc"]
-
-[sub_resource type="Animation" id="Animation_c6toy"]
-resource_name = "Idle"
-length = 0.5000125
-loop_mode = 1
-step = 0.125
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("character_monster_1/pivot/Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.125, 0.25, 0.375),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 1]
-}
-
-[sub_resource type="Animation" id="Animation_en4w2"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("character_monster_1/pivot/Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("character_monster_1/pivot/Sprite2D:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_gijw1"]
-_data = {
-&"Idle": SubResource("Animation_c6toy"),
-&"RESET": SubResource("Animation_en4w2")
-}
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_206if"]
-animation = &"Idle"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4yjru"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_5668i"]
-allow_transition_to_self = true
-states/Idle/node = SubResource("AnimationNodeAnimation_206if")
-states/Idle/position = Vector2(354, 100)
-transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_4yjru")]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_3em1u"]
-nodes/output/position = Vector2(320, 160)
-nodes/base_StateMachine/node = SubResource("AnimationNodeStateMachine_5668i")
-nodes/base_StateMachine/position = Vector2(-80, 60)
-node_connections = [&"output", 0, &"base_StateMachine"]
+[ext_resource type="AnimationLibrary" uid="uid://r3f3d7dp0g40" path="res://Animation Players/character_0_animation_player.res" id="4_0c78r"]
+[ext_resource type="AnimationNodeBlendTree" uid="uid://ctq50mofvnv8d" path="res://Animation Trees/character_0_animation_tree.tres" id="5_n40fg"]
 
 [node name="character_monster_1" type="Node2D" unique_id=1394058482 node_paths=PackedStringArray("animation_tree", "pivot")]
 script = ExtResource("1_2hx55")
@@ -85,13 +18,15 @@ pivot = NodePath("pivot")
 texture = ExtResource("3_7fhoc")
 offset = Vector2(0, -24)
 hframes = 3
-vframes = 4
+vframes = 5
+frame = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1943573]
-root_node = NodePath("../..")
-libraries/ = SubResource("AnimationLibrary_gijw1")
+libraries/ = ExtResource("4_0c78r")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=123655116]
-root_node = NodePath("../..")
-tree_root = SubResource("AnimationNodeBlendTree_3em1u")
+tree_root = ExtResource("5_n40fg")
 anim_player = NodePath("../AnimationPlayer")
+parameters/base_StateMachine/Idle/blend_position = Vector2(0, 0)
+parameters/base_StateMachine/Run/blend_position = Vector2(0, 0)
+parameters/base_StateMachine/Walk/blend_position = Vector2(0, 0)

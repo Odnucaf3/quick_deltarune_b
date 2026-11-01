@@ -6,11 +6,11 @@
 
 [sub_resource type="Animation" id="Animation_sh5rj"]
 resource_name = "RESET"
-length = 0.8000033750567586
+length = 0.8333367101285607
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Node2D/Sprite2D:frame")
+tracks/0/path = NodePath("anchor/Node2D/Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -22,7 +22,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Node2D/Sprite2D2:self_modulate")
+tracks/1/path = NodePath("anchor/Node2D/Sprite2D2:self_modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -58,18 +58,19 @@ _data = {
 script = ExtResource("1_c3r7r")
 animation_player = NodePath("AnimationPlayer")
 
-[node name="Node2D" type="Node2D" parent="." unique_id=1888639429]
-position = Vector2(0, -34)
+[node name="anchor" type="Node2D" parent="." unique_id=1945261903]
+scale = Vector2(0.4, 0.4)
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=334489945]
-scale = Vector2(0.5, 0.5)
+[node name="Node2D" type="Node2D" parent="anchor" unique_id=1888639429]
+position = Vector2(0, -62)
+
+[node name="Sprite2D" type="Sprite2D" parent="anchor/Node2D" unique_id=334489945]
 texture = ExtResource("2_gta03")
 hframes = 5
 vframes = 5
 
-[node name="Sprite2D2" type="Sprite2D" parent="Node2D" unique_id=1397192142]
+[node name="Sprite2D2" type="Sprite2D" parent="anchor/Node2D" unique_id=1397192142]
 self_modulate = Color(1, 1, 1, 0)
-scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_gta03")
 hframes = 5
 vframes = 5

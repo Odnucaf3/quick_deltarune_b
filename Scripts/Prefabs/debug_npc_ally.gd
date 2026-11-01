@@ -8,6 +8,7 @@ extends Node2D
 @export var fighter_prefab: PackedScene
 #-------------------------------------------------------------------------------
 func _ready() -> void:
+	singleton.game_system.Player_Anim_Walk_1(character_node, Vector2(0, 1))
 	Set_NPC(interactable, character_node, fighter_resouce, fighter_prefab)
 #-------------------------------------------------------------------------------
 func Set_NPC(_interactable:Interactable_Script, _character_node:Character_Node, _fighter_resource:Fighter_Resource, _fighter_prefab:PackedScene):

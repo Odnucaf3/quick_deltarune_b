@@ -8,6 +8,7 @@ class_name Character_Node
 const base_statemachine: StringName = "base_StateMachine"
 const locomotion: StringName = base_statemachine+"/locomotion"
 #-------------------------------------------------------------------------------
-var input_anim_idle: Vector2
-var input_anim_move: Vector2
+var is_moving: bool = false
+var is_running: bool = false
 #-------------------------------------------------------------------------------
+var position_history: Array[Vector2]

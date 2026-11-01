@@ -1,17 +1,19 @@
 extends Node2D
 #-------------------------------------------------------------------------------
+@export var character_node: Character_Node
 @export var interactable: Interactable_Script
 @export var fighter_array: Array[Fighter_Node]
 #-------------------------------------------------------------------------------
 func _ready() -> void:
-	Set_Enemy(interactable, fighter_array)
+	singleton.game_system.Player_Anim_Walk_1(character_node, Vector2(0, 1))
+	Set_Enemy(interactable, character_node, fighter_array)
 #-------------------------------------------------------------------------------
-func Set_Enemy(_imteractable_script:Interactable_Script, _array_fighter_array:Array[Fighter_Node]):
+func Set_Enemy(_imteractable_script:Interactable_Script, _character_node: Character_Node, _array_fighter_array:Array[Fighter_Node]):
 	singleton.game_system.Set_Party_Equip_at_the_Start(_array_fighter_array)
-	_imteractable_script.interactable_by_action = func(): Interaction(_array_fighter_array)
+	_imteractable_script.interactable_by_action = func(): Interaction(_character_node, _array_fighter_array)
 #-------------------------------------------------------------------------------
-func Interaction(_array_fighter_array:Array[Fighter_Node]):
-	var _character_resource:Character_Resource = _array_fighter_array[0].character_resource
+func Interaction(_character_node: Character_Node, _array_fighter_array:Array[Fighter_Node]):
+	var _character_resource: Character_Resource = _character_node.character_resource
 	var _player_1_character_resource: Character_Resource = singleton.game_system.ally_character_party[0].character_resource
 	#-------------------------------------------------------------------------------
 	singleton.game_system.Dialogue_Enter_and_Open()
@@ -38,7 +40,7 @@ func Interaction(_array_fighter_array:Array[Fighter_Node]):
 #-------------------------------------------------------------------------------
 func Loop_Battle(_array_fighter_array:Array[Fighter_Node]):
 	var _spellcard: Callable = func(): singleton.game_system.SpellCard()
-	await singleton.game_system.Do_Enemy_Actions(_spellcard, 15)
+	#await singleton.game_system.Do_Enemy_Actions(_spellcard, 15)
 	#-------------------------------------------------------------------------------
 	while(singleton.game_system.myBATTLE_STATE == Game_System.BATTLE_STATE.STILL_FIGHTING):
 		await singleton.game_system.Do_Ally_Actions("* The Battle Continue. Turn "+str(singleton.game_system.turn_counter)+".")

@@ -8,5 +8,4 @@
 script = ExtResource("2_1ewsu")
 face = ExtResource("1_gm3yy")
 voice = ExtResource("3_0x12n")
-myGENDER = 1
 metadata/_custom_type_script = "uid://bhx63qkff2khj"
