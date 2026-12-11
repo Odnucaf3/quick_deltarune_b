@@ -20,11 +20,11 @@
 [ext_resource type="Theme" uid="uid://8b5mgh2noth3" path="res://Themes/main_theme.tres" id="16_0t8i2"]
 [ext_resource type="Script" uid="uid://dosow2j1xm5y3" path="res://Scripts/Resources/key_serializable.gd" id="16_ql07v"]
 [ext_resource type="Resource" uid="uid://u7uqcl2d4qy5" path="res://Resources/Items/item_1_0_0_1.tres" id="17_ebpaw"]
-[ext_resource type="Resource" uid="uid://colpsxoj4u4sw" path="res://Resources/Keys/key_1.tres" id="17_hf3yd"]
 [ext_resource type="Texture2D" uid="uid://cc1gf55xbmilc" path="res://Assets/Sprites/Magnet.png" id="18_ngqpa"]
 [ext_resource type="Resource" uid="uid://cb4faua8h0glq" path="res://Resources/Items/item_2_0_0_2.tres" id="18_x7s5m"]
 [ext_resource type="Resource" uid="uid://dqi667p2wu05v" path="res://Resources/Items/item_2_0_0_3.tres" id="19_hj75c"]
 [ext_resource type="PackedScene" uid="uid://blqgcpcafrvkc" path="res://Nodes/Prefabs/Fighters/fighter_actor3_8.tscn" id="22_5rrxs"]
+[ext_resource type="Resource" uid="uid://blm178xewop8y" path="res://Resources/Keys/key_0.tres" id="22_en4w2"]
 [ext_resource type="PackedScene" uid="uid://bjsor4g3goyfi" path="res://Nodes/Prefabs/Fighters/fighter_actor2_7.tscn" id="23_jvut7"]
 [ext_resource type="PackedScene" uid="uid://8iy8u3lpjxn6" path="res://Nodes/Prefabs/Characters/character_actor3_8.tscn" id="24_5rrxs"]
 [ext_resource type="PackedScene" uid="uid://bfqheulypgfmg" path="res://Nodes/Prefabs/Characters/character_actor2_7.tscn" id="26_jvut7"]
@@ -65,7 +65,10 @@
 [ext_resource type="Texture2D" uid="uid://c8odt7cxtvsph" path="res://Assets/freebies_mv_ready_ace_icons/IconSet/IconSet_76.png" id="59_otuwt"]
 [ext_resource type="Texture2D" uid="uid://fnxrokl8esje" path="res://Assets/freebies_mv_ready_ace_icons/IconSet/IconSet_2.png" id="60_b6a3y"]
 [ext_resource type="Texture2D" uid="uid://cifii7lxli87w" path="res://Assets/freebies_mv_ready_ace_icons/IconSet/IconSet_98.png" id="66_en4w2"]
+[ext_resource type="Texture2D" uid="uid://bbykhvbevkk6r" path="res://Assets/rpg_maker_mv/img/faces/Actor1_8.png" id="68_206if"]
+[ext_resource type="Texture2D" uid="uid://c8i7npb5k3vq7" path="res://Assets/rpg_maker_mv/img/faces/Actor2_7.png" id="69_4yjru"]
 [ext_resource type="AudioStream" uid="uid://dbvp7708tegam" path="res://Assets/ralsei-talk.mp3" id="69_ggk8j"]
+[ext_resource type="Texture2D" uid="uid://cm14hnj3gln6t" path="res://Assets/rpg_maker_mv/img/faces/Actor3_8.png" id="70_5668i"]
 [ext_resource type="PackedScene" uid="uid://3lwydgx7j24f" path="res://Nodes/Prefabs/ui/status_ui.tscn" id="88_h1r7s"]
 
 [sub_resource type="Resource" id="Resource_uj0ak"]
@@ -119,7 +122,7 @@ metadata/_custom_type_script = "uid://bcch2fq7bh15d"
 
 [sub_resource type="Resource" id="Resource_hdd08"]
 script = ExtResource("16_ql07v")
-key_resource = ExtResource("17_hf3yd")
+key_resource = ExtResource("22_en4w2")
 stored = 4000
 metadata/_custom_type_script = "uid://dosow2j1xm5y3"
 
@@ -499,7 +502,10 @@ bg_color = Color(0, 0, 0, 0)
 shadow_color = Color(0, 0, 0, 0.60784316)
 shadow_size = 35
 
-[node name="game_system" type="Node" unique_id=585500137 node_paths=PackedStringArray("background_canvas_layer", "main_canvas_layer", "world_2d", "bullet_content", "timer_root", "timer_label", "battle_box", "hitbox", "battle_ui", "black_screen_override", "ally_fighter_party", "ally_character_party", "lock_on", "lock_on_animation_player", "player_characterbody2d", "player_interactable_by_action_area2d", "player_interactable_by_action_collider", "camera", "current_room", "tp_bar", "tp_bar_slider", "tp_bar_name", "tp_bar_value", "tp_bar_max_value", "battle_background_root", "battle_background_dark_panel", "battle_menu", "battle_menu_button_skill", "battle_menu_button_item", "battle_menu_button_status", "battle_menu_button_statistics", "escape_menu", "escape_menu_yes_button", "escape_menu_no_button", "win_menu", "lose_menu", "lose_menu_retry_button", "lose_menu_go_to_savepoint_button", "lose_menu_give_up_button", "go_to_title_menu", "go_to_title_menu_button_yes", "go_to_title_menu_button_no", "pause_menu", "pause_menu_panel", "pause_menu_button_title", "pause_menu_button_skill", "pause_menu_button_item", "pause_menu_button_equip", "pause_menu_button_statistics", "pause_menu_button_status", "pause_menu_button_options", "pause_menu_button_quit", "pause_menu_money_label", "pause_menu_button_mouse_blocker", "pause_menu_fighter_button_title", "pause_menu_fighter_button_content", "pause_menu_fighter_button_mouse_blocker", "skill_menu", "skill_menu_button_0", "skill_menu_button_title", "skill_menu_button_content", "skill_menu_information_root", "skill_menu_information_title", "skill_menu_information_content", "skill_menu_information_name", "skill_menu_information_icon", "skill_menu_information_id", "skill_menu_information_hold_title", "skill_menu_information_hold_value", "skill_menu_information_tp_cost_title", "skill_menu_information_tp_cost_value", "skill_menu_information_cooldown_title", "skill_menu_information_cooldown_value", "skill_menu_information_speed_title", "skill_menu_information_speed_value", "skill_menu_information_critical_title", "skill_menu_information_critical_value", "skill_menu_information_affinity_title", "skill_menu_information_affinity_value", "skill_menu_information_presition_title", "skill_menu_information_presition_value", "skill_menu_information_power_title", "skill_menu_information_power_value", "skill_menu_information_target_title", "skill_menu_information_target_value", "skill_menu_information_status_title", "skill_menu_information_status_name", "skill_menu_information_status_value", "skill_menu_information_description_title", "skill_menu_information_description_value", "item_menu", "item_manu_information_title", "item_menu_all_button_0", "item_menu_consumable_button_0", "item_menu_equip_button_0", "item_menu_key_button_0", "item_menu_all_button_root", "item_menu_all_button_title", "item_menu_all_button_content", "item_menu_consumable_button_root", "item_menu_consumable_button_title", "item_menu_consumable_button_content", "item_menu_consumable_information_root", "item_menu_consumable_information_content", "item_menu_consumable_information_name", "item_menu_consumable_information_icon", "item_menu_consumable_information_id", "item_menu_consumable_information_hold_title", "item_menu_consumable_information_hold_value", "item_menu_consumable_information_stored_title", "item_menu_consumable_information_stored_value", "item_menu_consumable_information_tp_cost_title", "item_menu_consumable_information_tp_cost_value", "item_menu_consumable_information_cooldown_title", "item_menu_consumable_information_cooldown_value", "item_menu_consumable_information_speed_title", "item_menu_consumable_information_speed_value", "item_menu_consumable_information_critical_title", "item_menu_consumable_information_critical_value", "item_menu_consumable_information_affinity_title", "item_menu_consumable_information_affinity_value", "item_menu_consumable_information_presition_title", "item_menu_consumable_information_presition_value", "item_menu_consumable_information_power_title", "item_menu_consumable_information_power_value", "item_menu_consumable_information_target_title", "item_menu_consumable_information_target_value", "item_menu_consumable_information_status_title", "item_menu_consumable_information_status_name", "item_menu_consumable_information_status_value", "item_menu_consumable_information_description_title", "item_menu_consumable_information_description_value", "item_menu_equip_button_root", "item_menu_equip_button_title", "item_menu_equip_button_content", "item_menu_equip_information_root", "item_menu_equip_information_content", "item_menu_equip_information_name", "item_menu_equip_information_icon", "item_menu_equip_information_id", "item_menu_equip_information_stored_title", "item_menu_equip_information_stored_value", "item_menu_equip_information_level_title", "item_menu_equip_information_level_value", "item_menu_equip_information_class_title", "item_menu_equip_information_class_value", "item_menu_equip_information_statistics_title", "item_menu_equip_information_statistics_name", "item_menu_equip_information_statistics_value", "item_menu_equip_information_description_title", "item_menu_equip_information_description_value", "item_menu_key_button_root", "item_menu_key_button_title", "item_menu_key_button_content", "item_menu_key_information_root", "item_menu_key_information_content", "item_menu_key_information_name", "item_menu_key_information_icon", "item_menu_key_information_id", "item_menu_key_information_stored_title", "item_menu_key_information_stored_value", "item_menu_key_information_description_title", "item_menu_key_information_description_value", "equip_menu", "equip_menu_button_0", "equip_menu_button_title", "equip_menu_button_content", "equip_menu_button_type", "equip_menu_information_root", "equip_menu_information_title", "equip_menu_information_content", "equip_menu_information_name", "equip_menu_information_icon", "equip_menu_information_id", "equip_menu_information_stored_title", "equip_menu_information_stored_value", "equip_menu_information_level_title", "equip_menu_information_level_value", "equip_menu_information_class_type", "equip_menu_information_class_value", "equip_menu_information_statistics_title", "equip_menu_information_statistics_name", "equip_menu_information_statistics_value", "equip_menu_information_description_title", "equip_menu_information_description_value", "statistics_menu", "statistics_menu_button_0", "statistics_menu_information_root", "statistics_menu_information_fighter_face", "statistics_menu_information_fighter_name", "statistics_menu_information_fighter_title", "statistics_menu_information_fighter_hp_value", "statistics_menu_information_fighter_hp_slider", "statistics_menu_information_status_ui_container", "statistics_menu_information_fighter_id", "statistics_menu_information_character_id", "statistics_menu_information_level_title", "statistics_menu_information_level_value", "statistics_menu_information_base_stats_title", "statistics_menu_information_base_stats_name", "statistics_menu_information_base_stats_value", "statistics_menu_information_extra_stats_title", "statistics_menu_information_extra_stats_name", "statistics_menu_information_extra_stats_value", "statistics_menu_information_special_stats_title", "statistics_menu_information_special_stats_name", "statistics_menu_information_special_stats_value", "statistics_menu_information_equip_title", "statistics_menu_information_equip_type", "statistics_menu_information_equip_value", "statistics_menu_information_skill_title", "statistics_menu_information_skill_name", "statistics_menu_information_skill_cost_name", "statistics_menu_information_skill_cost_value", "statistics_menu_information_skill_wait_name", "statistics_menu_information_skill_wait_value", "statistics_menu_information_skill_uses_name", "statistics_menu_information_skill_uses_value", "statistics_menu_information_status_title", "statistics_menu_information_status_name", "statistics_menu_information_status_value", "statistics_menu_information_elemental_title", "statistics_menu_information_elemental_type_title", "statistics_menu_information_elemental_type_name", "statistics_menu_information_elemental_power_title", "statistics_menu_information_elemental_power_value", "statistics_menu_information_elemental_absorb_title", "statistics_menu_information_elemental_absorb_value", "statistics_menu_information_elemental_affinity_title", "statistics_menu_information_elemental_affinity_value", "statistics_menu_information_elemental_repulsion_title", "statistics_menu_information_elemental_repulsion_value", "statistics_menu_information_description_title", "statistics_menu_information_description_value", "status_menu", "status_menu_button_0", "status_menu_button_title", "status_menu_button_content", "status_menu_information_title", "status_menu_information_root", "status_menu_information_name", "status_menu_information_icon", "status_menu_information_id", "status_menu_information_turns_title", "status_menu_information_turns_value", "status_menu_information_statistics_title", "status_menu_information_statistics_name", "status_menu_information_statistics_value", "status_menu_information_description_title", "status_menu_information_description_value", "dialogue_menu", "dialogue_menu_face", "dialogue_menu_name", "dialogue_menu_value", "dialogue_menu_button_content", "dialogue_menu_audio", "button_next", "confirm_buy_menu", "confirm_buy_menu_item_name", "confirm_buy_menu_item_icon", "confirm_buy_menu_button", "confirm_buy_menu_item_price", "confirm_buy_menu_hold_value", "confirm_buy_menu_stored_value", "money_menu", "money_menu_label", "debug_label")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rf75r"]
+bg_color = Color(0, 0, 0, 0.8039216)
+
+[node name="game_system" type="Node" unique_id=585500137 node_paths=PackedStringArray("background_canvas_layer", "main_canvas_layer", "world_2d", "bullet_content", "timer_root", "timer_label", "battle_box", "hitbox", "battle_ui", "black_screen_override", "ally_fighter_party", "ally_character_party", "lock_on", "lock_on_animation_player", "player_characterbody2d", "player_interactable_by_action_area2d", "player_interactable_by_action_collider", "camera", "current_room", "tp_bar", "tp_bar_slider", "tp_bar_name", "tp_bar_value", "tp_bar_max_value", "battle_background_root", "battle_background_dark_panel", "battle_menu", "battle_menu_button_skill", "battle_menu_button_item", "battle_menu_button_status", "battle_menu_button_statistics", "escape_menu", "escape_menu_yes_button", "escape_menu_no_button", "win_menu", "lose_menu", "lose_menu_retry_button", "lose_menu_go_to_savepoint_button", "lose_menu_give_up_button", "go_to_title_menu", "go_to_title_menu_button_yes", "go_to_title_menu_button_no", "pause_menu", "pause_menu_panel", "pause_menu_button_title", "pause_menu_button_skill", "pause_menu_button_item", "pause_menu_button_equip", "pause_menu_button_statistics", "pause_menu_button_status", "pause_menu_button_options", "pause_menu_button_quit", "pause_menu_money_label", "pause_menu_button_mouse_blocker", "pause_menu_fighter_button_title", "pause_menu_fighter_button_content", "pause_menu_fighter_button_mouse_blocker", "skill_menu", "skill_menu_button_0", "skill_menu_button_title", "skill_menu_button_content", "skill_menu_information_root", "skill_menu_information_title", "skill_menu_information_content", "skill_menu_information_name", "skill_menu_information_icon", "skill_menu_information_id", "skill_menu_information_hold_title", "skill_menu_information_hold_value", "skill_menu_information_tp_cost_title", "skill_menu_information_tp_cost_value", "skill_menu_information_cooldown_title", "skill_menu_information_cooldown_value", "skill_menu_information_speed_title", "skill_menu_information_speed_value", "skill_menu_information_critical_title", "skill_menu_information_critical_value", "skill_menu_information_affinity_title", "skill_menu_information_affinity_value", "skill_menu_information_presition_title", "skill_menu_information_presition_value", "skill_menu_information_power_title", "skill_menu_information_power_value", "skill_menu_information_target_title", "skill_menu_information_target_value", "skill_menu_information_status_title", "skill_menu_information_status_name", "skill_menu_information_status_value", "skill_menu_information_description_title", "skill_menu_information_description_value", "item_menu", "item_manu_information_title", "item_menu_all_button_0", "item_menu_consumable_button_0", "item_menu_equip_button_0", "item_menu_key_button_0", "item_menu_all_button_root", "item_menu_all_button_title", "item_menu_all_button_content", "item_menu_consumable_button_root", "item_menu_consumable_button_title", "item_menu_consumable_button_content", "item_menu_consumable_information_root", "item_menu_consumable_information_content", "item_menu_consumable_information_name", "item_menu_consumable_information_icon", "item_menu_consumable_information_id", "item_menu_consumable_information_hold_title", "item_menu_consumable_information_hold_value", "item_menu_consumable_information_stored_title", "item_menu_consumable_information_stored_value", "item_menu_consumable_information_tp_cost_title", "item_menu_consumable_information_tp_cost_value", "item_menu_consumable_information_cooldown_title", "item_menu_consumable_information_cooldown_value", "item_menu_consumable_information_speed_title", "item_menu_consumable_information_speed_value", "item_menu_consumable_information_critical_title", "item_menu_consumable_information_critical_value", "item_menu_consumable_information_affinity_title", "item_menu_consumable_information_affinity_value", "item_menu_consumable_information_presition_title", "item_menu_consumable_information_presition_value", "item_menu_consumable_information_power_title", "item_menu_consumable_information_power_value", "item_menu_consumable_information_target_title", "item_menu_consumable_information_target_value", "item_menu_consumable_information_status_title", "item_menu_consumable_information_status_name", "item_menu_consumable_information_status_value", "item_menu_consumable_information_description_title", "item_menu_consumable_information_description_value", "item_menu_equip_button_root", "item_menu_equip_button_title", "item_menu_equip_button_content", "item_menu_equip_information_root", "item_menu_equip_information_content", "item_menu_equip_information_name", "item_menu_equip_information_icon", "item_menu_equip_information_id", "item_menu_equip_information_stored_title", "item_menu_equip_information_stored_value", "item_menu_equip_information_level_title", "item_menu_equip_information_level_value", "item_menu_equip_information_class_title", "item_menu_equip_information_class_value", "item_menu_equip_information_statistics_title", "item_menu_equip_information_statistics_name", "item_menu_equip_information_statistics_value", "item_menu_equip_information_description_title", "item_menu_equip_information_description_value", "item_menu_key_button_root", "item_menu_key_button_title", "item_menu_key_button_content", "item_menu_key_information_root", "item_menu_key_information_content", "item_menu_key_information_name", "item_menu_key_information_icon", "item_menu_key_information_id", "item_menu_key_information_stored_title", "item_menu_key_information_stored_value", "item_menu_key_information_description_title", "item_menu_key_information_description_value", "equip_menu", "equip_menu_button_0", "equip_menu_button_title", "equip_menu_button_content", "equip_menu_button_type", "equip_menu_information_root", "equip_menu_information_title", "equip_menu_information_content", "equip_menu_information_name", "equip_menu_information_icon", "equip_menu_information_id", "equip_menu_information_stored_title", "equip_menu_information_stored_value", "equip_menu_information_level_title", "equip_menu_information_level_value", "equip_menu_information_class_type", "equip_menu_information_class_value", "equip_menu_information_statistics_title", "equip_menu_information_statistics_name", "equip_menu_information_statistics_value", "equip_menu_information_description_title", "equip_menu_information_description_value", "statistics_menu", "statistics_menu_button_0", "statistics_menu_information_root", "statistics_menu_information_fighter_face", "statistics_menu_information_fighter_name", "statistics_menu_information_fighter_title", "statistics_menu_information_fighter_hp_value", "statistics_menu_information_fighter_hp_slider", "statistics_menu_information_status_ui_container", "statistics_menu_information_fighter_id", "statistics_menu_information_character_id", "statistics_menu_information_level_title", "statistics_menu_information_level_value", "statistics_menu_information_base_stats_title", "statistics_menu_information_base_stats_name", "statistics_menu_information_base_stats_value", "statistics_menu_information_extra_stats_title", "statistics_menu_information_extra_stats_name", "statistics_menu_information_extra_stats_value", "statistics_menu_information_special_stats_title", "statistics_menu_information_special_stats_name", "statistics_menu_information_special_stats_value", "statistics_menu_information_equip_title", "statistics_menu_information_equip_type", "statistics_menu_information_equip_value", "statistics_menu_information_skill_title", "statistics_menu_information_skill_name", "statistics_menu_information_skill_cost_name", "statistics_menu_information_skill_cost_value", "statistics_menu_information_skill_wait_name", "statistics_menu_information_skill_wait_value", "statistics_menu_information_skill_uses_name", "statistics_menu_information_skill_uses_value", "statistics_menu_information_status_title", "statistics_menu_information_status_name", "statistics_menu_information_status_value", "statistics_menu_information_elemental_title", "statistics_menu_information_elemental_type_title", "statistics_menu_information_elemental_type_name", "statistics_menu_information_elemental_power_title", "statistics_menu_information_elemental_power_value", "statistics_menu_information_elemental_absorb_title", "statistics_menu_information_elemental_absorb_value", "statistics_menu_information_elemental_affinity_title", "statistics_menu_information_elemental_affinity_value", "statistics_menu_information_elemental_repulsion_title", "statistics_menu_information_elemental_repulsion_value", "statistics_menu_information_description_title", "statistics_menu_information_description_value", "status_menu", "status_menu_button_0", "status_menu_button_title", "status_menu_button_content", "status_menu_information_title", "status_menu_information_root", "status_menu_information_name", "status_menu_information_icon", "status_menu_information_id", "status_menu_information_turns_title", "status_menu_information_turns_value", "status_menu_information_statistics_title", "status_menu_information_statistics_name", "status_menu_information_statistics_value", "status_menu_information_description_title", "status_menu_information_description_value", "dialogue_menu", "dialogue_menu_face", "dialogue_menu_name", "dialogue_menu_value", "dialogue_menu_button_content", "dialogue_menu_audio", "button_next", "save_menu", "save_menu_confirm_button", "save_menu_teleport_button", "save_menu_back_button", "save_menu_saved_button", "confirm_buy_menu", "confirm_buy_menu_item_name", "confirm_buy_menu_item_icon", "confirm_buy_menu_button", "confirm_buy_menu_item_price", "confirm_buy_menu_hold_value", "confirm_buy_menu_stored_value", "money_menu", "money_menu_label", "debug_label")]
 script = ExtResource("1_jvut7")
 background_canvas_layer = NodePath("World_Background")
 main_canvas_layer = NodePath("main_canvas_layer")
@@ -523,7 +529,6 @@ status_ui_prefab = ExtResource("88_h1r7s")
 bullet_Prefab = ExtResource("12_xqrxi")
 item_consumable_inventory = Array[ExtResource("54_brd8x")]([SubResource("Resource_uj0ak"), SubResource("Resource_h276b"), SubResource("Resource_wunun"), SubResource("Resource_gusww"), SubResource("Resource_ona8d"), SubResource("Resource_mq6ab")])
 item_equip_inventory = Array[ExtResource("27_b6a3y")]([SubResource("Resource_pbmux"), SubResource("Resource_8ld1n")])
-item_key_inventory = null
 money_inventory = SubResource("Resource_hdd08")
 ally_fighter_party = [NodePath("World_2D/player_characterbody2d/fighter_actor1_1"), NodePath("World_2D/player_characterbody2d/fighter_actor1_8"), NodePath("World_2D/player_characterbody2d/fighter_actor2_7"), NodePath("World_2D/player_characterbody2d/fighter_actor3_8")]
 ally_character_party = [NodePath("World_2D/player_characterbody2d/character_actor1_1"), NodePath("World_2D/player_characterbody2d/character_actor1_8"), NodePath("World_2D/player_characterbody2d/character_actor2_7"), NodePath("World_2D/player_characterbody2d/character_actor3_8")]
@@ -773,6 +778,11 @@ dialogue_menu_button_content = NodePath("main_canvas_layer/dialogue_menu/VBoxCon
 dialogue_menu_audio = NodePath("main_canvas_layer/dialogue_menu/dialogue_menu_audio")
 dialogue_sfx_narrator = ExtResource("69_ggk8j")
 button_next = NodePath("main_canvas_layer/dialogue_menu/VBoxContainer/HBoxContainer/Control/button_next")
+save_menu = NodePath("main_canvas_layer/save_menu")
+save_menu_confirm_button = NodePath("main_canvas_layer/save_menu/MarginContainer/VBoxContainer/Control/PanelContainer2/MarginContainer/VBoxContainer/Button2")
+save_menu_teleport_button = NodePath("main_canvas_layer/save_menu/MarginContainer/VBoxContainer/Control/PanelContainer2/MarginContainer/VBoxContainer/Button4")
+save_menu_back_button = NodePath("main_canvas_layer/save_menu/MarginContainer/VBoxContainer/Control/PanelContainer2/MarginContainer/VBoxContainer/Button")
+save_menu_saved_button = NodePath("main_canvas_layer/save_menu/MarginContainer/VBoxContainer/Control/PanelContainer2/MarginContainer/VBoxContainer/Button3")
 confirm_buy_menu = NodePath("main_canvas_layer/confirm_buy_menu")
 confirm_buy_menu_item_name = NodePath("main_canvas_layer/confirm_buy_menu/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer3/Label2")
 confirm_buy_menu_item_icon = NodePath("main_canvas_layer/confirm_buy_menu/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer3/TextureRect")
@@ -1131,6 +1141,7 @@ theme = ExtResource("16_0t8i2")
 text = "asdsad"
 
 [node name="dialogue_menu" type="MarginContainer" parent="main_canvas_layer" unique_id=226866622]
+visible = false
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -1209,7 +1220,6 @@ layout_mode = 2
 layout_mode = 2
 texture = ExtResource("44_r4og7")
 expand_mode = 2
-stretch_mode = 3
 
 [node name="MarginContainer" type="MarginContainer" parent="main_canvas_layer/dialogue_menu/VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1706126499]
 layout_mode = 2
@@ -4861,3 +4871,176 @@ layout_mode = 2
 size_flags_vertical = 1
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 10
+
+[node name="save_menu" type="Panel" parent="main_canvas_layer" unique_id=707220199]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("16_0t8i2")
+theme_override_styles/panel = SubResource("StyleBoxFlat_rf75r")
+
+[node name="MarginContainer" type="MarginContainer" parent="main_canvas_layer/save_menu" unique_id=1131134852]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -403.0
+offset_right = 403.0
+offset_bottom = 154.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 150
+
+[node name="VBoxContainer" type="VBoxContainer" parent="main_canvas_layer/save_menu/MarginContainer" unique_id=936315832]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer" unique_id=452598504]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer/PanelContainer" unique_id=894787585]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=611967339]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1353625114]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1046310272]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Label" type="Label" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer" unique_id=2097277939]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Save Slot #0
+* Time: 99:99:99
+* Completed: 100%"
+
+[node name="TextureRect" type="TextureRect" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1430411176]
+layout_mode = 2
+texture = ExtResource("44_r4og7")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/TextureRect" unique_id=1084944410]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 5
+text = "Nv.99"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="TextureRect2" type="TextureRect" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1457180519]
+layout_mode = 2
+texture = ExtResource("68_206if")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/TextureRect2" unique_id=1836364761]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 5
+text = "Nv.99"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="TextureRect3" type="TextureRect" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1774674594]
+layout_mode = 2
+texture = ExtResource("69_4yjru")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/TextureRect3" unique_id=341063799]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 5
+text = "Nv.99"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="TextureRect4" type="TextureRect" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1261830264]
+layout_mode = 2
+texture = ExtResource("70_5668i")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/TextureRect4" unique_id=1652883797]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 5
+text = "Nv.99"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Control" type="Control" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer" unique_id=433417260]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="PanelContainer2" type="PanelContainer" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer/Control" unique_id=1646118362]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -19.0
+offset_right = 19.0
+offset_bottom = 38.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer/Control/PanelContainer2" unique_id=2089184127]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer/Control/PanelContainer2/MarginContainer" unique_id=996296033]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer/Control/PanelContainer2/MarginContainer/VBoxContainer" unique_id=1657032284]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "¿Que quieres Hacer?"
+
+[node name="Button2" type="Button" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer/Control/PanelContainer2/MarginContainer/VBoxContainer" unique_id=584437440]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Guardar"
+
+[node name="Button4" type="Button" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer/Control/PanelContainer2/MarginContainer/VBoxContainer" unique_id=2145586605]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Teletransportarse"
+
+[node name="Button" type="Button" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer/Control/PanelContainer2/MarginContainer/VBoxContainer" unique_id=1223878983]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Volver"
+
+[node name="Button3" type="Button" parent="main_canvas_layer/save_menu/MarginContainer/VBoxContainer/Control/PanelContainer2/MarginContainer/VBoxContainer" unique_id=1869842863]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Juego Guardado"

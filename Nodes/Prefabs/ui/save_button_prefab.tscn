@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://dpihp363wtvc"]
+
+[ext_resource type="Theme" uid="uid://8b5mgh2noth3" path="res://Themes/main_theme.tres" id="1_cjild"]
+[ext_resource type="Texture2D" uid="uid://diuaewi35xnit" path="res://Assets/rpg_maker_mv/img/faces/Actor1_1.png" id="1_d5ssr"]
+[ext_resource type="Script" uid="uid://ogb4s226wj82" path="res://Scripts/Prefabs/save_button.gd" id="2_5xsli"]
+[ext_resource type="Texture2D" uid="uid://bbykhvbevkk6r" path="res://Assets/rpg_maker_mv/img/faces/Actor1_8.png" id="2_cjild"]
+[ext_resource type="Texture2D" uid="uid://c8i7npb5k3vq7" path="res://Assets/rpg_maker_mv/img/faces/Actor2_7.png" id="3_5xsli"]
+[ext_resource type="Texture2D" uid="uid://cm14hnj3gln6t" path="res://Assets/rpg_maker_mv/img/faces/Actor3_8.png" id="4_syedd"]
+
+[node name="save_button_prefab" type="Button" unique_id=864498860 node_paths=PackedStringArray("label")]
+custom_minimum_size = Vector2(0, 150)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -472.0
+offset_top = -88.0
+offset_right = 472.0
+offset_bottom = 88.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_cjild")
+script = ExtResource("2_5xsli")
+label = NodePath("MarginContainer/HBoxContainer/Control/MarginContainer/Label")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1164800888]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=438642787]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="MarginContainer/HBoxContainer" unique_id=1242621677]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/Control" unique_id=1055077672]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/Control/MarginContainer" unique_id=1920586486]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Save Slot #1
+Time: 2:00:00
+Completed: 100%"
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=2047853799]
+layout_mode = 2
+texture = ExtResource("1_d5ssr")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/TextureRect" unique_id=24805375]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 5
+text = "Nv.99"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="TextureRect2" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1935562388]
+layout_mode = 2
+texture = ExtResource("2_cjild")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/TextureRect2" unique_id=141360326]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 5
+text = "Nv.99"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="TextureRect3" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1093686804]
+layout_mode = 2
+texture = ExtResource("3_5xsli")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/TextureRect3" unique_id=2032999118]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 5
+text = "Nv.99"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="TextureRect4" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=101954192]
+layout_mode = 2
+texture = ExtResource("4_syedd")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/TextureRect4" unique_id=451299822]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 5
+text = "Nv.99"
+horizontal_alignment = 1
+vertical_alignment = 2

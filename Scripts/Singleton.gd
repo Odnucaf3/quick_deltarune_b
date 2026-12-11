@@ -23,6 +23,8 @@ const cancelInput: String = "ui_cancel"
 @export var audioStreamPlayer_damage_tp: AudioStreamPlayer
 @export var audioStreamPlayer_status_remove: AudioStreamPlayer
 @export var audioStreamPlayer_graze: AudioStreamPlayer
+@export var audioStreamPlayer_chest_open: AudioStreamPlayer
+@export var audioStreamPlayer_saved: AudioStreamPlayer
 #-------------------------------------------------------------------------------
 @export_category("BGM")
 @export var audioStreamPlayer_bgm: AudioStreamPlayer
@@ -35,6 +37,10 @@ var bgm_position: float
 @export_category("Misc")
 @export var fps_label: Label
 @export var option_menu: Option_Menu
+#-------------------------------------------------------------------------------
+const saveData_name : String = "Save"
+const saveData_path : String = "user://Save/"
+var currentSaveData_Json: Dictionary;
 #-------------------------------------------------------------------------------
 const v_scroll_value: int = 90
 #-------------------------------------------------------------------------------
@@ -433,6 +439,11 @@ func Move_to_Button_by_Unequip(_b:Button):
 	audioStreamPlayer_selected.stop()
 	audioStreamPlayer_unequip.play()
 #-------------------------------------------------------------------------------
+func Move_to_Button_by_Saved(_b:Button):
+	Move_to_Button(_b)
+	audioStreamPlayer_selected.stop()
+	audioStreamPlayer_saved.play()
+#-------------------------------------------------------------------------------
 func Move_to_Button_by_Cancel(_b:Button):
 	Move_to_Button(_b)
 	Common_Canceled()
@@ -469,6 +480,9 @@ func Play_SFX_Damage_TP() -> void:
 #-------------------------------------------------------------------------------
 func Play_SFX_Status_Remove() -> void:
 	audioStreamPlayer_status_remove.play()
+#-------------------------------------------------------------------------------
+func Play_SFX_Chest_Open() -> void:
+	audioStreamPlayer_chest_open.play()
 #-------------------------------------------------------------------------------
 func Play_BGM_Title():
 	audioStreamPlayer_bgm.stream = bgm_title
@@ -709,5 +723,58 @@ func ResetGame() -> void:
 	if(Input.is_action_just_pressed("Debug_Reset")):
 		get_tree().reload_current_scene()
 	#-------------------------------------------------------------------------------
+#endregion
+#-------------------------------------------------------------------------------
+#region PLAYER DATA SAVE SYSTEM
+#-------------------------------------------------------------------------------
+func SaveCurrent_SaveData_Json():
+	Save_SaveData_Json(int(option_menu.optionSaveData_Json["saveIndex"]))
+#-------------------------------------------------------------------------------
+func Save_SaveData_Json(_index:int):
+	DirAccess.make_dir_absolute(saveData_path)
+	#-------------------------------------------------------------------------------
+	var _jsonString :String = JSON.stringify(currentSaveData_Json)
+	#-------------------------------------------------------------------------------
+	var _jsonFile: FileAccess = FileAccess.open(Get_SaveDataPath_Json(_index),FileAccess.WRITE)
+	_jsonFile.store_line(_jsonString)
+	_jsonFile.close()
+#-------------------------------------------------------------------------------
+func Delete_SaveData_Json(_i:int) -> void:
+	var _path: String = Get_SaveDataPath_Json(_i)
+	#-------------------------------------------------------------------------------
+	if(ResourceLoader.exists(_path)):
+		DirAccess.remove_absolute(_path)
+	#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
+func LoadCurrent_SaveData_Json() -> Dictionary:
+	return Load_SaveData_Json(int(option_menu.optionSaveData_Json["saveIndex"]))
+#-------------------------------------------------------------------------------
+func Load_SaveData_Json(_i:int) -> Dictionary:
+	var _path: String = Get_SaveDataPath_Json(_i)
+	#-------------------------------------------------------------------------------
+	if(ResourceLoader.exists(_path)):
+		var _jsonFile: FileAccess = FileAccess.open(_path, FileAccess.READ)
+		var _jsonString: String = _jsonFile.get_as_text()
+		_jsonFile.close()
+		var _saveData: Dictionary = JSON.parse_string(_jsonString)
+		return _saveData
+	#-------------------------------------------------------------------------------
+	else:
+		return CreateNew_SaveData_Json()
+	#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
+func CreateNew_SaveData_Json() -> Dictionary:
+	var _saveData: Dictionary = {}
+	#-------------------------------------------------------------------------------
+	return _saveData
+#-------------------------------------------------------------------------------
+func Get_SaveDataPath_Json(_i:int) -> String:
+	var _path: String = saveData_path+saveData_name+str(_i)+".json"
+	return _path
+#-------------------------------------------------------------------------------
+func GetCurrent_SaveDataPath_Json() -> String:
+	var _path: String = saveData_path + saveData_name + str(int(option_menu.optionSaveData_Json["saveIndex"]))+".json"
+	return _path
+#-------------------------------------------------------------------------------
 #endregion
 #-------------------------------------------------------------------------------

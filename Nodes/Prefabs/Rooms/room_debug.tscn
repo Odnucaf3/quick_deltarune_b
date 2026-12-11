@@ -23,14 +23,22 @@
 [ext_resource type="PackedScene" uid="uid://bc8v771gubk7h" path="res://Nodes/Prefabs/Characters/character_monster_1.tscn" id="24_u0f36"]
 [ext_resource type="Script" uid="uid://dklhc6levcinn" path="res://Scripts/Debug/debug_chest.gd" id="24_wa54n"]
 [ext_resource type="PackedScene" uid="uid://coq254ffrmvdd" path="res://Nodes/Prefabs/Fighters/fighter_monster_1.tscn" id="25_4bgsx"]
+[ext_resource type="Script" uid="uid://ck6vbg7epahmp" path="res://Scripts/Resources/action_serializable.gd" id="25_nrwe1"]
 [ext_resource type="PackedScene" uid="uid://bu2vmxje5apxo" path="res://Nodes/Prefabs/Chests/chest_1.tscn" id="25_wa54n"]
 [ext_resource type="PackedScene" uid="uid://ojyd6on1eykw" path="res://Nodes/Prefabs/Chests/chest_2.tscn" id="26_wa54n"]
 [ext_resource type="PackedScene" uid="uid://dh53dt5nfgi51" path="res://Nodes/Prefabs/Chests/chest_3.tscn" id="27_nrwe1"]
 [ext_resource type="PackedScene" uid="uid://dm8q165jsp2rr" path="res://Nodes/Prefabs/Chests/chest_4.tscn" id="28_4x7wb"]
+[ext_resource type="Resource" uid="uid://1ittax2epliw" path="res://Resources/Items/item_1_1_3_0.tres" id="28_mge5a"]
 [ext_resource type="PackedScene" uid="uid://pilo3o01wm6w" path="res://Nodes/Prefabs/Chests/chest_5.tscn" id="29_s18a3"]
+[ext_resource type="Resource" uid="uid://birmkdm54gbji" path="res://Resources/Equips/equip_1_0_5.tres" id="29_y7wws"]
 [ext_resource type="PackedScene" uid="uid://v0agndgaor1a" path="res://Nodes/Prefabs/Chests/chest_6.tscn" id="30_mge5a"]
+[ext_resource type="Resource" uid="uid://bj3cirf4tf4de" path="res://Resources/Equips/equip_3_0_1.tres" id="30_oqhrw"]
 [ext_resource type="PackedScene" uid="uid://cpvxgkuvx4b06" path="res://Nodes/Prefabs/Chests/chest_7.tscn" id="31_q3qgc"]
+[ext_resource type="Script" uid="uid://bcch2fq7bh15d" path="res://Scripts/Resources/equip_serializable.gd" id="31_t7wg3"]
 [ext_resource type="PackedScene" uid="uid://dcwty6hphofpk" path="res://Nodes/Prefabs/Chests/chest_8.tscn" id="32_y7wws"]
+[ext_resource type="Script" uid="uid://dosow2j1xm5y3" path="res://Scripts/Resources/key_serializable.gd" id="34_5aghj"]
+[ext_resource type="Resource" uid="uid://colpsxoj4u4sw" path="res://Resources/Keys/key_1.tres" id="35_hpvus"]
+[ext_resource type="PackedScene" uid="uid://dmemp2cvm6lvl" path="res://Nodes/Prefabs/Debug/bonfire_debug.tscn" id="39_oqhrw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nrwe1"]
 radius = 18.027756
@@ -39,6 +47,12 @@ radius = 18.027756
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qeicn"]
 radius = 12.0415945
+
+[sub_resource type="Resource" id="Resource_t7wg3"]
+script = ExtResource("25_nrwe1")
+action_resource = ExtResource("28_mge5a")
+hold = 4
+metadata/_custom_type_script = "uid://ck6vbg7epahmp"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_en4w2"]
 size = Vector2(20, 6)
@@ -52,11 +66,28 @@ size = Vector2(20, 6)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3em1u"]
 size = Vector2(35, 11)
 
+[sub_resource type="Resource" id="Resource_mtqd3"]
+script = ExtResource("31_t7wg3")
+equip_resource = ExtResource("29_y7wws")
+stored = 2
+metadata/_custom_type_script = "uid://bcch2fq7bh15d"
+
+[sub_resource type="Resource" id="Resource_ydket"]
+script = ExtResource("31_t7wg3")
+equip_resource = ExtResource("30_oqhrw")
+stored = 3
+metadata/_custom_type_script = "uid://bcch2fq7bh15d"
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5dj4o"]
 size = Vector2(20, 6)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5t6d6"]
 size = Vector2(35, 11)
+
+[sub_resource type="Resource" id="Resource_5aghj"]
+script = ExtResource("34_5aghj")
+key_resource = ExtResource("35_hpvus")
+metadata/_custom_type_script = "uid://dosow2j1xm5y3"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3jtwg"]
 size = Vector2(20, 6)
@@ -93,7 +124,7 @@ offset_right = 864.0
 offset_bottom = 336.0
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=73422924]
-z_index = -1
+z_index = -2
 y_sort_enabled = true
 tile_map_data = PackedByteArray("AAACAP7/AAALAAIAAAACAP3/AAAGAAAAAAACAPz/BAAJAAMAAAACAPv/BAAJAAIAAAABAP7/AAAIAAEAAAABAP3/AAAFAAAAAAABAPz/BAAJAAMAAAABAPv/BAAJAAIAAAAAAP7/BAAAAAAAAAAAAP3/AAACAAMAAAAAAPz/BAAJAAMAAAAAAPv/BAAJAAIAAAAFAP3/AAAGAAAAAAAEAP3/AAAFAAAAAAADAP3/AAACAAMAAAAFAPz/BAAJAAMAAAAFAPv/BAAJAAIAAAAJAP3/AAACAAMAAAAIAP3/AAACAAMAAAAHAP3/AAACAAMAAAAGAP3/AAACAAMAAAAMAP7/BAAKAAAAAAAMAP3/AAACAAMAAAAMAPz/BAAJAAMAAAALAP7/BAAKAAAAAAALAP3/AAACAAMAAAALAPz/BAAJAAMAAAAKAP7/BAAKAAAAAAAKAP3/AAACAAMAAAAKAPz/BAAJAAMAAAACAP//AAALAAIAAAABAP//AAAIAAEAAAAAAP//BAAAAAEAAAD/////AAALAAIAAAD///7/AAALAAIAAAD///3/AAAGAAAAAAD///z/BAAJAAMAAAD+/wAAAAAIAAEAAAD+////AAAIAAEAAAD+//7/AAAIAAEAAAD+//3/AAAIAAAAAAD+//z/BAAJAAMAAAD+//v/BAAJAAIAAAANAAAABAAJAAIAAAANAP//BAAJAAIAAAANAP7/BAAKAAAAAAANAP3/AAACAAMAAAANAPz/BAAJAAMAAAANAPv/BAAJAAIAAAAMAAAABAAJAAIAAAALAAAABAAJAAIAAAAKAAAABAAJAAIAAAAJAAAABAAJAAIAAAAIAAAABAAJAAIAAAAHAAAABAAJAAIAAAAGAAAABAAJAAIAAAAFAAAABAAJAAIAAAAEAAAABAAJAAIAAAADAAAABAAIAAEAAAACAAAAAAALAAIAAAABAAAAAAAIAAEAAAAAAAAABAAAAAEAAAD//wAAAAALAAIAAAAMAP//BAAJAAIAAAALAP//BAAJAAIAAAAKAP//BAAJAAIAAAAJAP//BAAJAAIAAAAJAP7/BAAKAAAAAAAIAP//BAAJAAIAAAAIAP7/BAAKAAAAAAAHAP//BAAJAAIAAAAHAP7/BAAKAAAAAAAGAP//BAAFAAEAAAAGAP7/BAAIAAAAAAAFAP7/AAALAAMAAAAEAP7/AAAIAAMAAAADAP//BAAEAAEAAAADAP7/BAAAAAAAAAAMAPv/BAAJAAIAAAALAPv/BAAJAAIAAAAKAPv/BAAJAAIAAAAJAPz/BAAJAAMAAAAJAPv/BAAJAAIAAAAIAPz/BAAJAAMAAAAIAPv/BAAJAAIAAAAHAPz/BAAJAAMAAAAHAPv/BAAJAAIAAAAGAPz/BAAJAAMAAAAGAPv/BAAJAAIAAAAEAPz/BAAJAAMAAAAEAPv/BAAJAAIAAAADAPz/BAAJAAMAAAADAPv/BAAJAAIAAAD9/wAABAALAAIAAAD9////BAALAAIAAAD9//7/BAALAAIAAAD9//3/BAALAAIAAAD9//z/BAAGAAIAAAD9//v/BAAJAAIAAAD///v/BAAJAAIAAAAOAAAABAALAAIAAAAOAP//BAALAAIAAAAOAP7/BAALAAAAAAAOAP3/AAACAAMAAAAOAPz/BAAJAAMAAAAOAPv/BAAJAAIAAAD8/wAABAAIAAEAAAD8////BAAIAAEAAAD8//7/BAAIAAEAAAD8//3/BAAIAAEAAAD8//z/BAAIAAEAAAD8//v/BAAIAAEAAAAPAP3/AAAFAAAAAAAQAP//AAALAAIAAAAQAP7/AAALAAIAAAAQAP3/AAALAAAAAAAPAP//AAAIAAEAAAAPAP7/AAAIAAEAAAARAAAABAAIAAEAAAAQAAAAAAALAAIAAAAPAAAAAAAIAAEAAAARAP//BAAIAAEAAAARAP7/BAAIAAEAAAARAP3/BAAIAAEAAAARAPz/BAAFAAIAAAARAPv/BAAJAAIAAAAQAPz/BAAJAAMAAAAQAPv/BAAJAAIAAAAPAPz/BAAJAAMAAAAPAPv/BAAJAAIAAAARAPr/BAAJAAIAAAAQAPr/BAAJAAIAAAAPAPr/BAAJAAIAAAAOAPr/BAAJAAIAAAANAPr/BAAJAAIAAAAMAPr/BAAJAAIAAAALAPr/BAAJAAIAAAAKAPr/BAAJAAIAAAAJAPr/BAAJAAIAAAAIAPr/BAAJAAIAAAAHAPr/BAAJAAIAAAAGAPr/BAAJAAIAAAAFAPr/BAAJAAIAAAAEAPr/BAAJAAIAAAADAPr/BAAJAAIAAAACAPr/BAAJAAIAAAABAPr/BAAJAAIAAAAAAPr/BAAJAAIAAAD///r/BAAJAAIAAAD+//r/BAAJAAIAAAD9//r/BAAJAAIAAAD8//r/BAAIAAEAAAASAAAABAALAAIAAAASAP//BAALAAIAAAASAP7/BAALAAIAAAASAP3/BAALAAIAAAASAPz/BAALAAIAAAASAPv/BAALAAIAAAASAPr/BAALAAIAAAASAAEABAALAAIAAAARAAEABAAIAAEAAAAQAAEAAAALAAIAAAAPAAEAAAAIAAEAAAAOAAEABAALAAIAAAANAAEABAAJAAIAAAAMAAEABAAJAAIAAAALAAEABAAJAAIAAAAKAAEABAAJAAIAAAAJAAEABAAJAAIAAAAIAAEABAAJAAIAAAAHAAEABAAJAAIAAAAGAAEABAAJAAIAAAAFAAEABAAJAAIAAAAEAAEABAAJAAIAAAADAAEABAAIAAEAAAACAAEAAAALAAIAAAABAAEAAAAIAAEAAAAAAAEABAAAAAEAAAD//wEAAAALAAMAAAD+/wEAAAAIAAMAAAD9/wEABAALAAIAAAD8/wEABAAIAAEAAAAPAPn/BAAKAAAAAAAOAPn/BAAKAAAAAAANAPn/BAAKAAAAAAAMAPn/BAAKAAAAAAALAPn/BAAKAAAAAAAKAPn/BAAKAAAAAAAJAPn/BAAKAAAAAAAIAPn/BAAKAAAAAAAHAPn/BAAKAAAAAAAGAPn/BAAKAAAAAAAFAPn/BAAKAAAAAAAEAPn/BAAKAAAAAAADAPn/BAAKAAAAAAACAPn/BAAKAAAAAAABAPn/BAAKAAAAAAAAAPn/BAAKAAAAAAD///n/BAAKAAAAAAD+//n/BAAKAAAAAAD9//n/BAAKAAAAAAD8//n/BAAIAAAAAAASAPn/BAALAAAAAAARAPn/BAAKAAAAAAAQAPn/BAAKAAAAAAD8/wIABAAIAAEAAAD9/wIABAAGAAEAAAD+/wIABAAKAAAAAAD//wIABAAKAAAAAAAAAAIABAAHAAEAAAABAAIAAAAIAAEAAAADAAIABAAIAAEAAAACAAIAAAALAAIAAAAEAAIABAAJAAIAAAAFAAIABAAJAAIAAAAGAAIABAAJAAIAAAAHAAIABAAJAAIAAAAIAAIABAAJAAIAAAAJAAIABAAJAAIAAAAKAAIABAAJAAIAAAALAAIABAAJAAIAAAAMAAIABAAJAAIAAAANAAIABAAJAAIAAAAOAAIABAALAAIAAAAPAAIAAAAIAAEAAAAQAAIAAAALAAIAAAARAAIABAAIAAEAAAASAAIABAALAAIAAAD8/wMABAAIAAEAAAD9/wMABAAJAAIAAAD+/wMABAAJAAIAAAD//wMABAAJAAIAAAAAAAMABAALAAIAAAABAAMAAAAIAAEAAAACAAMAAAALAAIAAAADAAMABAAIAAEAAAAEAAMABAAJAAIAAAAFAAMABAAJAAIAAAAGAAMABAAJAAIAAAAHAAMABAAJAAIAAAAIAAMABAAJAAIAAAD8/wQABAAIAAEAAAD9/wQABAAJAAIAAAD+/wQABAAJAAIAAAD//wQABAAJAAIAAAAAAAQABAALAAIAAAACAAQAAAALAAIAAAABAAQAAAAIAAEAAAAEAAQABAAJAAIAAAADAAQABAAIAAEAAAAFAAQABAAJAAIAAAAHAAQABAAJAAIAAAAGAAQABAAJAAIAAAAIAAQABAAJAAIAAAAJAAQABAAJAAIAAAAKAAQABAAJAAIAAAALAAQABAAJAAIAAAAMAAQABAAJAAIAAAANAAQABAAJAAIAAAAOAAQABAALAAIAAAAPAAQAAAAIAAEAAAAQAAQAAAALAAIAAAARAAQABAAIAAEAAAASAAQABAALAAIAAAASAAMABAALAAIAAAARAAMABAAIAAEAAAAQAAMAAAALAAIAAAAPAAMAAAAIAAEAAAAOAAMABAALAAIAAAANAAMABAAJAAIAAAAKAAMABAAJAAIAAAAJAAMABAAJAAIAAAALAAMABAAJAAIAAAAMAAMABAAJAAIAAAABAAUAAAAIAAMAAAACAAUAAAALAAMAAAD8/wUABAAIAAEAAAD9/wUABAAJAAIAAAD+/wUABAAJAAIAAAD//wUABAAJAAIAAAAAAAUABAALAAIAAAAAAAYABAAGAAEAAAABAAYABAAKAAAAAAACAAYABAAKAAAAAAADAAYABAAFAAEAAAADAAUABAAIAAEAAAD8/wYABAAIAAEAAAD9/wYABAAJAAIAAAD+/wYABAAJAAIAAAD//wYABAAJAAIAAAD//wcABAAJAAMAAAAAAAcABAAJAAMAAAASAAcABAALAAMAAAASAAYABAALAAIAAAARAAcABAAJAAMAAAARAAYABAAFAAEAAAAQAAcABAAJAAMAAAAQAAYABAAKAAAAAAAPAAcABAAJAAMAAAAPAAYABAAKAAAAAAAOAAcABAAJAAMAAAAOAAYABAAGAAEAAAANAAcABAAJAAMAAAANAAYABAAJAAIAAAAMAAcABAAJAAMAAAAMAAYABAAJAAIAAAALAAcABAAJAAMAAAALAAYABAAJAAIAAAAKAAcABAAJAAMAAAAKAAYABAAJAAIAAAAJAAcABAAJAAMAAAAJAAYABAAJAAIAAAAIAAcABAAJAAMAAAAIAAYABAAJAAIAAAAHAAcABAAJAAMAAAAHAAYABAAJAAIAAAAGAAcABAAJAAMAAAAGAAYABAAJAAIAAAAFAAcABAAJAAMAAAAFAAYABAAJAAIAAAAEAAcABAAJAAMAAAAEAAYABAAJAAIAAAADAAcABAAJAAMAAAACAAcABAAJAAMAAAABAAcABAAJAAMAAAD+/wcABAAJAAMAAAD9/wcABAAJAAMAAAD8/wcABAAIAAMAAAASAAUABAALAAIAAAARAAUABAAIAAEAAAAQAAUAAAALAAMAAAAPAAUAAAAIAAMAAAAOAAUABAALAAIAAAANAAUABAAJAAIAAAAMAAUABAAJAAIAAAALAAUABAAJAAIAAAAKAAUABAAJAAIAAAAJAAUABAAJAAIAAAAIAAUABAAJAAIAAAAHAAUABAAJAAIAAAAGAAUABAAJAAIAAAAFAAUABAAJAAIAAAAEAAUABAAJAAIAAAAFAP//BAAKAAAAAAAEAP//BAAKAAAAAAA=")
 tile_set = ExtResource("14_drjdw")
@@ -170,18 +201,22 @@ text = "Battles"
 [node name="debug_npc_ally_1" parent="." unique_id=1182988866 node_paths=PackedStringArray("room_root") instance=ExtResource("7_mge5a")]
 position = Vector2(-49, -65)
 room_root = NodePath("..")
+character_prefab = ExtResource("16_eqicb")
 
 [node name="debug_npc_ally_2" parent="." unique_id=2015580163 node_paths=PackedStringArray("room_root") instance=ExtResource("8_q3qgc")]
 position = Vector2(-49, -17)
 room_root = NodePath("..")
+character_prefab = ExtResource("12_t6jq3")
 
 [node name="debug_npc_ally_3" parent="." unique_id=2037636596 node_paths=PackedStringArray("room_root") instance=ExtResource("9_y7wws")]
 position = Vector2(-49, 31)
 room_root = NodePath("..")
+character_prefab = ExtResource("14_gifvk")
 
 [node name="debug_npc_ally_4" parent="." unique_id=445643076 node_paths=PackedStringArray("room_root") instance=ExtResource("10_oqhrw")]
 position = Vector2(-48, 80)
 room_root = NodePath("..")
+character_prefab = ExtResource("16_wa54n")
 
 [node name="debug_merchant" parent="." unique_id=1455778858 node_paths=PackedStringArray("room_root") instance=ExtResource("11_mge5a")]
 position = Vector2(239, -65)
@@ -361,9 +396,10 @@ shape = SubResource("CircleShape2D_nrwe1")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_6/StaticBody2D" unique_id=158190449]
 shape = SubResource("CircleShape2D_k5qyk")
 
-[node name="debug_item" type="Node2D" parent="." unique_id=468066386 node_paths=PackedStringArray("interactable")]
+[node name="debug_item" type="Node2D" parent="." unique_id=468066386 node_paths=PackedStringArray("root_room", "interactable")]
 position = Vector2(-72, -120)
 script = ExtResource("17_5dj4o")
+root_room = NodePath("..")
 interactable = NodePath("Interactable_Script")
 
 [node name="item" parent="debug_item" unique_id=1744063847 instance=ExtResource("18_3jtwg")]
@@ -382,6 +418,7 @@ shape = SubResource("CircleShape2D_qeicn")
 [node name="debug_chest_1" type="Node2D" parent="." unique_id=425772522 node_paths=PackedStringArray("interactable", "chest_node")]
 position = Vector2(96, -72)
 script = ExtResource("24_wa54n")
+item_consumable = Array[ExtResource("25_nrwe1")]([SubResource("Resource_t7wg3")])
 interactable = NodePath("Interactable_Script")
 chest_node = NodePath("chest_1")
 
@@ -407,6 +444,7 @@ shape = SubResource("RectangleShape2D_lcbh6")
 [node name="debug_chest_2" type="Node2D" parent="." unique_id=9315766 node_paths=PackedStringArray("interactable", "chest_node")]
 position = Vector2(96, -24)
 script = ExtResource("24_wa54n")
+money = 500
 interactable = NodePath("Interactable_Script")
 chest_node = NodePath("chest_2")
 
@@ -432,6 +470,7 @@ shape = SubResource("RectangleShape2D_3em1u")
 [node name="debug_chest_3" type="Node2D" parent="." unique_id=170351206 node_paths=PackedStringArray("interactable", "chest_node")]
 position = Vector2(96, 24)
 script = ExtResource("24_wa54n")
+item_equip = Array[ExtResource("31_t7wg3")]([SubResource("Resource_mtqd3"), SubResource("Resource_ydket")])
 interactable = NodePath("Interactable_Script")
 chest_node = NodePath("chest_3")
 
@@ -457,6 +496,7 @@ shape = SubResource("RectangleShape2D_5t6d6")
 [node name="debug_chest_4" type="Node2D" parent="." unique_id=33032848 node_paths=PackedStringArray("interactable", "chest_node")]
 position = Vector2(96, 72)
 script = ExtResource("24_wa54n")
+item_key = Array[ExtResource("34_5aghj")]([SubResource("Resource_5aghj")])
 interactable = NodePath("Interactable_Script")
 chest_node = NodePath("chest_4")
 
@@ -578,3 +618,9 @@ shape = SubResource("RectangleShape2D_wa54n")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_8/StaticBody2D" unique_id=1769655806]
 position = Vector2(0.5, -5)
 shape = SubResource("RectangleShape2D_qeicn")
+
+[node name="bonfire_debug" parent="." unique_id=1597409104 instance=ExtResource("39_oqhrw")]
+position = Vector2(368, -128)
+
+[node name="bonfire_debug2" parent="." unique_id=1601959940 instance=ExtResource("39_oqhrw")]
+position = Vector2(584, -128)

@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://dplha8kn7m3b"]
+
+[ext_resource type="Script" uid="uid://cr6jpphbl0k2v" path="res://Scripts/Prefabs/action_effect.gd" id="1_0fc63"]
+[ext_resource type="Texture2D" uid="uid://cg725yte3es36" path="res://Assets/rpg_maker_mv/img/animations/Revival1.png" id="1_k4wo3"]
+[ext_resource type="AudioStream" uid="uid://lovjt35uw88a" path="res://Assets/rpg_maker_mv/audio/se/Heal3.ogg" id="2_0fc63"]
+
+[sub_resource type="Animation" id="Animation_f712t"]
+resource_name = "RESET"
+length = 1.3333400695391
+step = 0.06666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("effect/Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.20000002, 0.26666668, 0.33333334, 0.39999998, 0.4666667, 0.5333334, 0.6, 0.6666666, 0.73333335, 0.79999995, 0.8666667, 0.93333334, 0.99999994, 1.0666666, 1.1333337),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 0, 1, 2, 3, 4, 5, 6, 4, 5, 6, 4, 5, 6, 4, 5, 6]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("effect/Sprite2D2:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.20000002, 0.26666668, 0.33333334, 0.40000004, 0.4666667, 0.53333336, 0.6, 0.6666667, 0.73333335, 0.8000001, 0.86666673, 0.9333334, 1, 1.0666667, 1.1333334, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("effect/Sprite2D2:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.1333333, 1.2666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("effect/Sprite2D:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 1.1333333, 1.2666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "audio"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AudioStreamPlayer")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("2_0fc63")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/4/use_blend = true
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v0pgt"]
+_data = {
+&"RESET": SubResource("Animation_f712t")
+}
+
+[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_0fc63"]
+
+[node name="revive" type="Node2D" unique_id=1487237683 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("1_0fc63")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="effect" type="Node2D" parent="." unique_id=1354572873]
+position = Vector2(0, -64)
+
+[node name="Sprite2D" type="Sprite2D" parent="effect" unique_id=750768852]
+self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("1_k4wo3")
+hframes = 5
+vframes = 5
+
+[node name="Sprite2D2" type="Sprite2D" parent="effect" unique_id=638002062]
+texture = ExtResource("1_k4wo3")
+hframes = 5
+vframes = 5
+frame = 7
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1708285701]
+libraries/ = SubResource("AnimationLibrary_v0pgt")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1728256193]
+stream = SubResource("AudioStreamPolyphonic_0fc63")
+bus = &"sfx"

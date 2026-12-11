@@ -431,6 +431,13 @@ signal next_signal
 var is_in_dialogue: bool = false
 var dialogue_tween: Tween
 #-------------------------------------------------------------------------------
+@export_category("Save Menu")
+@export var save_menu: Control
+@export var save_menu_confirm_button: Button
+@export var save_menu_teleport_button: Button
+@export var save_menu_back_button: Button
+@export var save_menu_saved_button: Button
+#-------------------------------------------------------------------------------
 @export_category("Confirm Buy Menu")
 @export var confirm_buy_menu: Control
 @export var confirm_buy_menu_item_name: Label
@@ -505,6 +512,7 @@ func _ready() -> void:
 	go_to_title_menu.hide()
 	money_menu.hide()
 	confirm_buy_menu.hide()
+	save_menu.hide()
 	singleton.Move_to_Button(pause_menu_button_skill)
 	#-------------------------------------------------------------------------------
 	Fill_the_ConsumableItems_Stored_from_Hold()
@@ -537,8 +545,7 @@ func _ready() -> void:
 	Set_Idiome()
 	button_next.hide()
 	#-------------------------------------------------------------------------------
-	Set_Party_Equip_at_the_Start(ally_fighter_party)
-	Set_Fighter_0()
+	Load_All_Data()
 	#-------------------------------------------------------------------------------
 	hitbox.grazebox.global_scale = Get_CircleSprite_Scale(hitbox.grazebox_radius)
 	#-------------------------------------------------------------------------------
@@ -547,7 +554,7 @@ func _ready() -> void:
 	#B_Dialogue_Test()
 	#-------------------------------------------------------------------------------
 	for _i in ally_character_party.size():
-		Player_Anim_Walk_1(ally_character_party[_i], Vector2(0,1))
+		Player_Anim_Idle_1(ally_character_party[_i], Vector2(0,1))
 	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
 func _physics_process(_delta: float) -> void:
@@ -5639,6 +5646,10 @@ func Play_Fighter_Animation_Hurt(_fighter_node:Fighter_Node):
 		AnimationTree_StateMachine_Set(_fighter_node.animation_tree, state_machine_layer_1, "Hurt_2")
 	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
+func Play_Fighter_Animation_Heal(_fighter_node:Fighter_Node):
+	AnimationTree_StateMachine_Set(_fighter_node.animation_tree, "override_StateMachine/", "Heal")
+	AnimationTree_OneShot_Set(_fighter_node.animation_tree, "Heal_OneShot/", true)
+#-------------------------------------------------------------------------------
 func Play_Fighter_Animation_Down(_fighter_node:Fighter_Node):
 	AnimationTree_StateMachine_Set(_fighter_node.animation_tree, state_machine_layer_1, "Down")
 #-------------------------------------------------------------------------------
@@ -5654,25 +5665,18 @@ func Create_All_Fighter_UI():
 func Delete_All_Fighters_UI():
 	#-------------------------------------------------------------------------------
 	for _i in ally_fighter_party.size():
-		ally_fighter_party[_i].fighter_ui.queue_free()
-		ally_fighter_party[_i].fighter_ui = null
+		#-------------------------------------------------------------------------------
+		if(ally_fighter_party[_i].fighter_ui != null):
+			ally_fighter_party[_i].fighter_ui.queue_free()
+			ally_fighter_party[_i].fighter_ui = null
+		#-------------------------------------------------------------------------------
 	#-------------------------------------------------------------------------------
 	for _i in enemy_fighter_party.size():
-		enemy_fighter_party[_i].fighter_ui.queue_free()
-		enemy_fighter_party[_i].fighter_ui = null
-	#-------------------------------------------------------------------------------
-#-------------------------------------------------------------------------------
-func Show_All_Fighters_UI():
-	#-------------------------------------------------------------------------------
-	for _i in ally_fighter_party.size():
-		ally_fighter_party[_i].fighter_ui.show()
-		ally_fighter_party[_i].fighter_ui.hp_root.show()
-		ally_fighter_party[_i].fighter_ui.button_root.hide()
-	#-------------------------------------------------------------------------------
-	for _i in enemy_fighter_party.size():
-		enemy_fighter_party[_i].fighter_ui.show()
-		enemy_fighter_party[_i].fighter_ui.hp_root.show()
-		enemy_fighter_party[_i].fighter_ui.button_root.hide()
+		#-------------------------------------------------------------------------------
+		if(enemy_fighter_party[_i].fighter_ui != null):
+			enemy_fighter_party[_i].fighter_ui.queue_free()
+			enemy_fighter_party[_i].fighter_ui = null
+		#-------------------------------------------------------------------------------
 	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
 func Create_Fighter_UI(_fighter_node:Fighter_Node, _fighter_ui_prefab:PackedScene):
@@ -5784,6 +5788,7 @@ func Enter_Battle(_array_enemy_party:Array[Fighter_Node]):
 	Set_Screen_Limits()
 	tp_bar.show()
 	Add_Enemy_Party(_array_enemy_party)
+	Delete_All_Fighters_UI()
 	Create_All_Fighter_UI()
 	#-------------------------------------------------------------------------------
 	await Enter_and_Retry_Battle_Common_1()
@@ -5799,7 +5804,8 @@ func You_Retry(_array_enemy_party:Array[Fighter_Node]):
 	await Fade_Out_Override()
 	#-------------------------------------------------------------------------------
 	Add_Enemy_Party(_array_enemy_party)
-	Show_All_Fighters_UI()
+	Delete_All_Fighters_UI()
+	Create_All_Fighter_UI()
 	#-------------------------------------------------------------------------------
 	await Enter_and_Retry_Battle_Common_1()
 	await Enter_and_Retry_Battle_Common_2()
@@ -6324,7 +6330,7 @@ func Do_Ally_Action_0(_user:Fighter_Node):
 func Do_Repeat_Action_1(_user:Fighter_Node, _target:Fighter_Node):
 	var _action_serializable: Action_Serializable = _user.action_serializable
 	#-------------------------------------------------------------------------------
-	Play_Action_Animation(_action_serializable.action_resource.animation_prefab, _target)
+	await Play_Action_Animation_on_1_Target(_user, _target)
 	await Seconds(_action_serializable.action_resource.animation_timer_1)
 	#-------------------------------------------------------------------------------
 	for _i in _action_serializable.action_resource.repeat:
@@ -6375,10 +6381,7 @@ func Is_Fighter_Alive(_target:Fighter_Node, _target_party:Array[Fighter_Node]) -
 func Do_Repeat_Action_All(_user:Fighter_Node, _target_array:Array[Fighter_Node]):
 	var _action_serializable: Action_Serializable = _user.action_serializable
 	#-------------------------------------------------------------------------------
-	for _i in _target_array.size():
-		Play_Action_Animation(_action_serializable.action_resource.animation_prefab, _target_array[_i])
-		await Seconds(0.3)
-	#-------------------------------------------------------------------------------
+	await Play_Action_Animation_on_All_Target(_user, _target_array)
 	await Seconds(_action_serializable.action_resource.animation_timer_1)
 	#-------------------------------------------------------------------------------
 	for _i in _target_array.size():
@@ -6393,10 +6396,7 @@ func Do_Repeat_Action_All(_user:Fighter_Node, _target_array:Array[Fighter_Node])
 func Do_Repeat_Action_Random(_user:Fighter_Node, _target_array:Array[Fighter_Node]):
 	var _action_serializable: Action_Serializable = _user.action_serializable
 	#-------------------------------------------------------------------------------
-	for _i in _target_array.size():
-		Play_Action_Animation(_action_serializable.action_resource.animation_prefab, _target_array[_i])
-		await Seconds(0.3)
-	#-------------------------------------------------------------------------------
+	await Play_Action_Animation_on_Random_Target(_user, _target_array)
 	await Seconds(_action_serializable.action_resource.animation_timer_1)
 	#-------------------------------------------------------------------------------
 	for _i in _action_serializable.action_resource.repeat:
@@ -6405,40 +6405,12 @@ func Do_Repeat_Action_Random(_user:Fighter_Node, _target_array:Array[Fighter_Nod
 		await Seconds(0.15)
 	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
-func Do_Target_Animation_Action_Depending_of_Type(_user:Fighter_Node, _target_array:Array[Fighter_Node], _action_serializable:Action_Serializable):
+func Play_Action_Animation_on_1_Target(_user:Fighter_Node, _target:Fighter_Node):
+	var _action_resource: Action_Resource = _user.action_serializable.action_resource
 	#-------------------------------------------------------------------------------
-	match(_action_serializable.action_resource.myACTION_ANIMATION_TYPE):
+	match(_action_resource.myACTION_ANIMATION_TYPE):
 		Action_Resource.ACTION_ANIMATION_TYPE.ON_TARGET:
-			#-------------------------------------------------------------------------------
-			match(_action_serializable.action_resource.myTARGET):
-				Action_Resource.TARGET.ENEMY_1:
-					pass
-				#-------------------------------------------------------------------------------
-				Action_Resource.TARGET.ALLY_1:
-					pass
-				#-------------------------------------------------------------------------------
-				Action_Resource.TARGET.ALLY_DOWN_1:
-					pass
-				#-------------------------------------------------------------------------------
-				Action_Resource.TARGET.USER:
-					pass
-				#-------------------------------------------------------------------------------
-				Action_Resource.TARGET.ENEMY_ALL:
-					pass
-				#-------------------------------------------------------------------------------
-				Action_Resource.TARGET.ALLY_ALL:
-					pass
-				#-------------------------------------------------------------------------------
-				Action_Resource.TARGET.ALLY_DOWN_ALL:
-					pass
-				#-------------------------------------------------------------------------------
-				Action_Resource.TARGET.ENEMY_RANDOM:
-					pass
-				#-------------------------------------------------------------------------------
-				Action_Resource.TARGET.ALLY_RANDOM:
-					pass
-				#-------------------------------------------------------------------------------
-			#-------------------------------------------------------------------------------
+			Play_Action_Animation(_action_resource.animation_prefab, _target)
 		#-------------------------------------------------------------------------------
 		Action_Resource.ACTION_ANIMATION_TYPE.ON_PARTY:
 			pass
@@ -6448,12 +6420,48 @@ func Do_Target_Animation_Action_Depending_of_Type(_user:Fighter_Node, _target_ar
 		#-------------------------------------------------------------------------------
 	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
-func Play_Action_Animation_on_All():
-	pass
+func Play_Action_Animation_on_All_Target(_user:Fighter_Node, _target_array:Array[Fighter_Node]):
+	var _action_resource: Action_Resource = _user.action_serializable.action_resource
 	#-------------------------------------------------------------------------------
-	#for _i in _target_array.size():
-		#Play_Action_Animation(_action_serializable.action_resource.animation_prefab, _target_array[_i])
-		#await Seconds(0.3)
+	match(_action_resource.myACTION_ANIMATION_TYPE):
+		Action_Resource.ACTION_ANIMATION_TYPE.ON_TARGET:
+			await Play_Action_Animation_on_Targets_Common(_user, _target_array)
+		#-------------------------------------------------------------------------------
+		Action_Resource.ACTION_ANIMATION_TYPE.ON_PARTY:
+			pass
+		#-------------------------------------------------------------------------------
+		Action_Resource.ACTION_ANIMATION_TYPE.ON_CENTER:
+			pass
+		#-------------------------------------------------------------------------------
+	#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
+func Play_Action_Animation_on_Random_Target(_user:Fighter_Node, _target_array:Array[Fighter_Node]):
+	var _action_resource: Action_Resource = _user.action_serializable.action_resource
+	#-------------------------------------------------------------------------------
+	match(_action_resource.myACTION_ANIMATION_TYPE):
+		Action_Resource.ACTION_ANIMATION_TYPE.ON_TARGET:
+			_target_array.shuffle()
+			await Play_Action_Animation_on_Targets_Common(_user, _target_array)
+		#-------------------------------------------------------------------------------
+		Action_Resource.ACTION_ANIMATION_TYPE.ON_PARTY:
+			pass
+		#-------------------------------------------------------------------------------
+		Action_Resource.ACTION_ANIMATION_TYPE.ON_CENTER:
+			pass
+		#-------------------------------------------------------------------------------
+	#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
+func Play_Action_Animation_on_Targets_Common(_user:Fighter_Node, _target_array:Array[Fighter_Node]):
+	var _action_serializable: Action_Serializable = _user.action_serializable
+	var _size: int = _target_array.size()
+	#-------------------------------------------------------------------------------
+	if(_size > 0):
+		#-------------------------------------------------------------------------------
+		for _i in _size-1:
+			Play_Action_Animation(_action_serializable.action_resource.animation_prefab, _target_array[_i])
+			await Seconds(0.3)
+		#-------------------------------------------------------------------------------
+		Play_Action_Animation(_action_serializable.action_resource.animation_prefab, _target_array[_size-1])
 	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
 #region CLASSIC RPG MATH FUNCTIONS
@@ -6680,7 +6688,7 @@ func Flying_PopUp_Null(_target:Fighter_Node):
 #-------------------------------------------------------------------------------
 func Change_Fighter_HP_by_Heal(_target:Fighter_Node, _value:int):
 	Change_Fighter_HP(_target, _value)
-	#Need Healing Animation.
+	Play_Fighter_Animation_Heal(_target)
 	singleton.Play_SFX_Heal()
 #-------------------------------------------------------------------------------
 func Change_Fighter_HP_by_Damage(_target:Fighter_Node, _value:int):
@@ -7917,7 +7925,8 @@ func Set_Fighter_0():
 	ally_character_party[0].position = Vector2.ZERO
 	#-------------------------------------------------------------------------------
 	for _i in range(1, ally_character_party.size()):
-		ally_character_party[_i].show()
+		#ally_character_party[_i].show()
+		ally_character_party[_i].hide()
 		ally_character_party[_i].reparent(world_2d)
 		#ally_fighter_party[_i].global_position = player_characterbody2d.global_position
 	#-------------------------------------------------------------------------------
@@ -8127,6 +8136,64 @@ func Duplicate_Fighter_Serializable(_fighter_serializable_old:Fighter_Serializab
 	#-------------------------------------------------------------------------------
 	return _fighter_serialziable_new
 #-------------------------------------------------------------------------------
+func SaveData_Fighter_Serializable(_character_node:Character_Node, _fighter_node:Fighter_Node) -> Dictionary:
+	var _dictionary: Dictionary = {}
+	#-------------------------------------------------------------------------------
+	var _fighter_serializable: Fighter_Serializable = _fighter_node.fighter_serializable
+	#-------------------------------------------------------------------------------
+	_dictionary["character_node"] = _character_node.scene_file_path
+	_dictionary["fighter_node"] = _fighter_node.scene_file_path
+	_dictionary["fighter_resource"] = _fighter_serializable.fighter_resource.resource_path
+	#-------------------------------------------------------------------------------
+	_dictionary["equip_weapon"] = SaveData_Equip_Slot_Serializable(_fighter_serializable.equip_weapon, Equip_Resource.EQUIP_TYPE.WEAPON)
+	_dictionary["equip_shield"] = SaveData_Equip_Slot_Serializable(_fighter_serializable.equip_shield, Equip_Resource.EQUIP_TYPE.SHIELD)
+	_dictionary["equip_head"] = SaveData_Equip_Slot_Serializable(_fighter_serializable.equip_head, Equip_Resource.EQUIP_TYPE.HEAD)
+	_dictionary["equip_body"] = SaveData_Equip_Slot_Serializable(_fighter_serializable.equip_body, Equip_Resource.EQUIP_TYPE.BODY)
+	_dictionary["equip_arms"] = SaveData_Equip_Slot_Serializable(_fighter_serializable.equip_arms, Equip_Resource.EQUIP_TYPE.ARMS)
+	_dictionary["equip_legs"] = SaveData_Equip_Slot_Serializable(_fighter_serializable.equip_legs, Equip_Resource.EQUIP_TYPE.LEGS)
+	_dictionary["equip_ring_1"] = SaveData_Equip_Slot_Serializable(_fighter_serializable.equip_ring_1, Equip_Resource.EQUIP_TYPE.RING)
+	_dictionary["equip_ring_2"] = SaveData_Equip_Slot_Serializable(_fighter_serializable.equip_ring_2, Equip_Resource.EQUIP_TYPE.RING)
+	_dictionary["equip_ring_3"] = SaveData_Equip_Slot_Serializable(_fighter_serializable.equip_ring_3, Equip_Resource.EQUIP_TYPE.RING)
+	_dictionary["equip_ring_4"] = SaveData_Equip_Slot_Serializable(_fighter_serializable.equip_ring_4, Equip_Resource.EQUIP_TYPE.RING)
+	#-------------------------------------------------------------------------------
+	var _status_effect_data: Array = []
+	#-------------------------------------------------------------------------------
+	for _i in _fighter_serializable.status_serializable_array.size():
+		var _status_effect_dictionary: Dictionary = SaveData_Status_Serializable(_fighter_serializable.status_serializable_array[_i])
+		_status_effect_data.append(_status_effect_dictionary)
+	#-------------------------------------------------------------------------------
+	_dictionary["status_serializable_array"] = _status_effect_data
+	#-------------------------------------------------------------------------------
+	return _dictionary
+#-------------------------------------------------------------------------------
+func LoadData_Fighter_Serializable(_dictionaty:Dictionary) -> Fighter_Serializable:
+	var _fighter_serializable: Fighter_Serializable = Fighter_Serializable.new()
+	#-------------------------------------------------------------------------------
+	_fighter_serializable.fighter_resource = load(_dictionaty["fighter_resource"]) as Fighter_Resource
+	#-------------------------------------------------------------------------------
+	_fighter_serializable.equip_weapon = LoadData_Equip_Slot_Serializable(_dictionaty.get("equip_weapon", Create_Equip_Slot_Serializable_0(Equip_Resource.EQUIP_TYPE.WEAPON)))
+	_fighter_serializable.equip_shield = LoadData_Equip_Slot_Serializable(_dictionaty.get("equip_shield", Create_Equip_Slot_Serializable_0(Equip_Resource.EQUIP_TYPE.SHIELD)))
+	_fighter_serializable.equip_head = LoadData_Equip_Slot_Serializable(_dictionaty.get("equip_head", Create_Equip_Slot_Serializable_0(Equip_Resource.EQUIP_TYPE.HEAD)))
+	_fighter_serializable.equip_body = LoadData_Equip_Slot_Serializable(_dictionaty.get("equip_body", Create_Equip_Slot_Serializable_0(Equip_Resource.EQUIP_TYPE.BODY)))
+	_fighter_serializable.equip_arms = LoadData_Equip_Slot_Serializable(_dictionaty.get("equip_arms", Create_Equip_Slot_Serializable_0(Equip_Resource.EQUIP_TYPE.ARMS)))
+	_fighter_serializable.equip_legs = LoadData_Equip_Slot_Serializable(_dictionaty.get("equip_legs", Create_Equip_Slot_Serializable_0(Equip_Resource.EQUIP_TYPE.LEGS)))
+	_fighter_serializable.equip_ring_1 = LoadData_Equip_Slot_Serializable(_dictionaty.get("equip_ring_1", Create_Equip_Slot_Serializable_0(Equip_Resource.EQUIP_TYPE.RING)))
+	_fighter_serializable.equip_ring_2 = LoadData_Equip_Slot_Serializable(_dictionaty.get("equip_ring_2", Create_Equip_Slot_Serializable_0(Equip_Resource.EQUIP_TYPE.RING)))
+	_fighter_serializable.equip_ring_3 = LoadData_Equip_Slot_Serializable(_dictionaty.get("equip_ring_3", Create_Equip_Slot_Serializable_0(Equip_Resource.EQUIP_TYPE.RING)))
+	_fighter_serializable.equip_ring_4 = LoadData_Equip_Slot_Serializable(_dictionaty.get("equip_ring_4", Create_Equip_Slot_Serializable_0(Equip_Resource.EQUIP_TYPE.RING)))
+	#-------------------------------------------------------------------------------
+	_fighter_serializable.status_serializable_array.clear()
+	#-------------------------------------------------------------------------------
+	var _status_array: Array = _dictionaty.get("status_serializable_array", [])
+	#-------------------------------------------------------------------------------
+	for _i in _status_array.size():
+		var _status_serializable: Status_Serializable = LoadData_Status_Serializable(_status_array[_i])
+		_fighter_serializable.status_serializable_array.append(_status_serializable)
+	#-------------------------------------------------------------------------------
+	_fighter_serializable.skill_serializable_array.clear()
+	#-------------------------------------------------------------------------------
+	return _fighter_serializable
+#-------------------------------------------------------------------------------
 func Create_Consumable_Serializable(_item_resource:Action_Resource) -> Action_Serializable:
 	var _item_serializable_new: Action_Serializable = Action_Serializable.new()
 	#-------------------------------------------------------------------------------
@@ -8145,6 +8212,26 @@ func Duplicate_Consumable_Serializable(_item_serializable_old:Action_Serializabl
 	#-------------------------------------------------------------------------------
 	return _item_serializable_new
 #-------------------------------------------------------------------------------
+func SaveData_Consumable_Serializable(_item_serializable:Action_Serializable) -> Dictionary:
+	var _dictionary: Dictionary = {}
+	#-------------------------------------------------------------------------------
+	_dictionary["item_resource"] = _item_serializable.action_resource.resource_path
+	_dictionary["cooldown"] = _item_serializable.cooldown
+	_dictionary["hold"] = _item_serializable.hold
+	_dictionary["stored"] = _item_serializable.stored
+	#-------------------------------------------------------------------------------
+	return _dictionary
+#-------------------------------------------------------------------------------
+func LoadData_Consumable_Serializable(_dictionaty:Dictionary) -> Action_Serializable:
+	var _item_serializable: Action_Serializable = Action_Serializable.new()
+	#-------------------------------------------------------------------------------
+	_item_serializable.action_resource = load(_dictionaty["item_resource"]) as Action_Resource
+	_item_serializable.cooldown = _dictionaty.get("cooldown", 0)
+	_item_serializable.hold = _dictionaty.get("hold", 1)
+	_item_serializable.stored = _dictionaty.get("stored", 0)
+	#-------------------------------------------------------------------------------
+	return _item_serializable
+#-------------------------------------------------------------------------------
 func Create_Equip_Serializable(_equip_resource: Equip_Resource, _stored:int) -> Equip_Serializable:
 	var _equip_serializable_new: Equip_Serializable = Equip_Serializable.new()
 	#-------------------------------------------------------------------------------
@@ -8160,6 +8247,31 @@ func Duplicate_Equip_Serializable(_equip_serializable_old: Equip_Serializable) -
 	_equip_serializable_new.stored = _equip_serializable_old.stored
 	#-------------------------------------------------------------------------------
 	return _equip_serializable_new
+#-------------------------------------------------------------------------------
+func SaveData_Equip_Serializable(_equip_serializable: Equip_Serializable) -> Dictionary:
+	var _dictionary: Dictionary = {}
+	#-------------------------------------------------------------------------------
+	if(_equip_serializable.equip_resource == null):
+		_dictionary["equip_resource"] = ""
+	#-------------------------------------------------------------------------------
+	else:
+		_dictionary["equip_resource"] = _equip_serializable.equip_resource.resource_path
+	#-------------------------------------------------------------------------------
+	_dictionary["stored"] = _equip_serializable.stored
+	#-------------------------------------------------------------------------------
+	return _dictionary
+#-------------------------------------------------------------------------------
+func LoadData_Equip_Serializable(_dictionaty:Dictionary) -> Equip_Serializable:
+	var _equip_serializable: Equip_Serializable = Equip_Serializable.new()
+	#-------------------------------------------------------------------------------
+	if(ResourceLoader.exists(_dictionaty["equip_resource"])):
+		_equip_serializable.equip_resource = load(_dictionaty["equip_resource"]) as Equip_Resource
+	#-------------------------------------------------------------------------------
+	else:
+		_equip_serializable.equip_resource = null
+	#-------------------------------------------------------------------------------
+	_equip_serializable.stored = _dictionaty.get("stored", 1)
+	return _equip_serializable
 #-------------------------------------------------------------------------------
 func Create_Equip_Slot_Serializable(_equip_resource: Equip_Resource, _equip_type: Equip_Resource.EQUIP_TYPE) -> Equip_Slot_Serializable:
 	var _equip_slot_serializable_new: Equip_Slot_Serializable = Equip_Slot_Serializable.new()
@@ -8178,6 +8290,14 @@ func Create_Equip_Slot_Serializable(_equip_resource: Equip_Resource, _equip_type
 	#-------------------------------------------------------------------------------
 	return _equip_slot_serializable_new
 #-------------------------------------------------------------------------------
+func Create_Equip_Slot_Serializable_0(_equip_type: Equip_Resource.EQUIP_TYPE) -> Equip_Slot_Serializable:
+	var _equip_slot_serializable_new: Equip_Slot_Serializable = Equip_Slot_Serializable.new()
+	#-------------------------------------------------------------------------------
+	_equip_slot_serializable_new.equip_resource = null
+	_equip_slot_serializable_new.myEQUIPTYPE = _equip_type
+	#-------------------------------------------------------------------------------
+	return _equip_slot_serializable_new
+#-------------------------------------------------------------------------------
 func Duplicate_Equip_Slot_Serializable(_equip_slot_serializable_old: Equip_Slot_Serializable) -> Equip_Slot_Serializable:
 	var _equip_slot_serializable_new: Equip_Slot_Serializable = Equip_Slot_Serializable.new()
 	#-------------------------------------------------------------------------------
@@ -8185,6 +8305,32 @@ func Duplicate_Equip_Slot_Serializable(_equip_slot_serializable_old: Equip_Slot_
 	_equip_slot_serializable_new.myEQUIPTYPE = _equip_slot_serializable_old.myEQUIPTYPE
 	#-------------------------------------------------------------------------------
 	return _equip_slot_serializable_new
+#-------------------------------------------------------------------------------
+func SaveData_Equip_Slot_Serializable(_equip_slot_serializable: Equip_Slot_Serializable, _equip_type: Equip_Resource.EQUIP_TYPE) -> Dictionary:
+	var _dictionary: Dictionary = {}
+	#-------------------------------------------------------------------------------
+	if(_equip_slot_serializable.equip_resource == null):
+		_dictionary["equip_resource"] = ""
+	#-------------------------------------------------------------------------------
+	else:
+		_dictionary["equip_resource"] = _equip_slot_serializable.equip_resource.resource_path
+	#-------------------------------------------------------------------------------
+	_dictionary["myEQUIPTYPE"] = _equip_type
+	#-------------------------------------------------------------------------------
+	return _dictionary
+#-------------------------------------------------------------------------------
+func LoadData_Equip_Slot_Serializable(_dictionaty:Dictionary) -> Equip_Slot_Serializable:
+	var _equip_slot_serializable: Equip_Slot_Serializable = Equip_Slot_Serializable.new()
+	#-------------------------------------------------------------------------------
+	if(ResourceLoader.exists(_dictionaty["equip_resource"])):
+		_equip_slot_serializable.equip_resource = load(_dictionaty["equip_resource"]) as Equip_Resource
+	#-------------------------------------------------------------------------------
+	else:
+		_equip_slot_serializable.equip_resource = null
+	#-------------------------------------------------------------------------------
+	_equip_slot_serializable.myEQUIPTYPE = _dictionaty.get("myEQUIPTYPE", Equip_Resource.EQUIP_TYPE.WEAPON)
+	#-------------------------------------------------------------------------------
+	return _equip_slot_serializable
 #-------------------------------------------------------------------------------
 func Create_Key_Serializable(_key_resource:Key_Resource, _stored:int) -> Key_Serializable:
 	var _key_serializable_new: Key_Serializable = Key_Serializable.new()
@@ -8201,6 +8347,22 @@ func Duplicate_Key_Serializable(_key_serializable_old:Key_Serializable) -> Key_S
 	_key_serializable_new.stored = _key_serializable_old.stored
 	#-------------------------------------------------------------------------------
 	return _key_serializable_new
+#-------------------------------------------------------------------------------
+func SaveData_Key_Serializable(_key_serializable:Key_Serializable) -> Dictionary:
+	var _dictionary: Dictionary = {}
+	#-------------------------------------------------------------------------------
+	_dictionary["key_item_resource"] = _key_serializable.key_resource.resource_path
+	_dictionary["stored"] = _key_serializable.stored
+	#-------------------------------------------------------------------------------
+	return _dictionary
+#-------------------------------------------------------------------------------
+func LoadData_Key_Serializable(_dictionaty:Dictionary) -> Key_Serializable:
+	var _key_serializable: Key_Serializable = Key_Serializable.new()
+	#-------------------------------------------------------------------------------
+	_key_serializable.key_resource = load(_dictionaty["key_item_resource"]) as Key_Resource
+	_key_serializable.stored = _dictionaty.get("stored", 1)
+	#-------------------------------------------------------------------------------
+	return _key_serializable
 #-------------------------------------------------------------------------------
 func Duplicate_Status_Serializable(_status_serializable_old:Status_Serializable) -> Status_Serializable:
 	var _status_serializable_new: Status_Serializable = Status_Serializable.new()
@@ -8223,6 +8385,22 @@ func Create_Status_Serializable(_status_resource:Status_Resource, _turns:int) ->
 		_status_serializable_new.skill_serializable_array.append(_skill_serializable)
 	#-------------------------------------------------------------------------------
 	return _status_serializable_new
+#-------------------------------------------------------------------------------
+func SaveData_Status_Serializable(_status_serializable:Status_Serializable) -> Dictionary:
+	var _dictionary: Dictionary = {}
+	#-------------------------------------------------------------------------------
+	_dictionary["status_resource"] = _status_serializable.status_resource.resource_path
+	_dictionary["turns"] = _status_serializable.turns
+	#-------------------------------------------------------------------------------
+	return _dictionary
+#-------------------------------------------------------------------------------
+func LoadData_Status_Serializable(_dictionaty:Dictionary) -> Status_Serializable:
+	var _status_serializable: Status_Serializable = Status_Serializable.new()
+	#-------------------------------------------------------------------------------
+	_status_serializable.status_resource = load(_dictionaty["status_resource"]) as Status_Resource
+	_status_serializable.turns = _dictionaty.get("turns", 1)
+	#-------------------------------------------------------------------------------
+	return _status_serializable
 #-------------------------------------------------------------------------------
 func Create_Skill_Serializable(_skill_resource:Action_Resource) -> Action_Serializable:
 	var _skill_serializable_new: Action_Serializable = Action_Serializable.new()
@@ -8407,7 +8585,7 @@ func Player_Recieve_Bullet_Damage(_bullet:Bullet_Node, _user:Fighter_Node):
 	var _add_status: Dictionary[StringName, int] = {}
 	#-------------------------------------------------------------------------------
 	var _alive_target_array:Array[Fighter_Node] = Get_Alive_Fighter_Party_in_Battle(ally_fighter_party)
-	var _target_type: Action_Resource.TARGET = Action_Resource.TARGET.ENEMY_ALL
+	var _target_type: Action_Resource.TARGET = Action_Resource.TARGET.ENEMY_RANDOM
 	#-------------------------------------------------------------------------------
 	match(_target_type):
 		Action_Resource.TARGET.ENEMY_1:
@@ -8926,6 +9104,235 @@ func skill_1_0(_user:Fighter_Node):
 	tp += 5
 	Set_TP_Bar(tp)
 	await Do_Ally_Action_0(_user)
+#-------------------------------------------------------------------------------
+#endregion
+#-------------------------------------------------------------------------------
+func Generic_Battle(_array_fighter_array:Array[Fighter_Node], _callable:Callable):
+	await Enter_Battle(_array_fighter_array)
+	await Generic_Battle_Loop(_array_fighter_array, _callable)
+#-------------------------------------------------------------------------------
+func Generic_Battle_Loop(_array_fighter_array:Array[Fighter_Node], _callable:Callable):
+	await _callable.call()
+	#-------------------------------------------------------------------------------
+	match(myBATTLE_STATE):
+		BATTLE_STATE.YOU_WIN:
+			await You_Win_Fade_Out()
+			await You_Win_Fade_In()
+		#-------------------------------------------------------------------------------
+		BATTLE_STATE.YOU_LOSE:
+			await You_Lose()
+			#-------------------------------------------------------------------------------
+			match(myLOSE_STATE):
+				LOSE_STATE.YOU_RETRY:
+					await You_Retry(_array_fighter_array)
+					await Generic_Battle_Loop(_array_fighter_array, _callable)
+				#-------------------------------------------------------------------------------
+				LOSE_STATE.YOU_ESCAPE_TO_SAVEPOINT:
+					await You_Escape_Fade_Out()
+					await Move_Allies_and_Camera_to_Starting_Position()
+					await You_Escape_Fade_In()
+				#-------------------------------------------------------------------------------
+				LOSE_STATE.YOU_GIVE_UP:
+					await You_Give_Up()
+				#-------------------------------------------------------------------------------
+			#-------------------------------------------------------------------------------
+		#-------------------------------------------------------------------------------
+		BATTLE_STATE.YOU_ESCAPE:
+			await You_Escape_Fade_Out()
+			await You_Escape_Fade_In()
+		#-------------------------------------------------------------------------------
+	#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
+#region SAVE FUNCTIONS
+#-------------------------------------------------------------------------------
+func Save_All_Data(_s:String):
+	Save_Keys_Dictionary()
+	#-------------------------------------------------------------------------------
+	Save_ConsumableItems()
+	Save_Equip()
+	Save_KeyItems()
+	#-------------------------------------------------------------------------------
+	Save_Friends()
+	#-------------------------------------------------------------------------------
+	Save_Room_and_SaveSpot(_s)
+	#-------------------------------------------------------------------------------
+	singleton.SaveCurrent_SaveData_Json()
+#-------------------------------------------------------------------------------
+func Save_Room_and_SaveSpot(_s:String):
+	var _dictionaty: Dictionary = {}
+	_dictionaty["room"] = current_room.room_id
+	_dictionaty["savespot"] = _s
+	singleton.currentSaveData_Json.set("current_savespot", _dictionaty)
+#-------------------------------------------------------------------------------
+func Save_Keys_Dictionary():
+	singleton.currentSaveData_Json.set("key_dictionary", key_dictionary)
+#-------------------------------------------------------------------------------
+func Save_ConsumableItems():
+	var _array: Array = []
+	#-------------------------------------------------------------------------------
+	for _i in item_consumable_inventory.size():
+		var _dictionary: Dictionary = SaveData_Consumable_Serializable(item_consumable_inventory[_i])
+		_array.append(_dictionary)
+	#-------------------------------------------------------------------------------
+	singleton.currentSaveData_Json.set("item_array", _array)
+#-------------------------------------------------------------------------------
+func Save_KeyItems():
+	var _array: Array = []
+	#-------------------------------------------------------------------------------
+	for _i in item_key_inventory.size():
+		var _dictionary: Dictionary = SaveData_Key_Serializable(item_key_inventory[_i])
+		_array.append(_dictionary)
+	#-------------------------------------------------------------------------------
+	singleton.currentSaveData_Json.set("key_item_array", _array)
+	singleton.currentSaveData_Json.set("money", money_inventory.stored)
+#-------------------------------------------------------------------------------
+func Save_Equip():
+	var _array: Array = []
+	#-------------------------------------------------------------------------------
+	for _i in item_equip_inventory.size():
+		var _dictionary: Dictionary = SaveData_Equip_Serializable(item_equip_inventory[_i])
+		_array.append(_dictionary)
+	#-------------------------------------------------------------------------------
+	singleton.currentSaveData_Json.set("equip_serializable_array", _array)
+#-------------------------------------------------------------------------------
+func Save_Friends():
+	var _array: Array = []
+	#-------------------------------------------------------------------------------
+	for _i in ally_fighter_party.size():
+		var _dictionary: Dictionary = SaveData_Fighter_Serializable(ally_character_party[_i], ally_fighter_party[_i])
+		_array.append(_dictionary)
+	#-------------------------------------------------------------------------------
+	singleton.currentSaveData_Json.set("friend_party", _array)
+#-------------------------------------------------------------------------------
+#endregion
+#-------------------------------------------------------------------------------
+#region LOAD FUNCTIONS
+#-------------------------------------------------------------------------------
+func Load_All_Data():
+	singleton.currentSaveData_Json = singleton.LoadCurrent_SaveData_Json()
+	#-------------------------------------------------------------------------------
+	var _path: String = singleton.GetCurrent_SaveDataPath_Json()
+	#-------------------------------------------------------------------------------
+	if(ResourceLoader.exists(_path)):
+		Load_Keys_Dictionary()
+		#-------------------------------------------------------------------------------
+		Load_ConsumableItems()
+		Load_Equip()
+		Load_KeyItems()
+		#-------------------------------------------------------------------------------
+		Load_Friends()
+		#-------------------------------------------------------------------------------
+		Load_Room_and_SaveSpot()
+	#-------------------------------------------------------------------------------
+	else:
+		current_room.room_id = current_room.name
+		#-------------------------------------------------------------------------------
+		Set_Party_Equip_at_the_Start(ally_fighter_party)
+		#-------------------------------------------------------------------------------
+		#Save_All_Data("player_starting_position")
+		#-------------------------------------------------------------------------------
+		#singleton.SaveCurrent_SaveData_Json()
+	#-------------------------------------------------------------------------------
+	Set_Fighter_0()
+#-------------------------------------------------------------------------------
+func Load_Room_and_SaveSpot():
+	var _dictionaty: Dictionary = singleton.currentSaveData_Json.get("current_savespot", {})
+	var _room_name: StringName = _dictionaty.get("room", "")
+	var _room_savespot_name: String = _dictionaty.get("savespot", "")
+	#-------------------------------------------------------------------------------
+	var _path: String = Get_Room_Path(_room_name)
+	var _new_room: Room_Script = load(_path).instantiate() as Room_Script
+	world_2d.call_deferred("add_child", _new_room)
+	current_room.queue_free()
+	#-------------------------------------------------------------------------------
+	current_room = _new_room
+	current_room.room_id = _room_name
+	#-------------------------------------------------------------------------------
+	var _savespot_script_array: Array[Node] = _new_room.find_children(_room_savespot_name, "SaveSpot_Node")
+	#-------------------------------------------------------------------------------
+	if(_savespot_script_array.size() > 0):
+		var _savespot_script: SaveSpot_Node = _savespot_script_array[0] as SaveSpot_Node
+		#-------------------------------------------------------------------------------
+		Player_Anim_Idle_1(ally_character_party[0], Vector2(0, 1))
+		ally_character_party[0].is_moving = false
+		player_characterbody2d.global_position = _savespot_script.offset.global_position
+		#-------------------------------------------------------------------------------
+		for _i in range(1, ally_character_party.size()):
+			Player_Anim_Idle_1(ally_character_party[_i], Vector2(0, 1))
+			ally_character_party[_i].is_moving = false
+			ally_character_party[_i].global_position = _savespot_script.offset.global_position
+		#-------------------------------------------------------------------------------
+	#-------------------------------------------------------------------------------
+	Set_Room(current_room)
+	Camera_Set_Target_Position()
+#-------------------------------------------------------------------------------
+func Load_Keys_Dictionary():
+	key_dictionary.clear()
+	#-------------------------------------------------------------------------------
+	var _key_dictionary: Dictionary = singleton.currentSaveData_Json.get("key_dictionary", {})
+	#-------------------------------------------------------------------------------
+	for _i in _key_dictionary.size():
+		key_dictionary[String(_key_dictionary.keys()[_i])] = int(_key_dictionary.values()[_i])
+	#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
+func Load_ConsumableItems():
+	item_consumable_inventory.clear()
+	#-------------------------------------------------------------------------------
+	var _item_data: Array = singleton.currentSaveData_Json.get("item_array", [])
+	#-------------------------------------------------------------------------------
+	for _i in _item_data.size():
+		var _item_serializable: Action_Serializable = LoadData_Consumable_Serializable(_item_data[_i])
+		item_consumable_inventory.append(_item_serializable)
+	#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
+func Load_KeyItems():
+	item_key_inventory.clear()
+	#-------------------------------------------------------------------------------
+	var _keyitem_data: Array = singleton.currentSaveData_Json.get("key_item_array", [])
+	#-------------------------------------------------------------------------------
+	for _i in _keyitem_data.size():
+		var _keyitem_serializable: Key_Serializable = LoadData_Key_Serializable(_keyitem_data[_i])
+		item_key_inventory.append(_keyitem_serializable)
+	#-------------------------------------------------------------------------------
+	money_inventory.stored = singleton.currentSaveData_Json.get("money", 0)
+	#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
+func Load_Equip():
+	item_equip_inventory.clear()
+	#-------------------------------------------------------------------------------
+	var _equip_data: Array = singleton.currentSaveData_Json.get("equip_serializable_array", [])
+	#-------------------------------------------------------------------------------
+	for _i in _equip_data.size():
+		var _equip_serializable: Equip_Serializable = LoadData_Equip_Serializable(_equip_data[_i])
+		item_equip_inventory.append(_equip_serializable)
+	#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
+func Load_Friends():
+	var _friend_data: Array = singleton.currentSaveData_Json.get("friend_party", [])
+	#-------------------------------------------------------------------------------
+	for _i in ally_fighter_party.size():
+		ally_fighter_party[_i].queue_free()
+	#-------------------------------------------------------------------------------
+	ally_fighter_party.clear()
+	#-------------------------------------------------------------------------------
+	for _i in ally_character_party.size():
+		ally_character_party[_i].queue_free()
+	#-------------------------------------------------------------------------------
+	ally_character_party.clear()
+	#-------------------------------------------------------------------------------
+	for _i in _friend_data.size():
+		var _character_node_path: String = _friend_data[_i].get("character_node", "")
+		var _character_node: Character_Node = load(_character_node_path).instantiate() as Character_Node
+		player_characterbody2d.add_child(_character_node)
+		ally_character_party.append(_character_node)
+		#-------------------------------------------------------------------------------
+		var _fighter_node_path: String = _friend_data[_i].get("fighter_node", "")
+		var _fighter_node: Fighter_Node = load(_fighter_node_path).instantiate() as Fighter_Node
+		_fighter_node.fighter_serializable = LoadData_Fighter_Serializable(_friend_data[_i])
+		_fighter_node.hide()
+		player_characterbody2d.add_child(_fighter_node)
+		ally_fighter_party.append(_fighter_node)
+	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
 #endregion
 #-------------------------------------------------------------------------------

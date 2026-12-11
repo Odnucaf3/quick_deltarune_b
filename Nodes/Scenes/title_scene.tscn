@@ -3,8 +3,16 @@
 [ext_resource type="Theme" uid="uid://8b5mgh2noth3" path="res://Themes/main_theme.tres" id="1_k1vqb"]
 [ext_resource type="Script" uid="uid://bnx2er4h8h2kj" path="res://Scripts/title_scene.gd" id="1_lrmdu"]
 [ext_resource type="Texture2D" uid="uid://dldjkna4o87fw" path="res://Assets/rpg_maker_mv/img/titles1/Castle.png" id="2_1m4le"]
+[ext_resource type="PackedScene" uid="uid://dpihp363wtvc" path="res://Nodes/Prefabs/ui/save_button_prefab.tscn" id="4_cghyu"]
+[ext_resource type="Texture2D" uid="uid://diuaewi35xnit" path="res://Assets/rpg_maker_mv/img/faces/Actor1_1.png" id="5_7wq1i"]
+[ext_resource type="Texture2D" uid="uid://bbykhvbevkk6r" path="res://Assets/rpg_maker_mv/img/faces/Actor1_8.png" id="6_ji8g2"]
+[ext_resource type="Texture2D" uid="uid://c8i7npb5k3vq7" path="res://Assets/rpg_maker_mv/img/faces/Actor2_7.png" id="7_dxqha"]
+[ext_resource type="Texture2D" uid="uid://cm14hnj3gln6t" path="res://Assets/rpg_maker_mv/img/faces/Actor3_8.png" id="8_fovb3"]
 
-[node name="Title_Scene" type="Node" unique_id=2113985453 node_paths=PackedStringArray("title_menu", "title_menu_label", "title_menu_button_start", "title_menu_button_options", "title_menu_button_credits", "title_menu_button_quit", "credits_menu", "credits_menu_root", "credits_menu_richtext", "credits_menu_button_0")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3em1u"]
+bg_color = Color(0, 0, 0, 0.8039216)
+
+[node name="Title_Scene" type="Node" unique_id=2113985453 node_paths=PackedStringArray("title_menu", "title_menu_label", "title_menu_button_start", "title_menu_button_options", "title_menu_button_credits", "title_menu_button_quit", "save_menu", "save_menu_scroll_container", "save_menu_content", "load_menu", "load_menu_start_button", "load_menu_copy_button", "load_menu_delete_button", "load_menu_back_button", "credits_menu", "credits_menu_root", "credits_menu_richtext", "credits_menu_button_0")]
 script = ExtResource("1_lrmdu")
 title_menu = NodePath("CanvasLayer/title_menu")
 title_menu_label = NodePath("CanvasLayer/title_menu/VBoxContainer/title_menu_label")
@@ -12,6 +20,15 @@ title_menu_button_start = NodePath("CanvasLayer/title_menu/VBoxContainer/PanelCo
 title_menu_button_options = NodePath("CanvasLayer/title_menu/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/title_menu_button_options")
 title_menu_button_credits = NodePath("CanvasLayer/title_menu/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/title_menu_button_credits")
 title_menu_button_quit = NodePath("CanvasLayer/title_menu/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/title_menu_button_quit")
+save_menu = NodePath("CanvasLayer/save_menu")
+save_menu_scroll_container = NodePath("CanvasLayer/save_menu/VBoxContainer/PanelContainer/MarginContainer/ScrollContainer")
+save_menu_content = NodePath("CanvasLayer/save_menu/VBoxContainer/PanelContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer")
+save_button_prefab = ExtResource("4_cghyu")
+load_menu = NodePath("CanvasLayer/load_menu")
+load_menu_start_button = NodePath("CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/Button")
+load_menu_copy_button = NodePath("CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/Button4")
+load_menu_delete_button = NodePath("CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/Button3")
+load_menu_back_button = NodePath("CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/Button2")
 credits_menu = NodePath("CanvasLayer2/credits_menu")
 credits_menu_root = NodePath("CanvasLayer2/credits_menu/VBoxContainer/Panel/MarginContainer/credits_menu_root")
 credits_menu_richtext = NodePath("CanvasLayer2/credits_menu/VBoxContainer/Panel/MarginContainer/credits_menu_root/MarginContainer/credits_menu_richtext")
@@ -78,10 +95,247 @@ text = "  Credits  "
 layout_mode = 2
 text = "  Salir del Juego  "
 
+[node name="save_menu" type="MarginContainer" parent="CanvasLayer" unique_id=1833133749]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_k1vqb")
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 35
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/save_menu" unique_id=1524593772]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/save_menu/VBoxContainer" unique_id=2104439124]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 60
+text = "Save Menu"
+horizontal_alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/save_menu/VBoxContainer" unique_id=798191313]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/save_menu/VBoxContainer/PanelContainer" unique_id=9059421]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/save_menu/VBoxContainer/PanelContainer/MarginContainer" unique_id=1529960523]
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/save_menu/VBoxContainer/PanelContainer/MarginContainer/ScrollContainer" unique_id=1719626782]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_right = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/save_menu/VBoxContainer/PanelContainer/MarginContainer/ScrollContainer/MarginContainer" unique_id=358710342]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="save_button_prefab" parent="CanvasLayer/save_menu/VBoxContainer/PanelContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=864498860 instance=ExtResource("4_cghyu")]
+layout_mode = 2
+
+[node name="save_button_prefab2" parent="CanvasLayer/save_menu/VBoxContainer/PanelContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=619525237 instance=ExtResource("4_cghyu")]
+layout_mode = 2
+
+[node name="save_button_prefab3" parent="CanvasLayer/save_menu/VBoxContainer/PanelContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=2031079379 instance=ExtResource("4_cghyu")]
+layout_mode = 2
+
+[node name="save_button_prefab4" parent="CanvasLayer/save_menu/VBoxContainer/PanelContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1553249254 instance=ExtResource("4_cghyu")]
+layout_mode = 2
+
+[node name="save_button_prefab5" parent="CanvasLayer/save_menu/VBoxContainer/PanelContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1689202767 instance=ExtResource("4_cghyu")]
+layout_mode = 2
+
+[node name="save_button_prefab6" parent="CanvasLayer/save_menu/VBoxContainer/PanelContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=2108112723 instance=ExtResource("4_cghyu")]
+layout_mode = 2
+
+[node name="save_button_prefab7" parent="CanvasLayer/save_menu/VBoxContainer/PanelContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=229257230 instance=ExtResource("4_cghyu")]
+layout_mode = 2
+
+[node name="save_button_prefab8" parent="CanvasLayer/save_menu/VBoxContainer/PanelContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=915813022 instance=ExtResource("4_cghyu")]
+layout_mode = 2
+
+[node name="load_menu" type="Panel" parent="CanvasLayer" unique_id=1633128693]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_k1vqb")
+theme_override_styles/panel = SubResource("StyleBoxFlat_3em1u")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/load_menu" unique_id=276148194]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -403.0
+offset_right = 403.0
+offset_bottom = 408.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 136
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/load_menu/MarginContainer" unique_id=417357425]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer" unique_id=1061709576]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer2" unique_id=2114000224]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer" unique_id=407904914]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer" unique_id=434621464]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2034258434]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Label" type="Label" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer" unique_id=1152445632]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Save Slot #0
+* Time: 99:99:99
+* Completed: 100%"
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=813926469]
+layout_mode = 2
+texture = ExtResource("5_7wq1i")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer/TextureRect" unique_id=1107467165]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 5
+text = "Nv.99"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1059520721]
+layout_mode = 2
+texture = ExtResource("6_ji8g2")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer/TextureRect2" unique_id=152772701]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 5
+text = "Nv.99"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=45067264]
+layout_mode = 2
+texture = ExtResource("7_dxqha")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer/TextureRect3" unique_id=996941829]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 5
+text = "Nv.99"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="TextureRect4" type="TextureRect" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1810222711]
+layout_mode = 2
+texture = ExtResource("8_fovb3")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer/TextureRect4" unique_id=164894416]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 5
+text = "Nv.99"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer" unique_id=887474385]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer" unique_id=2070828214]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=56263550]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2" unique_id=11625682]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Qué quieres hacer?"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2" unique_id=1006289464]
+layout_mode = 2
+theme = ExtResource("1_k1vqb")
+
+[node name="Button" type="Button" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=18876250]
+layout_mode = 2
+text = "Carger"
+
+[node name="Button4" type="Button" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=940157153]
+layout_mode = 2
+text = "Copiar"
+
+[node name="Button3" type="Button" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1185897576]
+layout_mode = 2
+text = "Eliminar"
+
+[node name="Button2" type="Button" parent="CanvasLayer/load_menu/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1698965814]
+layout_mode = 2
+text = "Volver"
+
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=386907147]
 layer = 99
 
 [node name="credits_menu" type="MarginContainer" parent="CanvasLayer2" unique_id=951413567]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

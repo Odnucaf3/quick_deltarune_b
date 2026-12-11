@@ -1,5 +1,8 @@
 [gd_resource type="AnimationNodeBlendTree" format=3 uid="uid://cxbe8urskrxd5"]
 
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_r58hj"]
+mix_mode = 1
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e3xn1"]
 animation = &"attack_dagger"
 
@@ -81,9 +84,26 @@ states/Idle/position = Vector2(361, 100)
 states/Miss/node = SubResource("AnimationNodeAnimation_yptn7")
 states/Miss/position = Vector2(361, 205)
 transitions = ["Miss", "Idle", SubResource("AnimationNodeStateMachineTransition_c1w8j"), "Hurt", "Idle", SubResource("AnimationNodeStateMachineTransition_qbbkm")]
-graph_offset = Vector2(55, 324.3933)
+graph_offset = Vector2(44, -57.60669)
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_r58hj"]
+animation = &"Heal"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_w76vj"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_51c50"]
+states/Heal/node = SubResource("AnimationNodeAnimation_r58hj")
+states/Heal/position = Vector2(446, 100)
+transitions = ["Heal", "End", SubResource("AnimationNodeStateMachineTransition_w76vj")]
 
 [resource]
+graph_offset = Vector2(-551.1841, 89.78445)
 nodes/base_StateMachine/node = SubResource("AnimationNodeStateMachine_gfpqv")
-nodes/base_StateMachine/position = Vector2(-120, 60)
-node_connections = [&"output", 0, &"base_StateMachine"]
+nodes/base_StateMachine/position = Vector2(-240, 60)
+nodes/Heal_OneShot/node = SubResource("AnimationNodeOneShot_r58hj")
+nodes/Heal_OneShot/position = Vector2(100, 120)
+nodes/override_StateMachine/node = SubResource("AnimationNodeStateMachine_51c50")
+nodes/override_StateMachine/position = Vector2(-400, 280)
+node_connections = [&"output", 0, &"Heal_OneShot", &"Heal_OneShot", 0, &"base_StateMachine", &"Heal_OneShot", 1, &"override_StateMachine"]

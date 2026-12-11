@@ -92,7 +92,6 @@ states/Walk/position = Vector2(354, 183)
 graph_offset = Vector2(-91.56146, 71)
 
 [resource]
-graph_offset = Vector2(-222.5109, 56.18537)
 nodes/base_StateMachine/node = SubResource("AnimationNodeStateMachine_sdiag")
 nodes/base_StateMachine/position = Vector2(-160, 100)
 node_connections = [&"output", 0, &"base_StateMachine"]

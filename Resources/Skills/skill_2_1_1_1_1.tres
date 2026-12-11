@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Action_Resource" format=3 uid="uid://dclfbr7l21rjb"]
+
+[ext_resource type="PackedScene" uid="uid://dlr64n0kb6ouo" path="res://Nodes/Prefabs/Animations/v_slash.tscn" id="1_a2cw6"]
+[ext_resource type="Texture2D" uid="uid://daqnlgo2k2oh2" path="res://Assets/freebies_mv_ready_ace_icons/IconSet/IconSet_65.png" id="2_a2cw6"]
+[ext_resource type="Script" uid="uid://dskxsyqjtpy3c" path="res://Scripts/Resources/action_resource.gd" id="3_dtrql"]
+
+[resource]
+script = ExtResource("3_dtrql")
+icon = ExtResource("2_a2cw6")
+animation_prefab = ExtResource("1_a2cw6")
+myANIMATION_BEFORE_ACTION = 2
+myANIMATION_DURING_ACTION = 1
+tp_cost = 25
+value = 25
+myEFFECT = 1
+myATRIBUTE = 1
+myELEMENT = 3
+repeat = 2
+metadata/_custom_type_script = "uid://dskxsyqjtpy3c"

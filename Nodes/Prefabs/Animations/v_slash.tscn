@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dlr64n0kb6ouo"]
 
 [ext_resource type="Texture2D" uid="uid://dwfbokttmwvnm" path="res://Assets/rpg_maker_mv/img/animations/SlashThunder.png" id="1_ausfs"]
-[ext_resource type="Script" uid="uid://cr6jpphbl0k2v" path="res://Scripts/Prefabs/animation_node.gd" id="1_xpq6h"]
+[ext_resource type="Script" uid="uid://cr6jpphbl0k2v" path="res://Scripts/Prefabs/action_effect.gd" id="1_xpq6h"]
 [ext_resource type="AudioStream" uid="uid://41dbx8exotdd" path="res://Assets/rpg_maker_mv/audio/se/Slash1.ogg" id="2_bcfib"]
 [ext_resource type="AudioStream" uid="uid://cngu0uyct8pwi" path="res://Assets/rpg_maker_mv/audio/se/Thunder8.ogg" id="4_xpq6h"]
 
@@ -12,7 +12,7 @@ step = 0.06666667
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("anchor/Node2D/Sprite2D:frame")
+tracks/0/path = NodePath("slash/Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -24,7 +24,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("anchor/Node2D/Sprite2D2:frame")
+tracks/1/path = NodePath("slash/Sprite2D2:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -36,7 +36,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("anchor/Node2D/Sprite2D2:visible")
+tracks/2/path = NodePath("slash/Sprite2D2:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -48,7 +48,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("anchor/Node2D/Sprite2D:visible")
+tracks/3/path = NodePath("slash/Sprite2D:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -60,7 +60,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("anchor/Node2D2/Sprite2D:frame")
+tracks/4/path = NodePath("slash2/Sprite2D:frame")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -72,7 +72,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("anchor/Node2D2/Sprite2D:visible")
+tracks/5/path = NodePath("slash2/Sprite2D:visible")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -84,7 +84,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("anchor/Node2D2/Sprite2D2:frame")
+tracks/6/path = NodePath("slash2/Sprite2D2:frame")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -96,7 +96,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("anchor/Node2D2/Sprite2D2:visible")
+tracks/7/path = NodePath("slash2/Sprite2D2:visible")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -140,47 +140,38 @@ _data = {
 script = ExtResource("1_xpq6h")
 animation_player = NodePath("AnimationPlayer")
 
-[node name="anchor" type="Node2D" parent="." unique_id=210136781]
-scale = Vector2(0.4, 0.4)
+[node name="slash" type="Node2D" parent="." unique_id=1498545159]
+position = Vector2(-24, -40.000004)
+rotation = -1.3962634
+scale = Vector2(0.5, 0.5)
 
-[node name="Node2D" type="Node2D" parent="anchor" unique_id=1498545159]
-position = Vector2(-58, -81.99999)
-rotation = 0.26179937
-scale = Vector2(0.9999999, 0.9999999)
-
-[node name="Sprite2D" type="Sprite2D" parent="anchor/Node2D" unique_id=1127028216]
+[node name="Sprite2D" type="Sprite2D" parent="slash" unique_id=1127028216]
 texture = ExtResource("1_ausfs")
-flip_h = true
 hframes = 5
 vframes = 3
 
-[node name="Sprite2D2" type="Sprite2D" parent="anchor/Node2D" unique_id=1138251558]
+[node name="Sprite2D2" type="Sprite2D" parent="slash" unique_id=1138251558]
 visible = false
 texture = ExtResource("1_ausfs")
-flip_h = true
 hframes = 5
 vframes = 3
 frame = 14
 
-[node name="Node2D2" type="Node2D" parent="anchor" unique_id=145111222]
-position = Vector2(45.999996, -72)
-rotation = -0.26179937
-scale = Vector2(0.9999999, 0.9999999)
+[node name="slash2" type="Node2D" parent="." unique_id=145111222]
+position = Vector2(24, -32)
+rotation = 2.9670596
+scale = Vector2(0.5, 0.5)
 
-[node name="Sprite2D" type="Sprite2D" parent="anchor/Node2D2" unique_id=456172451]
+[node name="Sprite2D" type="Sprite2D" parent="slash2" unique_id=456172451]
 visible = false
 texture = ExtResource("1_ausfs")
-flip_h = true
-flip_v = true
 hframes = 5
 vframes = 3
 frame = 5
 
-[node name="Sprite2D2" type="Sprite2D" parent="anchor/Node2D2" unique_id=836252522]
+[node name="Sprite2D2" type="Sprite2D" parent="slash2" unique_id=836252522]
 visible = false
 texture = ExtResource("1_ausfs")
-flip_h = true
-flip_v = true
 hframes = 5
 vframes = 3
 frame = 14

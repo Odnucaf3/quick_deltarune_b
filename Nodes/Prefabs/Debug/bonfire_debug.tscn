@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://dmemp2cvm6lvl"]
+
+[ext_resource type="Script" uid="uid://deiwt1s5smoac" path="res://Scripts/Prefabs/savespot_node.gd" id="1_8u6rt"]
+[ext_resource type="Texture2D" uid="uid://j13012x3vidr" path="res://Assets/rpg_maker_mv/img/characters/!Flame_7.png" id="2_u4jqp"]
+[ext_resource type="Texture2D" uid="uid://c5b4vnoc7mwd7" path="res://Assets/rpg_maker_mv/img/characters/!Flame_3.png" id="3_chufr"]
+[ext_resource type="Texture2D" uid="uid://e7xvknvy6a1q" path="res://Assets/rpg_maker_mv/img/animations/Light3.png" id="4_jjety"]
+[ext_resource type="Script" uid="uid://owqve1pkfu5l" path="res://Scripts/interactable_script.gd" id="5_fxbht"]
+
+[sub_resource type="Animation" id="Animation_0654s"]
+resource_name = "Closed"
+length = 2.000025
+loop_mode = 2
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bonfire/!flame3:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [6, 7, 8, 11, 10, 9, 10, 11]
+}
+
+[sub_resource type="Animation" id="Animation_t7wg3"]
+resource_name = "Opened"
+length = 3.7500125
+loop_mode = 1
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bonfire/!flame3:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875, 2, 2.125, 2.25, 2.375, 2.5, 2.625, 2.75, 2.875, 3, 3.125, 3.25, 3.375, 3.5, 3.625),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("bonfire/Absorb:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875, 2, 2.125, 2.25, 2.375, 2.5, 2.625, 2.75, 2.875, 3, 3.125, 3.25, 3.375, 3.5, 3.625),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+}
+
+[sub_resource type="Animation" id="Animation_mtqd3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bonfire/!flame3:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [6]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("bonfire/Absorb:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ydket"]
+_data = {
+&"Closed": SubResource("Animation_0654s"),
+&"Opened": SubResource("Animation_t7wg3"),
+&"RESET": SubResource("Animation_mtqd3")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oqhrw"]
+size = Vector2(20, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aoydg"]
+size = Vector2(32, 24)
+
+[node name="bonfire_debug" type="Node2D" unique_id=1597409104 node_paths=PackedStringArray("interactable", "offset")]
+script = ExtResource("1_8u6rt")
+interactable = NodePath("Interactable_Script")
+offset = NodePath("Marker2D")
+
+[node name="bonfire" type="Node2D" parent="." unique_id=1364331624]
+
+[node name="!flame7" type="Sprite2D" parent="bonfire" unique_id=1769295966]
+self_modulate = Color(0, 0, 0, 0.60784316)
+z_index = -1
+position = Vector2(0, -8)
+scale = Vector2(7, 7)
+texture = ExtResource("2_u4jqp")
+hframes = 3
+vframes = 4
+
+[node name="!flame3" type="Sprite2D" parent="bonfire" unique_id=1673821604]
+y_sort_enabled = true
+texture = ExtResource("3_chufr")
+offset = Vector2(0, -8)
+hframes = 3
+vframes = 4
+frame = 6
+
+[node name="Absorb" type="Sprite2D" parent="bonfire" unique_id=810657042]
+position = Vector2(0, -8)
+texture = ExtResource("4_jjety")
+hframes = 5
+vframes = 6
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="bonfire" unique_id=1671032035]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_ydket")
+autoplay = &"Opened"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1052763257]
+position = Vector2(0, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=602946908]
+shape = SubResource("RectangleShape2D_oqhrw")
+
+[node name="Interactable_Script" type="Area2D" parent="." unique_id=1764103494 node_paths=PackedStringArray("collider")]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_fxbht")
+collider = NodePath("CollisionShape2D")
+metadata/_custom_type_script = "uid://owqve1pkfu5l"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable_Script" unique_id=1556943519]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_aoydg")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1353214017]
+position = Vector2(0, -8)

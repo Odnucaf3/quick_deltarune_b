@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Action_Resource" format=3 uid="uid://s7ofmr66lfpi"]
+
+[ext_resource type="PackedScene" uid="uid://dlr64n0kb6ouo" path="res://Nodes/Prefabs/Animations/v_slash.tscn" id="1_su262"]
+[ext_resource type="Texture2D" uid="uid://daqnlgo2k2oh2" path="res://Assets/freebies_mv_ready_ace_icons/IconSet/IconSet_65.png" id="2_su262"]
+[ext_resource type="Script" uid="uid://dskxsyqjtpy3c" path="res://Scripts/Resources/action_resource.gd" id="3_1f6ax"]
+
+[resource]
+script = ExtResource("3_1f6ax")
+icon = ExtResource("2_su262")
+animation_prefab = ExtResource("1_su262")
+myANIMATION_BEFORE_ACTION = 2
+myANIMATION_DURING_ACTION = 2
+tp_cost = 25
+max_cooldown = 1
+speed = 25
+can_critic = true
+value = 25
+myEFFECT = 1
+myATRIBUTE = 1
+myELEMENT = 3
+repeat = 2
+metadata/_custom_type_script = "uid://dskxsyqjtpy3c"

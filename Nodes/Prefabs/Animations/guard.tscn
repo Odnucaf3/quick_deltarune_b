@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d13cwe6igufvp"]
 
-[ext_resource type="Script" uid="uid://cr6jpphbl0k2v" path="res://Scripts/Prefabs/animation_node.gd" id="1_c3r7r"]
+[ext_resource type="Script" uid="uid://cr6jpphbl0k2v" path="res://Scripts/Prefabs/action_effect.gd" id="1_c3r7r"]
 [ext_resource type="Texture2D" uid="uid://cg4u5smspa3rw" path="res://Assets/rpg_maker_mv/img/animations/StateUp2.png" id="2_gta03"]
 [ext_resource type="AudioStream" uid="uid://beovpde5cbb7m" path="res://Assets/rpg_maker_mv/audio/se/Reflection.ogg" id="3_5olo4"]
 
@@ -10,7 +10,7 @@ length = 0.8333367101285607
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("anchor/Node2D/Sprite2D:frame")
+tracks/0/path = NodePath("shield/Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -22,7 +22,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("anchor/Node2D/Sprite2D2:self_modulate")
+tracks/1/path = NodePath("shield/Sprite2D2:self_modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -58,18 +58,16 @@ _data = {
 script = ExtResource("1_c3r7r")
 animation_player = NodePath("AnimationPlayer")
 
-[node name="anchor" type="Node2D" parent="." unique_id=1945261903]
-scale = Vector2(0.4, 0.4)
+[node name="shield" type="Node2D" parent="." unique_id=1888639429]
+position = Vector2(0, -28)
+scale = Vector2(0.5, 0.5)
 
-[node name="Node2D" type="Node2D" parent="anchor" unique_id=1888639429]
-position = Vector2(0, -62)
-
-[node name="Sprite2D" type="Sprite2D" parent="anchor/Node2D" unique_id=334489945]
+[node name="Sprite2D" type="Sprite2D" parent="shield" unique_id=334489945]
 texture = ExtResource("2_gta03")
 hframes = 5
 vframes = 5
 
-[node name="Sprite2D2" type="Sprite2D" parent="anchor/Node2D" unique_id=1397192142]
+[node name="Sprite2D2" type="Sprite2D" parent="shield" unique_id=1397192142]
 self_modulate = Color(1, 1, 1, 0)
 texture = ExtResource("2_gta03")
 hframes = 5

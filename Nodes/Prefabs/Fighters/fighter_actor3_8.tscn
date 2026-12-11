@@ -18,6 +18,7 @@
 [ext_resource type="AnimationNodeBlendTree" uid="uid://cxbe8urskrxd5" path="res://Animation Trees/actor_animation_tree.tres" id="9_rrkcv"]
 [ext_resource type="Resource" uid="uid://c45wk5nerxj85" path="res://Resources/Equips/equip_4_0_1.tres" id="10_d3t1j"]
 [ext_resource type="Texture2D" uid="uid://cga282m3ycy4n" path="res://Assets/rpg_maker_mv/img/sv_actors/Actor3_8.png" id="11_6pgwn"]
+[ext_resource type="Texture2D" uid="uid://cbghq67k7wvat" path="res://Assets/rpg_maker_mv/img/animations/Recovery5.png" id="17_ou04t"]
 
 [sub_resource type="Resource" id="Resource_ssv8l"]
 script = ExtResource("4_i8v35")
@@ -87,12 +88,13 @@ equip_ring_4 = SubResource("Resource_6duke")
 status_serializable_array = Array[ExtResource("9_ih5rp")]([SubResource("Resource_2i5i2")])
 metadata/_custom_type_script = "uid://cficx40bscg6i"
 
-[node name="fighter_actor3_8" type="Node2D" unique_id=1861804174 node_paths=PackedStringArray("animation_tree", "pivot")]
+[node name="fighter_actor3_8" type="Node2D" unique_id=1861804174 node_paths=PackedStringArray("animation_tree", "pivot", "actor_sprite")]
 script = ExtResource("1_nbjdn")
 character_resource = ExtResource("2_fassy")
 fighter_serializable = SubResource("Resource_25p7l")
 animation_tree = NodePath("AnimationTree")
 pivot = NodePath("pivot")
+actor_sprite = NodePath("pivot/anchor/actor")
 disapears_after_death = false
 
 [node name="pivot" type="Node2D" parent="." unique_id=1470516531]
@@ -116,9 +118,22 @@ flip_h = true
 hframes = 6
 vframes = 6
 
+[node name="heal" type="Sprite2D" parent="pivot/anchor" unique_id=1489353609]
+visible = false
+self_modulate = Color(0, 1, 0, 1)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("17_ou04t")
+offset = Vector2(0, -39.999996)
+hframes = 5
+vframes = 6
+frame = 10
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1991959618]
 libraries/ = ExtResource("8_xh1jj")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1446038868]
 tree_root = ExtResource("9_rrkcv")
 anim_player = NodePath("../AnimationPlayer")
+parameters/Heal_OneShot/active = false
+parameters/Heal_OneShot/internal_active = false
+parameters/Heal_OneShot/request = 0

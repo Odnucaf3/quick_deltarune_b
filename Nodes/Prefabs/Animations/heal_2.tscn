@@ -1,0 +1,182 @@
+[gd_scene format=3 uid="uid://svkiejyt5j0s"]
+
+[ext_resource type="Script" uid="uid://cr6jpphbl0k2v" path="res://Scripts/Prefabs/action_effect.gd" id="1_0icap"]
+[ext_resource type="Texture2D" uid="uid://d3wwbhyvy7nr5" path="res://Assets/rpg_maker_mv/img/animations/Recovery2.png" id="1_ourdc"]
+[ext_resource type="AudioStream" uid="uid://lovjt35uw88a" path="res://Assets/rpg_maker_mv/audio/se/Heal3.ogg" id="2_0icap"]
+
+[sub_resource type="Animation" id="Animation_bb8r6"]
+resource_name = "RESET"
+length = 1.2000067292518914
+step = 0.06666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("effect/Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.20000002, 0.26666668, 0.33333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("effect/Sprite2D2:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2, 0.26666668, 0.33333334, 0.40000004, 0.4666667, 0.53333336, 0.6, 0.6666667, 0.73333335, 0.8, 0.8666667, 0.93333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [6, 7, 8, 6, 7, 8, 6, 7, 8, 6, 7, 8]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("effect/Sprite2D3:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.3333333, 0.39999998, 0.46666664, 0.53333336, 0.6, 0.6666667, 0.73333335, 0.8, 0.8666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [9, 10, 11, 12, 13, 14, 15, 16, 17]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("effect/Sprite2D4:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [18]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("effect/Sprite2D2:self_modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.06666668, 0.2, 1, 1.1333332),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("effect/Sprite2D:self_modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.33333334, 0.4666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("effect/Sprite2D3:self_modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.2, 0.33333337, 0.86666673, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("effect/Sprite2D4:self_modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.33333334, 0.4666667, 0.9333334, 1.0666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/8/type = "audio"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("AudioStreamPlayer")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("2_0icap")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/8/use_blend = true
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("effect/Sprite2D4:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.4666667, 0.53333336, 0.6, 0.6666667, 0.73333335, 0.8, 0.86666673, 0.9333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1.2, 1.2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1x0l1"]
+_data = {
+&"RESET": SubResource("Animation_bb8r6")
+}
+
+[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_0icap"]
+
+[node name="heal_2" type="Node2D" unique_id=1717172591 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("1_0icap")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="effect" type="Node2D" parent="." unique_id=815460340]
+position = Vector2(0, -24)
+
+[node name="Sprite2D" type="Sprite2D" parent="effect" unique_id=493081641]
+texture = ExtResource("1_ourdc")
+hframes = 5
+vframes = 4
+
+[node name="Sprite2D2" type="Sprite2D" parent="effect" unique_id=583897698]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(0, -24)
+texture = ExtResource("1_ourdc")
+hframes = 5
+vframes = 4
+frame = 8
+
+[node name="Sprite2D3" type="Sprite2D" parent="effect" unique_id=826878707]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(0, -24)
+texture = ExtResource("1_ourdc")
+hframes = 5
+vframes = 4
+frame = 17
+
+[node name="Sprite2D4" type="Sprite2D" parent="effect" unique_id=975795343]
+self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("1_ourdc")
+hframes = 5
+vframes = 4
+frame = 18
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1867893276]
+libraries/ = SubResource("AnimationLibrary_1x0l1")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1840068943]
+stream = SubResource("AudioStreamPolyphonic_0icap")
+bus = &"sfx"

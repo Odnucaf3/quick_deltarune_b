@@ -23,8 +23,10 @@
 [ext_resource type="AudioStream" uid="uid://blip14d1u3u7e" path="res://Assets/rpg_maker_mv/audio/se/Down1.ogg" id="18_re85v"]
 [ext_resource type="AudioStream" uid="uid://n3y7ywnm8oo" path="res://Assets/rpg_maker_mv/audio/se/Down2.ogg" id="19_y6p1x"]
 [ext_resource type="AudioStream" uid="uid://4f5ei1nch5yt" path="res://Assets/rpg_maker_mv/audio/se/Ice1.ogg" id="20_g3fee"]
+[ext_resource type="AudioStream" uid="uid://c5kliv4x3gwij" path="res://Assets/rpg_maker_mv/audio/se/Chest1.ogg" id="22_51mai"]
+[ext_resource type="AudioStream" uid="uid://d0lvs6yrvqv4j" path="res://Assets/rpg_maker_mv/audio/se/Save.ogg" id="23_5je2r"]
 
-[node name="Singleton" type="Node" unique_id=729221882 node_paths=PackedStringArray("audioStreamPlayer_selected", "audioStreamPlayer_submit", "audioStreamPlayer_cancel", "audioStreamPlayer_equip", "audioStreamPlayer_unequip", "audioStreamPlayer_shop", "audioStreamPlayer_enter_battle", "audioStreamPlayer_escape_battle", "audioStreamPlayer_damage", "audioStreamPlayer_reflect", "audioStreamPlayer_miss", "audioStreamPlayer_down", "audioStreamPlayer_heal", "audioStreamPlayer_heal_tp", "audioStreamPlayer_damage_tp", "audioStreamPlayer_status_remove", "audioStreamPlayer_graze", "audioStreamPlayer_bgm", "fps_label", "option_menu")]
+[node name="Singleton" type="Node" unique_id=729221882 node_paths=PackedStringArray("audioStreamPlayer_selected", "audioStreamPlayer_submit", "audioStreamPlayer_cancel", "audioStreamPlayer_equip", "audioStreamPlayer_unequip", "audioStreamPlayer_shop", "audioStreamPlayer_enter_battle", "audioStreamPlayer_escape_battle", "audioStreamPlayer_damage", "audioStreamPlayer_reflect", "audioStreamPlayer_miss", "audioStreamPlayer_down", "audioStreamPlayer_heal", "audioStreamPlayer_heal_tp", "audioStreamPlayer_damage_tp", "audioStreamPlayer_status_remove", "audioStreamPlayer_graze", "audioStreamPlayer_chest_open", "audioStreamPlayer_saved", "audioStreamPlayer_bgm", "fps_label", "option_menu")]
 process_mode = 3
 script = ExtResource("1_72n7e")
 audioStreamPlayer_selected = NodePath("AudioStreamPlayer_Selected")
@@ -44,6 +46,8 @@ audioStreamPlayer_heal_tp = NodePath("AudioStreamPlayer_Heal_TP")
 audioStreamPlayer_damage_tp = NodePath("AudioStreamPlayer_Damage_TP")
 audioStreamPlayer_status_remove = NodePath("AudioStreamPlayer_Status_Remove")
 audioStreamPlayer_graze = NodePath("AudioStreamPlayer_Graze")
+audioStreamPlayer_chest_open = NodePath("AudioStreamPlayer_Chest_Open")
+audioStreamPlayer_saved = NodePath("AudioStreamPlayer_Saved")
 audioStreamPlayer_bgm = NodePath("BGM")
 bgm_title = ExtResource("8_s3k3f")
 bgm_stage1 = ExtResource("3_pfk01")
@@ -120,6 +124,14 @@ bus = &"sfx"
 stream = ExtResource("18_re85v")
 bus = &"sfx"
 
+[node name="AudioStreamPlayer_Chest_Open" type="AudioStreamPlayer" parent="." unique_id=519557124]
+stream = ExtResource("22_51mai")
+bus = &"sfx"
+
+[node name="AudioStreamPlayer_Saved" type="AudioStreamPlayer" parent="." unique_id=164148291]
+stream = ExtResource("23_5je2r")
+bus = &"sfx"
+
 [node name="BGM" type="AudioStreamPlayer" parent="." unique_id=2066881241]
 stream = ExtResource("8_s3k3f")
 bus = &"bgm"
@@ -145,6 +157,13 @@ size_flags_horizontal = 8
 size_flags_vertical = 8
 theme_override_constants/outline_size = 2
 text = "60 fps."
+
+[node name="Label2" type="Label" parent="CanvasLayer/fps_menu" unique_id=2041402171]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_constants/outline_size = 2
+text = "v 0.0.01"
 
 [node name="option_menu" type="MarginContainer" parent="CanvasLayer" unique_id=1724359426 node_paths=PackedStringArray("singleton", "title", "idiome_label", "idiome_optionbutton", "resolution_label", "resolution_optionbutton", "fullscreen_label", "fullscreen_checkbutton", "borderless_label", "borderless_checkbutton", "vsync_label", "vsync_checkbutton", "master_label", "master_number", "master_slider", "sfx_label", "sfx_number", "sfx_slider", "bgm_label", "bgm_number", "bgm_slider", "back")]
 visible = false

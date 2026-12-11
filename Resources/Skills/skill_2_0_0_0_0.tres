@@ -10,6 +10,6 @@ speed = 1
 presition = 50
 myTARGET = 6
 remove_status_dictionary = Dictionary[StringName, int]({
-&"status_3": 75
+&"status_2": 75
 })
 metadata/_custom_type_script = "uid://dskxsyqjtpy3c"

@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="Action_Resource" format=3 uid="uid://br67x2a0qhj24"]
 
+[ext_resource type="PackedScene" uid="uid://svkiejyt5j0s" path="res://Nodes/Prefabs/Animations/heal_2.tscn" id="1_fs5rf"]
 [ext_resource type="Texture2D" uid="uid://b35u0hbn3sq6i" path="res://Assets/freebies_mv_ready_ace_icons/IconSet/IconSet_8.png" id="1_hq7ks"]
 [ext_resource type="Script" uid="uid://dskxsyqjtpy3c" path="res://Scripts/Resources/action_resource.gd" id="2_fs5rf"]
 
 [resource]
 script = ExtResource("2_fs5rf")
 icon = ExtResource("1_hq7ks")
+animation_prefab = ExtResource("1_fs5rf")
 myANIMATION_DURING_ACTION = 2
 max_hold = 2
 value = 50

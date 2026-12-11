@@ -9,6 +9,7 @@ script = ExtResource("2_t26jw")
 icon = ExtResource("1_hstdm")
 animation_prefab = ExtResource("1_t26jw")
 myANIMATION_BEFORE_ACTION = 1
+myANIMATION_DURING_ACTION = 1
 tp_cost = 30
 value = 25
 myEFFECT = 1

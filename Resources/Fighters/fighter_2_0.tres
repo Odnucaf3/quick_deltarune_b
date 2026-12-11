@@ -3,12 +3,15 @@
 [ext_resource type="Script" uid="uid://nvm68ow83k0c" path="res://Scripts/Resources/fighter_resource.gd" id="1_4k20n"]
 [ext_resource type="Script" uid="uid://dskxsyqjtpy3c" path="res://Scripts/Resources/action_resource.gd" id="2_g8uwg"]
 [ext_resource type="Resource" uid="uid://crf420awv7t56" path="res://Resources/Skills/skill_0_0.tres" id="3_v2adj"]
+[ext_resource type="Resource" uid="uid://s7ofmr66lfpi" path="res://Resources/Skills/skill_2_1_1_1_0.tres" id="4_d262v"]
 [ext_resource type="Resource" uid="uid://dd1tmcep1wheo" path="res://Resources/Skills/skill_1_0.tres" id="4_heafq"]
+[ext_resource type="Resource" uid="uid://dclfbr7l21rjb" path="res://Resources/Skills/skill_2_1_1_1_1.tres" id="5_8qieu"]
+[ext_resource type="Resource" uid="uid://drxsw8bf22o8n" path="res://Resources/Skills/skill_2_1_1_1_2.tres" id="6_f4wbu"]
 
 [resource]
 script = ExtResource("1_4k20n")
 myFIGHTER_CLASS = 2
 tp_recovery = 3
 hp_recovery = 3
-add_skill_resource_array = Array[ExtResource("2_g8uwg")]([ExtResource("3_v2adj"), ExtResource("4_heafq")])
+add_skill_resource_array = Array[ExtResource("2_g8uwg")]([ExtResource("3_v2adj"), ExtResource("4_heafq"), ExtResource("4_d262v"), ExtResource("5_8qieu"), ExtResource("6_f4wbu")])
 metadata/_custom_type_script = "uid://nvm68ow83k0c"

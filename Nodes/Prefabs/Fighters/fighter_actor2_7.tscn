@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://dgjc1ifai0l5f" path="res://Scripts/Resources/status_serializable.gd" id="9_jynrw"]
 [ext_resource type="Resource" uid="uid://bj3cirf4tf4de" path="res://Resources/Equips/equip_3_0_1.tres" id="10_0mmkl"]
 [ext_resource type="Texture2D" uid="uid://coqcrkfwxie32" path="res://Assets/rpg_maker_mv/img/sv_actors/Actor2_7.png" id="10_rm1eu"]
+[ext_resource type="Texture2D" uid="uid://cbghq67k7wvat" path="res://Assets/rpg_maker_mv/img/animations/Recovery5.png" id="16_vnoan"]
 
 [sub_resource type="Resource" id="Resource_jq1sd"]
 script = ExtResource("4_5tdnw")
@@ -81,12 +82,13 @@ equip_ring_3 = SubResource("Resource_rtdvy")
 equip_ring_4 = SubResource("Resource_s57g3")
 metadata/_custom_type_script = "uid://cficx40bscg6i"
 
-[node name="fighter_actor2_7" type="Node2D" unique_id=1413536528 node_paths=PackedStringArray("animation_tree", "pivot")]
+[node name="fighter_actor2_7" type="Node2D" unique_id=1413536528 node_paths=PackedStringArray("animation_tree", "pivot", "actor_sprite")]
 script = ExtResource("1_xx6rw")
 character_resource = ExtResource("2_w1cah")
 fighter_serializable = SubResource("Resource_g6gf4")
 animation_tree = NodePath("AnimationTree")
 pivot = NodePath("pivot")
+actor_sprite = NodePath("pivot/anchor/actor")
 disapears_after_death = false
 
 [node name="pivot" type="Node2D" parent="." unique_id=847256493]
@@ -110,9 +112,22 @@ flip_h = true
 hframes = 6
 vframes = 6
 
+[node name="heal" type="Sprite2D" parent="pivot/anchor" unique_id=714559669]
+visible = false
+self_modulate = Color(0, 1, 0, 1)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("16_vnoan")
+offset = Vector2(0, -39.999996)
+hframes = 5
+vframes = 6
+frame = 10
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1581919282]
 libraries/ = ExtResource("7_a84c5")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=818078438]
 tree_root = ExtResource("8_5a1rm")
 anim_player = NodePath("../AnimationPlayer")
+parameters/Heal_OneShot/active = false
+parameters/Heal_OneShot/internal_active = false
+parameters/Heal_OneShot/request = 0
