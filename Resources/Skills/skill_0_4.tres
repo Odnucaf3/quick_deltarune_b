@@ -8,9 +8,9 @@
 script = ExtResource("3_p3lvp")
 icon = ExtResource("2_4pa5s")
 animation_prefab = ExtResource("1_tl0a0")
+can_critic = true
 value = 15
 myEFFECT = 1
 myATRIBUTE = 1
 myELEMENT = 1
-can_critic = true
 metadata/_custom_type_script = "uid://dskxsyqjtpy3c"

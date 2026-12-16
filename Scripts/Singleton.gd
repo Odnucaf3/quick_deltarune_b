@@ -728,12 +728,12 @@ func ResetGame() -> void:
 #region PLAYER DATA SAVE SYSTEM
 #-------------------------------------------------------------------------------
 func SaveCurrent_SaveData_Json():
-	Save_SaveData_Json(int(option_menu.optionSaveData_Json["saveIndex"]))
+	Save_SaveData_Json(currentSaveData_Json, option_menu.saveIndex)
 #-------------------------------------------------------------------------------
-func Save_SaveData_Json(_index:int):
+func Save_SaveData_Json(_saveData:Dictionary, _index:int):
 	DirAccess.make_dir_absolute(saveData_path)
 	#-------------------------------------------------------------------------------
-	var _jsonString :String = JSON.stringify(currentSaveData_Json)
+	var _jsonString :String = JSON.stringify(_saveData)
 	#-------------------------------------------------------------------------------
 	var _jsonFile: FileAccess = FileAccess.open(Get_SaveDataPath_Json(_index),FileAccess.WRITE)
 	_jsonFile.store_line(_jsonString)
@@ -747,7 +747,7 @@ func Delete_SaveData_Json(_i:int) -> void:
 	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
 func LoadCurrent_SaveData_Json() -> Dictionary:
-	return Load_SaveData_Json(int(option_menu.optionSaveData_Json["saveIndex"]))
+	return Load_SaveData_Json(option_menu.saveIndex)
 #-------------------------------------------------------------------------------
 func Load_SaveData_Json(_i:int) -> Dictionary:
 	var _path: String = Get_SaveDataPath_Json(_i)
@@ -763,6 +763,16 @@ func Load_SaveData_Json(_i:int) -> Dictionary:
 		return CreateNew_SaveData_Json()
 	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
+func Does_SaveData_Json_Exist(_i:int) -> bool:
+	var _path: String = Get_SaveDataPath_Json(_i)
+	#-------------------------------------------------------------------------------
+	if(ResourceLoader.exists(_path)):
+		return true
+	#-------------------------------------------------------------------------------
+	else:
+		return false
+	#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
 func CreateNew_SaveData_Json() -> Dictionary:
 	var _saveData: Dictionary = {}
 	#-------------------------------------------------------------------------------
@@ -773,8 +783,51 @@ func Get_SaveDataPath_Json(_i:int) -> String:
 	return _path
 #-------------------------------------------------------------------------------
 func GetCurrent_SaveDataPath_Json() -> String:
-	var _path: String = saveData_path + saveData_name + str(int(option_menu.optionSaveData_Json["saveIndex"]))+".json"
+	var _path: String = saveData_path + saveData_name + str(option_menu.saveIndex)+".json"
 	return _path
 #-------------------------------------------------------------------------------
 #endregion
+#-------------------------------------------------------------------------------
+func Show_Current_SaveData_Informaiton(_label:Label, _face_array:Array[TextureRect], _level_array:Array[Label]):
+	Show_SaveData_Informaiton(option_menu.saveIndex, _label, _face_array, _level_array)
+#-------------------------------------------------------------------------------
+func Show_SaveData_Informaiton(_save_index:int, _label:Label, _face_array:Array[TextureRect], _level_array:Array[Label]):
+	var _exist: bool = Does_SaveData_Json_Exist(_save_index)
+	#-------------------------------------------------------------------------------
+	for _j in _face_array.size():
+		_face_array[_j].hide()
+	#-------------------------------------------------------------------------------
+	if(_exist):
+		var _save: Dictionary = Load_SaveData_Json(_save_index)
+		#-------------------------------------------------------------------------------
+		var _s: String = "Save Slot ["+str(_save_index)+"]"
+		_s += "\n"
+		_s += "* Time: 99:99:99"
+		_s += "\n"
+		_s += "* Completed: 100%"
+		#-------------------------------------------------------------------------------
+		_label.text = _s
+		#-------------------------------------------------------------------------------
+		var _party_array: Array = _save.get("friend_party", [])
+		var _party_array_size: int = clampi(_party_array.size(), 0, _face_array.size())
+		#-------------------------------------------------------------------------------
+		for _i in _party_array_size:
+			var _fighter_data: Dictionary = _party_array[_i]
+			#-------------------------------------------------------------------------------
+			var _character_resource_path: String = _fighter_data.get("character_resource", "")
+			var _character_resource: Character_Resource = load(_character_resource_path) as Character_Resource
+			_face_array[_i].texture = _character_resource.face
+			#-------------------------------------------------------------------------------
+			var _level: int = _fighter_data.get("level", 0)
+			_level_array[_i].text = "Nv."+str(_level)
+			#-------------------------------------------------------------------------------
+			_face_array[_i].show()
+		#-------------------------------------------------------------------------------
+	#-------------------------------------------------------------------------------
+	else:
+		var _s: String = "Save Slot ["+str(_save_index)+"]"
+		_s += "\n"
+		_s += "* Empty"
+		_label.text = _s
+	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------

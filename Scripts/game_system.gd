@@ -432,11 +432,18 @@ var is_in_dialogue: bool = false
 var dialogue_tween: Tween
 #-------------------------------------------------------------------------------
 @export_category("Save Menu")
-@export var save_menu: Control
-@export var save_menu_confirm_button: Button
-@export var save_menu_teleport_button: Button
-@export var save_menu_back_button: Button
-@export var save_menu_saved_button: Button
+@export var save_0_menu: Control
+@export var save_0_menu_save_label: Label
+@export var save_0_menu_save_face_array: Array[TextureRect]
+@export var save_0_menu_save_level_label: Array[Label]
+#-------------------------------------------------------------------------------
+@export var save_1_menu: Control
+@export var save_1_menu_save_button: Button
+@export var save_1_menu_teleport_button: Button
+@export var save_1_menu_back_button: Button
+#-------------------------------------------------------------------------------
+@export var save_2_menu: Control
+@export var save_2_menu_saved_button: Button
 #-------------------------------------------------------------------------------
 @export_category("Confirm Buy Menu")
 @export var confirm_buy_menu: Control
@@ -446,6 +453,24 @@ var dialogue_tween: Tween
 @export var confirm_buy_menu_item_price: Label
 @export var confirm_buy_menu_hold_value: Label
 @export var confirm_buy_menu_stored_value: Label
+#-------------------------------------------------------------------------------
+@export_category("Skill Menu")
+@export var teleport_menu: Control
+#-------------------------------------------------------------------------------
+@export var teleport_menu_button_0: Button
+@export var teleport_menu_button_title: Label
+var teleport_menu_button_array: Array[Button]
+@export var teleport_menu_button_content: VBoxContainer
+#-------------------------------------------------------------------------------
+@export var teleport_menu_information_root: ScrollContainer
+@export var teleport_menu_information_title: Label
+@export var teleport_menu_information_content: VBoxContainer
+#-------------------------------------------------------------------------------
+@export var teleport_menu_information_name: Label
+@export var teleport_menu_information_icon: TextureRect
+@export var teleport_menu_information_id: Label
+@export var teleport_menu_information_description_title: Label
+@export var teleport_menu_information_description_value: Label
 #-------------------------------------------------------------------------------
 @export_category("Money Menu")
 @export var money_menu: Control
@@ -512,7 +537,8 @@ func _ready() -> void:
 	go_to_title_menu.hide()
 	money_menu.hide()
 	confirm_buy_menu.hide()
-	save_menu.hide()
+	save_0_menu.hide()
+	teleport_menu.hide()
 	singleton.Move_to_Button(pause_menu_button_skill)
 	#-------------------------------------------------------------------------------
 	Fill_the_ConsumableItems_Stored_from_Hold()
@@ -541,6 +567,7 @@ func _ready() -> void:
 	singleton.Destroy_Childrens(item_menu_equip_button_content)
 	singleton.Destroy_Childrens(item_menu_key_button_content)
 	singleton.Destroy_Childrens(dialogue_menu_button_content)
+	singleton.Destroy_Childrens(teleport_menu_button_content)
 	#-------------------------------------------------------------------------------
 	Set_Idiome()
 	button_next.hide()
@@ -2595,10 +2622,15 @@ func Get_Infite_String() -> String:
 	return "Ꝏ"
 #-------------------------------------------------------------------------------
 func Create_Empty_Button() -> Button:
+	var _button: Button = Create_Button("")
+	return _button
+#-------------------------------------------------------------------------------
+func Create_Button(_s:String) -> Button:
 	var _button: Button = Button.new()
 	#-------------------------------------------------------------------------------
-	_button.text = ""
+	_button.text = _s
 	_button.add_theme_font_size_override("font_size", button_array_font_size)
+	_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_button.custom_minimum_size.y = button_array_minimum_size_y
 	#-------------------------------------------------------------------------------
 	return _button
@@ -4292,7 +4324,7 @@ func Blablabla() -> String:
 	var _s:String = ""
 	#_s += "\n"
 	#_s += "\n"
-	#_s += Blablabla2()
+	_s += Blablabla2()
 	return _s
 #-------------------------------------------------------------------------------
 func Blablabla2() -> String:
@@ -8142,8 +8174,10 @@ func SaveData_Fighter_Serializable(_character_node:Character_Node, _fighter_node
 	var _fighter_serializable: Fighter_Serializable = _fighter_node.fighter_serializable
 	#-------------------------------------------------------------------------------
 	_dictionary["character_node"] = _character_node.scene_file_path
+	_dictionary["character_resource"] = _character_node.character_resource.resource_path
 	_dictionary["fighter_node"] = _fighter_node.scene_file_path
 	_dictionary["fighter_resource"] = _fighter_serializable.fighter_resource.resource_path
+	_dictionary["level"] = _fighter_serializable.level
 	#-------------------------------------------------------------------------------
 	_dictionary["equip_weapon"] = SaveData_Equip_Slot_Serializable(_fighter_serializable.equip_weapon, Equip_Resource.EQUIP_TYPE.WEAPON)
 	_dictionary["equip_shield"] = SaveData_Equip_Slot_Serializable(_fighter_serializable.equip_shield, Equip_Resource.EQUIP_TYPE.SHIELD)
@@ -9145,7 +9179,7 @@ func Generic_Battle_Loop(_array_fighter_array:Array[Fighter_Node], _callable:Cal
 #-------------------------------------------------------------------------------
 #region SAVE FUNCTIONS
 #-------------------------------------------------------------------------------
-func Save_All_Data(_s:String):
+func Save_All_Data(_save_spot:SaveSpot_Node):
 	Save_Keys_Dictionary()
 	#-------------------------------------------------------------------------------
 	Save_ConsumableItems()
@@ -9154,14 +9188,15 @@ func Save_All_Data(_s:String):
 	#-------------------------------------------------------------------------------
 	Save_Friends()
 	#-------------------------------------------------------------------------------
-	Save_Room_and_SaveSpot(_s)
+	Save_Room_and_SaveSpot(_save_spot)
 	#-------------------------------------------------------------------------------
 	singleton.SaveCurrent_SaveData_Json()
 #-------------------------------------------------------------------------------
-func Save_Room_and_SaveSpot(_s:String):
+func Save_Room_and_SaveSpot(_save_spot:SaveSpot_Node):
 	var _dictionaty: Dictionary = {}
-	_dictionaty["room"] = current_room.room_id
-	_dictionaty["savespot"] = _s
+	_dictionaty["room"] = current_room.scene_file_path
+	#_dictionaty["savespot"] = _save_spot.get_path_to(current_room)
+	_dictionaty["savespot"] = current_room.get_path_to(_save_spot)
 	singleton.currentSaveData_Json.set("current_savespot", _dictionaty)
 #-------------------------------------------------------------------------------
 func Save_Keys_Dictionary():
@@ -9237,31 +9272,27 @@ func Load_All_Data():
 #-------------------------------------------------------------------------------
 func Load_Room_and_SaveSpot():
 	var _dictionaty: Dictionary = singleton.currentSaveData_Json.get("current_savespot", {})
-	var _room_name: StringName = _dictionaty.get("room", "")
-	var _room_savespot_name: String = _dictionaty.get("savespot", "")
+	var _room_file_path: StringName = _dictionaty.get("room", "")
+	var _savespot_scene_path: String = _dictionaty.get("savespot", "")
 	#-------------------------------------------------------------------------------
-	var _path: String = Get_Room_Path(_room_name)
-	var _new_room: Room_Script = load(_path).instantiate() as Room_Script
+	var _new_room: Room_Script = load(_room_file_path).instantiate() as Room_Script
 	world_2d.call_deferred("add_child", _new_room)
 	current_room.queue_free()
 	#-------------------------------------------------------------------------------
 	current_room = _new_room
-	current_room.room_id = _room_name
+	current_room.room_id = _room_file_path
 	#-------------------------------------------------------------------------------
-	var _savespot_script_array: Array[Node] = _new_room.find_children(_room_savespot_name, "SaveSpot_Node")
+	var _save_spot: SaveSpot_Node = current_room.get_node(_savespot_scene_path) as SaveSpot_Node
 	#-------------------------------------------------------------------------------
-	if(_savespot_script_array.size() > 0):
-		var _savespot_script: SaveSpot_Node = _savespot_script_array[0] as SaveSpot_Node
-		#-------------------------------------------------------------------------------
-		Player_Anim_Idle_1(ally_character_party[0], Vector2(0, 1))
-		ally_character_party[0].is_moving = false
-		player_characterbody2d.global_position = _savespot_script.offset.global_position
-		#-------------------------------------------------------------------------------
-		for _i in range(1, ally_character_party.size()):
-			Player_Anim_Idle_1(ally_character_party[_i], Vector2(0, 1))
-			ally_character_party[_i].is_moving = false
-			ally_character_party[_i].global_position = _savespot_script.offset.global_position
-		#-------------------------------------------------------------------------------
+	Player_Anim_Idle_1(ally_character_party[0], Vector2(0, 1))
+	ally_character_party[0].is_moving = false
+	ally_character_party[0].position = Vector2.ZERO
+	player_characterbody2d.global_position = _save_spot.offset.global_position
+	#-------------------------------------------------------------------------------
+	for _i in range(1, ally_character_party.size()):
+		Player_Anim_Idle_1(ally_character_party[_i], Vector2(0, 1))
+		ally_character_party[_i].is_moving = false
+		ally_character_party[_i].global_position = _save_spot.offset.global_position
 	#-------------------------------------------------------------------------------
 	Set_Room(current_room)
 	Camera_Set_Target_Position()
@@ -9336,3 +9367,115 @@ func Load_Friends():
 #-------------------------------------------------------------------------------
 #endregion
 #-------------------------------------------------------------------------------
+func Show_Current_Save_Data():
+	singleton.Show_Current_SaveData_Informaiton(save_0_menu_save_label, save_0_menu_save_face_array, save_0_menu_save_level_label)
+#-------------------------------------------------------------------------------
+func Save_1_Menu_Set(_save_spot:SaveSpot_Node):
+	pause_menu_panel.show()
+	Show_Current_Save_Data()
+	#-------------------------------------------------------------------------------
+	save_0_menu.show()
+	save_1_menu.show()
+	save_2_menu.hide()
+	#-------------------------------------------------------------------------------
+	var _selected: Callable = func(): singleton.Common_Selected()
+	var _save_sumbit: Callable = func(): Save_1_Menu_Save_Button_Submit(_save_spot)
+	var _teleport_submit: Callable =func(): Teleport_Menu_Saved_Button_Submit()
+	var _back_sumbit: Callable = func(): Save_1_Menu_Back_Button_Submit()
+	singleton.Set_Button(save_1_menu_save_button, _selected, _save_sumbit)
+	singleton.Set_Button(save_1_menu_teleport_button, _selected, _teleport_submit)
+	singleton.Set_Button(save_1_menu_back_button, _selected, _back_sumbit)
+	main_canvas_layer.nothing_cancel = func(): pass
+	#-------------------------------------------------------------------------------
+	singleton.Move_to_Button(save_1_menu_save_button)
+	#-------------------------------------------------------------------------------
+	await next_signal
+	await Dialogue_Close_and_Exit()
+#-------------------------------------------------------------------------------
+func Save_1_Menu_Save_Button_Submit(_save_spot:SaveSpot_Node):
+	save_1_menu.hide()
+	save_2_menu.show()
+	#-------------------------------------------------------------------------------
+	Save_All_Data(_save_spot)
+	Show_Current_Save_Data()
+	#-------------------------------------------------------------------------------
+	var _selected: Callable = func(): singleton.Common_Selected()
+	var _saved_sumbit: Callable = func(): Save_2_Menu_Saved_Button_Submit()
+	singleton.Set_Button(save_2_menu_saved_button, _selected, _saved_sumbit)
+	main_canvas_layer.nothing_cancel = func(): pass
+	#-------------------------------------------------------------------------------
+	singleton.Move_to_Button_by_Saved(save_2_menu_saved_button)
+#-------------------------------------------------------------------------------
+func Save_1_Menu_Back_Button_Submit():
+	pause_menu_panel.hide()
+	save_0_menu.hide()
+	singleton.Common_Submited()
+	next_signal.emit()
+#-------------------------------------------------------------------------------
+func Save_2_Menu_Saved_Button_Submit():
+	pause_menu_panel.hide()
+	save_0_menu.hide()
+	singleton.Common_Submited()
+	next_signal.emit()
+#-------------------------------------------------------------------------------
+func Teleport_Menu_Saved_Button_Submit():
+	Teleport_Menu_Set()
+#-------------------------------------------------------------------------------
+func Teleport_Menu_Set():
+	teleport_menu.show()
+	save_0_menu.hide()
+	main_canvas_layer.nothing_cancel = func(): Teleport_Menu_Any_Button_Cancel()
+	#-------------------------------------------------------------------------------
+	var _teleport_array: Array = singleton.currentSaveData_Json.get("teleport_place",[])
+	#-------------------------------------------------------------------------------
+	_teleport_array = [[], [], [], [], [], [], [], []]
+	#-------------------------------------------------------------------------------
+	if(_teleport_array.size() > 0):
+		#-------------------------------------------------------------------------------
+		for _i in _teleport_array.size():
+			var _button: Button = Create_Button("  Place ["+str(_i)+"]")
+			#-------------------------------------------------------------------------------
+			var _w: Callable = func():singleton.ScrollContainer_Up(teleport_menu_information_root)
+			#-------------------------------------------------------------------------------
+			var _s: Callable = func():singleton.ScrollContainer_Down(teleport_menu_information_root)
+			#-------------------------------------------------------------------------------
+			var _selected: Callable = func(): Teleport_Menu_Button_Selected(_teleport_array[_i])
+			var _submit: Callable = func(): singleton.Common_Canceled()
+			#-------------------------------------------------------------------------------
+			singleton.Set_Button_WS(_button, _selected, _submit, _w, _s)
+			#-------------------------------------------------------------------------------
+			teleport_menu_button_content.add_child(_button)
+			teleport_menu_button_array.append(_button)
+		#-------------------------------------------------------------------------------
+		teleport_menu_information_root.show()
+	#-------------------------------------------------------------------------------
+	else:
+		#-------------------------------------------------------------------------------
+		var _selected: Callable = func(): singleton.Common_Selected()
+		var _submit: Callable = func(): singleton.Common_Canceled()
+		#-------------------------------------------------------------------------------
+		var _button: Button = Create_Empty_Button()
+		singleton.Set_Button(_button, _selected, _submit)
+		teleport_menu_button_content.add_child(_button)
+		teleport_menu_button_array.append(_button)
+		#-------------------------------------------------------------------------------
+		teleport_menu_information_root.hide()
+	#-------------------------------------------------------------------------------
+	singleton.Button_Array_Set_Vertical_Navigation(teleport_menu_button_array)
+	singleton.Move_to_Button_by_Submit(teleport_menu_button_array[0])
+	Disable_Item_Button_0(teleport_menu_button_0)
+#-------------------------------------------------------------------------------
+func Teleport_Menu_Button_Selected(_array:Array):
+	singleton.Common_Selected()
+	Set_Teleport_Information(_array)
+#-------------------------------------------------------------------------------
+func Teleport_Menu_Any_Button_Cancel():
+	teleport_menu.hide()
+	singleton.Destroy_Button_Array(teleport_menu_button_array)
+	save_0_menu.show()
+	singleton.Move_to_Button_by_Cancel(save_1_menu_teleport_button)
+	main_canvas_layer.nothing_cancel = func(): pass
+#-------------------------------------------------------------------------------
+func Set_Teleport_Information(_array:Array):
+	teleport_menu_information_description_value.text = Blablabla()
+	teleport_menu_information_root.get_v_scroll_bar().value = 0

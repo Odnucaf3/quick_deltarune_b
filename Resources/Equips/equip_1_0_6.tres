@@ -7,6 +7,6 @@
 [resource]
 script = ExtResource("3_n5qqm")
 icon = ExtResource("2_sd3qc")
-myEQUIP_TYPE = 5
 myFIGHTER_CLASS = 1
+myEQUIP_TYPE = 5
 metadata/_custom_type_script = "uid://cs8s7xpq3y00s"

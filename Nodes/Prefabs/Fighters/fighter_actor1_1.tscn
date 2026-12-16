@@ -130,3 +130,4 @@ anim_player = NodePath("../AnimationPlayer")
 parameters/Heal_OneShot/active = true
 parameters/Heal_OneShot/internal_active = true
 parameters/Heal_OneShot/request = 0
+parameters/Heal_OneShot/observer = null

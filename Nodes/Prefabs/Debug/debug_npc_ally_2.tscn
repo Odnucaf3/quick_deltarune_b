@@ -14,10 +14,10 @@ radius = 16.0
 [node name="debug_npc_ally_2" type="Node2D" unique_id=2015580163 node_paths=PackedStringArray("interactable", "character_node")]
 y_sort_enabled = true
 script = ExtResource("1_s5okw")
-fighter_resouce = ExtResource("2_wsb1y")
-fighter_prefab = ExtResource("3_xrcjb")
 interactable = NodePath("Interactable_Script")
 character_node = NodePath("character_actor1_8")
+fighter_resouce = ExtResource("2_wsb1y")
+fighter_prefab = ExtResource("3_xrcjb")
 
 [node name="character_actor1_8" parent="." unique_id=1388025439 instance=ExtResource("4_8chw0")]
 

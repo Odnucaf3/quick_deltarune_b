@@ -14,7 +14,4 @@ myEFFECT = 1
 myATRIBUTE = 1
 myELEMENT = 3
 myTARGET = 2
-status_dictionary = Dictionary[StringName, int]({
-&"status_damage_0": 30
-})
 metadata/_custom_type_script = "uid://dskxsyqjtpy3c"

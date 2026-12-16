@@ -15,14 +15,13 @@ script = ExtResource("4_0cpbj")
 fighter_resource = ExtResource("3_s5cca")
 metadata/_custom_type_script = "uid://cficx40bscg6i"
 
-[node name="fighter_monster_3" type="Node2D" unique_id=817563202 node_paths=PackedStringArray("animation_tree", "pivot", "actor_sprite", "heal_action_effect")]
+[node name="fighter_monster_3" type="Node2D" unique_id=817563202 node_paths=PackedStringArray("animation_tree", "pivot", "actor_sprite")]
 script = ExtResource("1_1v3lc")
 character_resource = ExtResource("2_1v3lc")
 fighter_serializable = SubResource("Resource_3em1u")
 animation_tree = NodePath("AnimationTree")
 pivot = NodePath("pivot")
 actor_sprite = NodePath("pivot/anchor/actor")
-heal_action_effect = NodePath("")
 
 [node name="pivot" type="Node2D" parent="." unique_id=339202902]
 
@@ -52,3 +51,4 @@ anim_player = NodePath("../AnimationPlayer")
 parameters/Heal_OneShot/active = false
 parameters/Heal_OneShot/internal_active = false
 parameters/Heal_OneShot/request = 0
+parameters/Heal_OneShot/observer = null

@@ -11,11 +11,11 @@ animation_prefab = ExtResource("1_rrwgi")
 myANIMATION_BEFORE_ACTION = 1
 myANIMATION_DURING_ACTION = 1
 speed = 1
+can_critic = true
 value = 15
 myEFFECT = 1
 myATRIBUTE = 1
 myELEMENT = 1
-can_critic = true
 remove_status_dictionary = Dictionary[StringName, int]({
 &"status_1": 100
 })

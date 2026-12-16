@@ -16,16 +16,30 @@ class_name Title_Scene
 @export var save_button_prefab: PackedScene
 var save_button_array: Array[Save_Button]
 #-------------------------------------------------------------------------------
-@export var load_menu: Control
-@export var load_menu_start_button: Button
-@export var load_menu_copy_button: Button
-@export var load_menu_delete_button: Button
-@export var load_menu_back_button: Button
+@export var load_0_menu: Control
+@export var load_0_menu_save_label: Label
+@export var load_0_menu_save_face_texture_array: Array[TextureRect]
+@export var load_0_menu_save_level_label_array: Array[Label]
+#-------------------------------------------------------------------------------
+@export var load_1_menu: Control
+@export var load_1_menu_start_button: Button
+@export var load_1_menu_copy_button: Button
+@export var load_1_menu_delete_button: Button
+@export var load_1_menu_back_button: Button
+#-------------------------------------------------------------------------------
+@export var start_menu: Control
+@export var start_menu_yes_button: Button
+@export var start_menu_no_button: Button
+#-------------------------------------------------------------------------------
+@export var delete_menu: Control
+@export var delete_menu_yes_button: Button
+@export var delete_menu_no_button: Control
 #-------------------------------------------------------------------------------
 @export var credits_menu: Control
 @export var credits_menu_root: ScrollContainer
 @export var credits_menu_richtext: RichTextLabel
 @export var credits_menu_button_0: Button
+const save_data_size: int = 3
 #-------------------------------------------------------------------------------
 var nothing_cancel: Callable = func():pass
 #-------------------------------------------------------------------------------
@@ -39,13 +53,14 @@ func _ready() -> void:
 	#-------------------------------------------------------------------------------
 	title_menu.show()
 	save_menu.hide()
-	load_menu.hide()
+	load_0_menu.hide()
 	credits_menu.hide()
 	singleton.Destroy_Childrens(save_menu_content)
 	Set_Load_Menu_Navigation()
 	#-------------------------------------------------------------------------------
 	singleton.Play_BGM_Title()
 	#-------------------------------------------------------------------------------
+	Set_Save_Button_Array()
 	Set_Title_Menu()
 #-------------------------------------------------------------------------------
 func _physics_process(_delta: float) -> void:
@@ -55,12 +70,13 @@ func _physics_process(_delta: float) -> void:
 	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
 func Set_Load_Menu_Navigation():
+	#load_1_menu_copy_button.hide()
 	#-------------------------------------------------------------------------------
 	var _button_array: Array[Button] = [
-		load_menu_start_button,
-		load_menu_copy_button,
-		load_menu_delete_button,
-		load_menu_back_button
+		load_1_menu_start_button,
+		load_1_menu_copy_button,
+		load_1_menu_delete_button,
+		load_1_menu_back_button
 	]
 	#-------------------------------------------------------------------------------
 	singleton.Button_Array_Set_Vertical_Navigation(_button_array)
@@ -94,7 +110,7 @@ func Set_Title_Menu_Navigation():
 	singleton.Button_Array_Set_Vertical_Navigation(_button_array)
 #-------------------------------------------------------------------------------
 func Set_Credit_Menu():
-	credits_menu_richtext.meta_clicked.connect(func(_meta:Variant):_richtextlabel_on_meta_clicked(_meta))
+	credits_menu_richtext.meta_clicked.connect(func(_meta:Variant):Hiperlink_Clicked(_meta))
 	#-------------------------------------------------------------------------------
 	var _selected: Callable = func(): singleton.Common_Selected()
 	var _submit: Callable = func(): pass
@@ -116,8 +132,11 @@ func Set_Credit_Menu():
 func Title_Menu_Start_Button_Submit():
 	Save_Menu_Set()
 #-------------------------------------------------------------------------------
-func Start_Game():
+func Start_Game(_index: int):
 	singleton.Common_Submited()
+	#-------------------------------------------------------------------------------
+	singleton.option_menu.Set_and_Save_SaveIndex(_index)
+	#-------------------------------------------------------------------------------
 	get_tree().change_scene_to_file("res://Nodes/Scenes/game_system.tscn")
 #-------------------------------------------------------------------------------
 func Title_Menu_Option_Button_Submit():
@@ -202,51 +221,56 @@ func credits_menu_Back_Button_Cancel():
 #-------------------------------------------------------------------------------
 #region MISC
 #-------------------------------------------------------------------------------
-func _richtextlabel_on_meta_clicked(_meta:Variant):
-	# `meta` is not guaranteed to be a String, so convert it to a String
-	# to avoid script errors at runtime.
-	OS.shell_open(str(_meta))
+func Hiperlink_Clicked(_link:String):
+	OS.shell_open(str(_link))
 #-------------------------------------------------------------------------------
 #endregion
 #-------------------------------------------------------------------------------
 func Save_Menu_Set():
+	Set_All_Save_Button_Array()
+	nothing_cancel = func(): Save_Menu_Any_Button_Cancel()
 	#-------------------------------------------------------------------------------
-	for _i in 3:
-		var _save_button: Save_Button = save_button_prefab.instantiate() as Save_Button
-		#-------------------------------------------------------------------------------
-		var _s: String = "Save Slot #"+str(_i)
-		_s += "\n"
-		_s += "* Time: 99:99:99"
-		_s += "\n"
-		_s += "* Completed: 100%"
-		#-------------------------------------------------------------------------------
-		_save_button.label.text = _s
-		_save_button.custom_minimum_size = Vector2(0, 150)
-		#-------------------------------------------------------------------------------
+	title_menu.hide()
+	save_menu.show()
+	#-------------------------------------------------------------------------------
+	singleton.Move_to_Button_by_Submit(save_button_array[0])
+	save_menu_scroll_container.scroll_vertical = 0
+	#-------------------------------------------------------------------------------
+	#var _save_index: int = singleton.option_menu.saveIndex
+	#singleton.Move_to_Button_by_Submit(save_button_array[_save_index])
+	#save_menu_scroll_container.scroll_vertical = 150 * _save_index + 4 * 3
+#-------------------------------------------------------------------------------
+func Set_All_Save_Button_Array():
+	#-------------------------------------------------------------------------------
+	for _i in save_button_array.size():
 		var _submit:Callable = func():Set_Load_Menu(_i)
 		var _selected:Callable = func():singleton.Common_Selected()
 		#-------------------------------------------------------------------------------
-		singleton.Set_Button(_save_button, _selected, _submit)
+		singleton.Set_Button(save_button_array[_i], _selected, _submit)
+	#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
+func Set_Save_Button_Array():
+	#-------------------------------------------------------------------------------
+	for _i in save_data_size:
+		var _save_button: Save_Button = save_button_prefab.instantiate() as Save_Button
+		#-------------------------------------------------------------------------------
+		Show_SaveButton_SaveData_Information(_save_button, _i)
+		_save_button.custom_minimum_size = Vector2(0, 150)
 		#-------------------------------------------------------------------------------
 		save_button_array.append(_save_button)
 		save_menu_content.add_child(_save_button)
 	#-------------------------------------------------------------------------------
-	nothing_cancel = func(): Save_Menu_Any_Button_Cancel()
-	#-------------------------------------------------------------------------------
 	var _button_array: Array[Button] = Get_Save_Button_Array_as_Button_Array(save_button_array)
 	singleton.Button_Array_Set_Vertical_Navigation(_button_array)
 	#-------------------------------------------------------------------------------
-	title_menu.hide()
-	save_menu.show()
-	singleton.Move_to_Button_by_Submit(save_button_array[0])
-	save_menu_scroll_container.scroll_vertical = 0
+#-------------------------------------------------------------------------------
+func Show_SaveButton_SaveData_Information(_save_button:Save_Button, _index:int):
+	singleton.Show_SaveData_Informaiton(_index, _save_button.label, _save_button.face_texture_array, _save_button.level_label_array)
 #-------------------------------------------------------------------------------
 func Save_Menu_Any_Button_Cancel():
 	title_menu.show()
 	save_menu.hide()
 	singleton.Move_to_Button_by_Cancel(title_menu_button_start)
-	#-------------------------------------------------------------------------------
-	Destroy_Save_Button_Array(save_button_array)
 #-------------------------------------------------------------------------------
 func Get_Save_Button_Array_as_Button_Array(_save_button_array:Array[Save_Button]) -> Array[Button]:
 	var _button_array: Array[Button] = []
@@ -256,26 +280,47 @@ func Get_Save_Button_Array_as_Button_Array(_save_button_array:Array[Save_Button]
 	#-------------------------------------------------------------------------------
 	return _button_array
 #-------------------------------------------------------------------------------
-func Destroy_Save_Button_Array(_save_button_array:Array[Save_Button]):
-	#-------------------------------------------------------------------------------
-	for _i in range(_save_button_array.size()-1, -1, -1):
-		_save_button_array[_i].queue_free()
-	#-------------------------------------------------------------------------------
-	_save_button_array.clear()
-#-------------------------------------------------------------------------------
 func Set_Load_Menu(_index: int):
-	load_menu.show()
+	load_0_menu.show()
+	delete_menu.hide()
 	save_button_array[_index].disabled = true
 	#-------------------------------------------------------------------------------
-	var _start_submit:Callable = func():Start_Game()
-	var _back_submit:Callable = func():Load_Menu_Back_Button_Submit(_index)
-	var _selected:Callable = func():singleton.Common_Selected()
+	singleton.Show_SaveData_Informaiton(_index, load_0_menu_save_label, load_0_menu_save_face_texture_array, load_0_menu_save_level_label_array)
+	var _exist: bool = singleton.Does_SaveData_Json_Exist(_index)
 	#-------------------------------------------------------------------------------
-	singleton.Set_Button(load_menu_start_button, _selected, _start_submit)
-	singleton.Set_Button(load_menu_back_button, _selected, _back_submit)
-	nothing_cancel = func(): Load_Menu_Any_Button_Cancel(_index)
+	if(_exist):
+		start_menu.hide()
+		load_1_menu.show()
+		#-------------------------------------------------------------------------------
+		var _start_submit: Callable = func():Start_Game(_index)
+		var _copy_submit: Callable = func():Copy_Menu_Set(_index, save_menu_scroll_container.scroll_vertical)
+		var _delete_submit: Callable = func():Set_Delete_Menu(_index)
+		var _back_submit: Callable = func():Load_Menu_Back_Button_Submit(_index)
+		var _selected: Callable = func():singleton.Common_Selected()
+		#-------------------------------------------------------------------------------
+		singleton.Set_Button(load_1_menu_start_button, _selected, _start_submit)
+		singleton.Set_Button(load_1_menu_copy_button, _selected, _copy_submit)
+		singleton.Set_Button(load_1_menu_delete_button, _selected, _delete_submit)
+		singleton.Set_Button(load_1_menu_back_button, _selected, _back_submit)
+		#-------------------------------------------------------------------------------
+		nothing_cancel = func(): Load_Menu_Any_Button_Cancel(_index)
+		#-------------------------------------------------------------------------------
+		singleton.Move_to_Button_by_Submit(load_1_menu_start_button)
 	#-------------------------------------------------------------------------------
-	singleton.Move_to_Button_by_Submit(load_menu_start_button)
+	else:
+		start_menu.show()
+		load_1_menu.hide()
+		#-------------------------------------------------------------------------------
+		var _yes_submit: Callable = func():Start_Game(_index)
+		var _no_submit: Callable = func():Load_Menu_Back_Button_Submit(_index)
+		var _selected: Callable = func():singleton.Common_Selected()
+		#-------------------------------------------------------------------------------
+		singleton.Set_Button(start_menu_yes_button, _selected, _yes_submit)
+		singleton.Set_Button(start_menu_no_button, _selected, _no_submit)
+		nothing_cancel = func(): Load_Menu_Any_Button_Cancel(_index)
+		#-------------------------------------------------------------------------------
+		singleton.Move_to_Button_by_Submit(start_menu_yes_button)
+	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
 func Load_Menu_Back_Button_Submit(_index: int):
 	Load_Menu_Any_Button_Common(_index)
@@ -286,7 +331,98 @@ func Load_Menu_Any_Button_Cancel(_index: int):
 	singleton.Move_to_Button_by_Cancel(save_button_array[_index])
 #-------------------------------------------------------------------------------
 func Load_Menu_Any_Button_Common(_index: int):
-	load_menu.hide()
+	load_0_menu.hide()
 	save_button_array[_index].disabled = false
 	nothing_cancel = func(): Save_Menu_Any_Button_Cancel()
+#-------------------------------------------------------------------------------
+func Set_Delete_Menu(_index: int):
+	var _exist_0: bool = singleton.Does_SaveData_Json_Exist(_index)
+	#-------------------------------------------------------------------------------
+	if(_exist_0):
+		load_1_menu.hide()
+		delete_menu.show()
+		#-------------------------------------------------------------------------------
+		var _yes_submit: Callable = func():Delete_Menu_Yes_Button_Submit(_index)
+		var _no_submit: Callable = func():Delete_Menu_No_Button_Submit(_index)
+		var _selected: Callable = func():singleton.Common_Selected()
+		#-------------------------------------------------------------------------------
+		singleton.Set_Button(delete_menu_yes_button, _selected, _yes_submit)
+		singleton.Set_Button(delete_menu_no_button, _selected, _no_submit)
+		nothing_cancel = func(): Delete_Menu_Any_Button_Cancel(_index)
+		#-------------------------------------------------------------------------------
+		singleton.Move_to_Button_by_Submit(delete_menu_no_button)
+	#-------------------------------------------------------------------------------
+	else:
+		singleton.Common_Canceled()
+	#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
+func Delete_Menu_Yes_Button_Submit(_index: int):
+	load_0_menu.hide()
+	save_button_array[_index].disabled = false
+	save_menu.show()
+	nothing_cancel = func(): Save_Menu_Any_Button_Cancel()
+	var _save_button: Save_Button = save_button_array[_index]
+	singleton.Delete_SaveData_Json(_index)
+	singleton.Show_SaveData_Informaiton(_index, _save_button.label, _save_button.face_texture_array, _save_button.level_label_array)
+	singleton.Move_to_Button_by_Saved(_save_button)
+#-------------------------------------------------------------------------------
+func Delete_Menu_No_Button_Submit(_index: int):
+	Delete_Menu_Any_Button_Common(_index)
+	singleton.Move_to_Button_by_Submit(load_1_menu_delete_button)
+#-------------------------------------------------------------------------------
+func Delete_Menu_Any_Button_Cancel(_index: int):
+	Delete_Menu_Any_Button_Common(_index)
+	singleton.Move_to_Button_by_Cancel(load_1_menu_delete_button)
+#-------------------------------------------------------------------------------
+func Delete_Menu_Any_Button_Common(_index: int):
+	load_1_menu.show()
+	delete_menu.hide()
+	nothing_cancel = func(): Load_Menu_Any_Button_Cancel(_index)
+#-------------------------------------------------------------------------------
+func Copy_Menu_Set(_index: int, _v_scroll: int):
+	var _exist_0: bool = singleton.Does_SaveData_Json_Exist(_index)
+	#-------------------------------------------------------------------------------
+	if(_exist_0):
+		load_0_menu.hide()
+		save_button_array[_index].disabled = false
+		singleton.Move_to_Button_by_Submit(save_button_array[_index])
+		#-------------------------------------------------------------------------------
+		for _i in save_button_array.size():
+			var _exist_1: bool = singleton.Does_SaveData_Json_Exist(_i)
+			var _selected: Callable = func():singleton.Common_Selected()
+			#-------------------------------------------------------------------------------
+			if(_exist_1):
+				var _submit: Callable = func():singleton.Common_Canceled()
+				singleton.Set_Button(save_button_array[_i], _selected, _submit)
+			#-------------------------------------------------------------------------------
+			else:
+				var _submit: Callable = func():Copy_Menu_Save_Button_Submit(_index, _i)
+				singleton.Set_Button(save_button_array[_i], _selected, _submit)
+			#-------------------------------------------------------------------------------
+		#-------------------------------------------------------------------------------
+		nothing_cancel = func(): Copy_Menu_Any_Button_Cancel(_index, _v_scroll)
+	#-------------------------------------------------------------------------------
+	else:
+		singleton.Common_Canceled()
+	#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
+func Copy_Menu_Save_Button_Submit(_index_old: int, _index_new: int):
+	var _savedata_old: Dictionary = singleton.Load_SaveData_Json(_index_old)
+	singleton.Save_SaveData_Json(_savedata_old, _index_new)
+	Show_SaveButton_SaveData_Information(save_button_array[_index_new], _index_new)
+	#-------------------------------------------------------------------------------
+	Set_All_Save_Button_Array()
+	nothing_cancel = func():Save_Menu_Any_Button_Cancel()
+	#-------------------------------------------------------------------------------
+	singleton.Move_to_Button_by_Saved(save_button_array[_index_new])
+#-------------------------------------------------------------------------------
+func Copy_Menu_Any_Button_Cancel(_index: int, _v_scroll: int):
+	load_0_menu.show()
+	save_button_array[_index].disabled = true
+	#-------------------------------------------------------------------------------
+	save_menu_scroll_container.scroll_vertical = _v_scroll
+	Set_All_Save_Button_Array()
+	#-------------------------------------------------------------------------------
+	singleton.Move_to_Button_by_Cancel(load_1_menu_copy_button)
+	nothing_cancel = func():Load_Menu_Any_Button_Cancel(_index)
 #-------------------------------------------------------------------------------

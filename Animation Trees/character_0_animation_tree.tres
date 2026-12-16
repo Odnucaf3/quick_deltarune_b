@@ -26,6 +26,7 @@ blend_point_2/name = &"Idle_Left"
 blend_point_3/node = SubResource("AnimationNodeAnimation_axgid")
 blend_point_3/pos = Vector2(1, 0)
 blend_point_3/name = &"Idle_Right"
+triangles = PackedInt32Array(0, 1, 2, 0, 1, 3)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8e1lw"]
 animation = &"Run_Down"
@@ -53,6 +54,7 @@ blend_point_2/name = &"Run_Left"
 blend_point_3/node = SubResource("AnimationNodeAnimation_pxd8j")
 blend_point_3/pos = Vector2(1, 0)
 blend_point_3/name = &"Run_Right"
+triangles = PackedInt32Array(0, 1, 2, 0, 1, 3)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_55typ"]
 animation = &"Walk_Left"
@@ -80,6 +82,7 @@ blend_point_2/name = &"Walk_Down"
 blend_point_3/node = SubResource("AnimationNodeAnimation_dymle")
 blend_point_3/pos = Vector2(0, -1)
 blend_point_3/name = &"Walk_Up"
+triangles = PackedInt32Array(0, 1, 2, 0, 1, 3)
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_sdiag"]
 allow_transition_to_self = true

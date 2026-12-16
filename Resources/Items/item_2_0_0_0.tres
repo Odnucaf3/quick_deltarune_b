@@ -5,8 +5,8 @@
 
 [resource]
 script = ExtResource("1_a1l4q")
-myANIMATION_DURING_ACTION = 2
 icon = ExtResource("1_reoyf")
+myANIMATION_DURING_ACTION = 2
 max_hold = 2
 value = 100
 myEFFECT = 2

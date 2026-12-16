@@ -43,6 +43,8 @@ var bus_master_Index: int = AudioServer.get_bus_index("Master")
 var bus_sfx_Index: int = AudioServer.get_bus_index("sfx")
 var bus_bgm_Index: int = AudioServer.get_bus_index("bgm")
 #-------------------------------------------------------------------------------
+var saveIndex: int
+#-------------------------------------------------------------------------------
 const resolution_dictionary : Dictionary = {
 	"1920 x 1080": Vector2i(1920, 1080),
 	"1600 x 900": Vector2i(1600, 900),
@@ -58,6 +60,8 @@ const resolution_dictionary : Dictionary = {
 #region MONOVEHAVIOUR
 func Start() -> void:
 	optionSaveData_Json = Load_OptionSaveData_Json()
+	#-------------------------------------------------------------------------------
+	Set_SaveIndex_Start()
 	#-------------------------------------------------------------------------------
 	SetResolution_Start()
 	SetIdiome_Start()
@@ -277,6 +281,7 @@ func SetVsync(_b: bool) -> void:
 	else:
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
 #endregion
 #-------------------------------------------------------------------------------
 #region VOLUME SETTINGS
@@ -351,4 +356,19 @@ func CenterScreem():
 	var _center: Vector2i = Vector2i(Vector2(DisplayServer.screen_get_size()-DisplayServer.window_get_size())/2)
 	DisplayServer.window_set_position(_center)
 #endregion
+#-------------------------------------------------------------------------------
+func Set_SaveIndex_Start():
+	var _index: int = optionSaveData_Json.get("saveIndex", 0)
+	Set_SaveIndex(_index)
+#-------------------------------------------------------------------------------
+func Set_SaveIndex(_index: int) -> void:
+	saveIndex = _index
+#-------------------------------------------------------------------------------
+func Save_SaveIndex(_index: int) -> void:
+	optionSaveData_Json["saveIndex"] = _index
+#-------------------------------------------------------------------------------
+func Set_and_Save_SaveIndex(_index: int) -> void:
+	Set_SaveIndex(_index)
+	Save_SaveIndex(_index)
+	Save_OptionSaveData_Json()
 #-------------------------------------------------------------------------------

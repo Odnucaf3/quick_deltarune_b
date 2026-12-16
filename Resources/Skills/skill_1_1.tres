@@ -5,8 +5,8 @@
 
 [resource]
 script = ExtResource("1_5aqri")
-myANIMATION_BEFORE_ACTION = 2
 icon = ExtResource("1_n13y5")
+myANIMATION_BEFORE_ACTION = 2
 max_cooldown = 3
 myTARGET = 5
 metadata/_custom_type_script = "uid://dskxsyqjtpy3c"

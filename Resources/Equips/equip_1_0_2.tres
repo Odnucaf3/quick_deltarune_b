@@ -8,8 +8,8 @@
 [resource]
 script = ExtResource("2_qk6xj")
 icon = ExtResource("2_ggqij")
-myEQUIP_TYPE = 1
 myFIGHTER_CLASS = 1
+myEQUIP_TYPE = 1
 status_resistance_dictionary = Dictionary[StringName, int]({
 &"status_2": 45
 })
