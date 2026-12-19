@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://doeu0eovxi6dq" path="res://Nodes/Prefabs/Debug/debug_npc_ally_4.tscn" id="10_oqhrw"]
 [ext_resource type="PackedScene" uid="uid://diq3sgx0bcxot" path="res://Nodes/Prefabs/Debug/debug_merchant.tscn" id="11_mge5a"]
 [ext_resource type="PackedScene" uid="uid://dh35qte4xnkie" path="res://Nodes/Prefabs/Characters/character_actor1_8.tscn" id="12_t6jq3"]
+[ext_resource type="Resource" uid="uid://6snkwbnrq70e" path="res://Resources/Items/item_1_1_7_0.tres" id="13_0654s"]
 [ext_resource type="TileSet" uid="uid://ci8hqmotb2vfk" path="res://TileSets/new_tile_set.tres" id="14_drjdw"]
 [ext_resource type="PackedScene" uid="uid://bfqheulypgfmg" path="res://Nodes/Prefabs/Characters/character_actor2_7.tscn" id="14_gifvk"]
 [ext_resource type="Script" uid="uid://owqve1pkfu5l" path="res://Scripts/interactable_script.gd" id="15_i281l"]
@@ -39,6 +40,13 @@
 [ext_resource type="Script" uid="uid://dosow2j1xm5y3" path="res://Scripts/Resources/key_serializable.gd" id="34_5aghj"]
 [ext_resource type="Resource" uid="uid://colpsxoj4u4sw" path="res://Resources/Keys/key_1.tres" id="35_hpvus"]
 [ext_resource type="PackedScene" uid="uid://dmemp2cvm6lvl" path="res://Nodes/Prefabs/Debug/bonfire_debug.tscn" id="39_oqhrw"]
+[ext_resource type="PackedScene" uid="uid://bn6fukktv6knd" path="res://Nodes/Prefabs/Debug/warp_right.tscn" id="41_t7wg3"]
+[ext_resource type="PackedScene" uid="uid://dwhteptecmamx" path="res://Nodes/Prefabs/Debug/warp_top.tscn" id="42_mtqd3"]
+
+[sub_resource type="Resource" id="Resource_oqhrw"]
+script = ExtResource("25_nrwe1")
+action_resource = ExtResource("13_0654s")
+metadata/_custom_type_script = "uid://ck6vbg7epahmp"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nrwe1"]
 radius = 18.027756
@@ -110,26 +118,26 @@ size = Vector2(20, 6)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qeicn"]
 size = Vector2(29, 10)
 
-[node name="room_debug" type="Node2D" unique_id=77464726 node_paths=PackedStringArray("room_limits")]
+[node name="room_debug" type="Node2D" unique_id=1364586526 node_paths=PackedStringArray("room_limits")]
 y_sort_enabled = true
 script = ExtResource("1_mge5a")
 room_limits = NodePath("room_limits")
 
-[node name="room_limits" type="Control" parent="." unique_id=942303475]
+[node name="room_limits" type="Control" parent="." unique_id=1151032264]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -144.0
-offset_top = -288.0
-offset_right = 864.0
+offset_left = -432.0
+offset_top = -432.0
+offset_right = 816.0
 offset_bottom = 336.0
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=73422924]
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=568914083]
 z_index = -2
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAACAP7/AAALAAIAAAACAP3/AAAGAAAAAAACAPz/BAAJAAMAAAACAPv/BAAJAAIAAAABAP7/AAAIAAEAAAABAP3/AAAFAAAAAAABAPz/BAAJAAMAAAABAPv/BAAJAAIAAAAAAP7/BAAAAAAAAAAAAP3/AAACAAMAAAAAAPz/BAAJAAMAAAAAAPv/BAAJAAIAAAAFAP3/AAAGAAAAAAAEAP3/AAAFAAAAAAADAP3/AAACAAMAAAAFAPz/BAAJAAMAAAAFAPv/BAAJAAIAAAAJAP3/AAACAAMAAAAIAP3/AAACAAMAAAAHAP3/AAACAAMAAAAGAP3/AAACAAMAAAAMAP7/BAAKAAAAAAAMAP3/AAACAAMAAAAMAPz/BAAJAAMAAAALAP7/BAAKAAAAAAALAP3/AAACAAMAAAALAPz/BAAJAAMAAAAKAP7/BAAKAAAAAAAKAP3/AAACAAMAAAAKAPz/BAAJAAMAAAACAP//AAALAAIAAAABAP//AAAIAAEAAAAAAP//BAAAAAEAAAD/////AAALAAIAAAD///7/AAALAAIAAAD///3/AAAGAAAAAAD///z/BAAJAAMAAAD+/wAAAAAIAAEAAAD+////AAAIAAEAAAD+//7/AAAIAAEAAAD+//3/AAAIAAAAAAD+//z/BAAJAAMAAAD+//v/BAAJAAIAAAANAAAABAAJAAIAAAANAP//BAAJAAIAAAANAP7/BAAKAAAAAAANAP3/AAACAAMAAAANAPz/BAAJAAMAAAANAPv/BAAJAAIAAAAMAAAABAAJAAIAAAALAAAABAAJAAIAAAAKAAAABAAJAAIAAAAJAAAABAAJAAIAAAAIAAAABAAJAAIAAAAHAAAABAAJAAIAAAAGAAAABAAJAAIAAAAFAAAABAAJAAIAAAAEAAAABAAJAAIAAAADAAAABAAIAAEAAAACAAAAAAALAAIAAAABAAAAAAAIAAEAAAAAAAAABAAAAAEAAAD//wAAAAALAAIAAAAMAP//BAAJAAIAAAALAP//BAAJAAIAAAAKAP//BAAJAAIAAAAJAP//BAAJAAIAAAAJAP7/BAAKAAAAAAAIAP//BAAJAAIAAAAIAP7/BAAKAAAAAAAHAP//BAAJAAIAAAAHAP7/BAAKAAAAAAAGAP//BAAFAAEAAAAGAP7/BAAIAAAAAAAFAP7/AAALAAMAAAAEAP7/AAAIAAMAAAADAP//BAAEAAEAAAADAP7/BAAAAAAAAAAMAPv/BAAJAAIAAAALAPv/BAAJAAIAAAAKAPv/BAAJAAIAAAAJAPz/BAAJAAMAAAAJAPv/BAAJAAIAAAAIAPz/BAAJAAMAAAAIAPv/BAAJAAIAAAAHAPz/BAAJAAMAAAAHAPv/BAAJAAIAAAAGAPz/BAAJAAMAAAAGAPv/BAAJAAIAAAAEAPz/BAAJAAMAAAAEAPv/BAAJAAIAAAADAPz/BAAJAAMAAAADAPv/BAAJAAIAAAD9/wAABAALAAIAAAD9////BAALAAIAAAD9//7/BAALAAIAAAD9//3/BAALAAIAAAD9//z/BAAGAAIAAAD9//v/BAAJAAIAAAD///v/BAAJAAIAAAAOAAAABAALAAIAAAAOAP//BAALAAIAAAAOAP7/BAALAAAAAAAOAP3/AAACAAMAAAAOAPz/BAAJAAMAAAAOAPv/BAAJAAIAAAD8/wAABAAIAAEAAAD8////BAAIAAEAAAD8//7/BAAIAAEAAAD8//3/BAAIAAEAAAD8//z/BAAIAAEAAAD8//v/BAAIAAEAAAAPAP3/AAAFAAAAAAAQAP//AAALAAIAAAAQAP7/AAALAAIAAAAQAP3/AAALAAAAAAAPAP//AAAIAAEAAAAPAP7/AAAIAAEAAAARAAAABAAIAAEAAAAQAAAAAAALAAIAAAAPAAAAAAAIAAEAAAARAP//BAAIAAEAAAARAP7/BAAIAAEAAAARAP3/BAAIAAEAAAARAPz/BAAFAAIAAAARAPv/BAAJAAIAAAAQAPz/BAAJAAMAAAAQAPv/BAAJAAIAAAAPAPz/BAAJAAMAAAAPAPv/BAAJAAIAAAARAPr/BAAJAAIAAAAQAPr/BAAJAAIAAAAPAPr/BAAJAAIAAAAOAPr/BAAJAAIAAAANAPr/BAAJAAIAAAAMAPr/BAAJAAIAAAALAPr/BAAJAAIAAAAKAPr/BAAJAAIAAAAJAPr/BAAJAAIAAAAIAPr/BAAJAAIAAAAHAPr/BAAJAAIAAAAGAPr/BAAJAAIAAAAFAPr/BAAJAAIAAAAEAPr/BAAJAAIAAAADAPr/BAAJAAIAAAACAPr/BAAJAAIAAAABAPr/BAAJAAIAAAAAAPr/BAAJAAIAAAD///r/BAAJAAIAAAD+//r/BAAJAAIAAAD9//r/BAAJAAIAAAD8//r/BAAIAAEAAAASAAAABAALAAIAAAASAP//BAALAAIAAAASAP7/BAALAAIAAAASAP3/BAALAAIAAAASAPz/BAALAAIAAAASAPv/BAALAAIAAAASAPr/BAALAAIAAAASAAEABAALAAIAAAARAAEABAAIAAEAAAAQAAEAAAALAAIAAAAPAAEAAAAIAAEAAAAOAAEABAALAAIAAAANAAEABAAJAAIAAAAMAAEABAAJAAIAAAALAAEABAAJAAIAAAAKAAEABAAJAAIAAAAJAAEABAAJAAIAAAAIAAEABAAJAAIAAAAHAAEABAAJAAIAAAAGAAEABAAJAAIAAAAFAAEABAAJAAIAAAAEAAEABAAJAAIAAAADAAEABAAIAAEAAAACAAEAAAALAAIAAAABAAEAAAAIAAEAAAAAAAEABAAAAAEAAAD//wEAAAALAAMAAAD+/wEAAAAIAAMAAAD9/wEABAALAAIAAAD8/wEABAAIAAEAAAAPAPn/BAAKAAAAAAAOAPn/BAAKAAAAAAANAPn/BAAKAAAAAAAMAPn/BAAKAAAAAAALAPn/BAAKAAAAAAAKAPn/BAAKAAAAAAAJAPn/BAAKAAAAAAAIAPn/BAAKAAAAAAAHAPn/BAAKAAAAAAAGAPn/BAAKAAAAAAAFAPn/BAAKAAAAAAAEAPn/BAAKAAAAAAADAPn/BAAKAAAAAAACAPn/BAAKAAAAAAABAPn/BAAKAAAAAAAAAPn/BAAKAAAAAAD///n/BAAKAAAAAAD+//n/BAAKAAAAAAD9//n/BAAKAAAAAAD8//n/BAAIAAAAAAASAPn/BAALAAAAAAARAPn/BAAKAAAAAAAQAPn/BAAKAAAAAAD8/wIABAAIAAEAAAD9/wIABAAGAAEAAAD+/wIABAAKAAAAAAD//wIABAAKAAAAAAAAAAIABAAHAAEAAAABAAIAAAAIAAEAAAADAAIABAAIAAEAAAACAAIAAAALAAIAAAAEAAIABAAJAAIAAAAFAAIABAAJAAIAAAAGAAIABAAJAAIAAAAHAAIABAAJAAIAAAAIAAIABAAJAAIAAAAJAAIABAAJAAIAAAAKAAIABAAJAAIAAAALAAIABAAJAAIAAAAMAAIABAAJAAIAAAANAAIABAAJAAIAAAAOAAIABAALAAIAAAAPAAIAAAAIAAEAAAAQAAIAAAALAAIAAAARAAIABAAIAAEAAAASAAIABAALAAIAAAD8/wMABAAIAAEAAAD9/wMABAAJAAIAAAD+/wMABAAJAAIAAAD//wMABAAJAAIAAAAAAAMABAALAAIAAAABAAMAAAAIAAEAAAACAAMAAAALAAIAAAADAAMABAAIAAEAAAAEAAMABAAJAAIAAAAFAAMABAAJAAIAAAAGAAMABAAJAAIAAAAHAAMABAAJAAIAAAAIAAMABAAJAAIAAAD8/wQABAAIAAEAAAD9/wQABAAJAAIAAAD+/wQABAAJAAIAAAD//wQABAAJAAIAAAAAAAQABAALAAIAAAACAAQAAAALAAIAAAABAAQAAAAIAAEAAAAEAAQABAAJAAIAAAADAAQABAAIAAEAAAAFAAQABAAJAAIAAAAHAAQABAAJAAIAAAAGAAQABAAJAAIAAAAIAAQABAAJAAIAAAAJAAQABAAJAAIAAAAKAAQABAAJAAIAAAALAAQABAAJAAIAAAAMAAQABAAJAAIAAAANAAQABAAJAAIAAAAOAAQABAALAAIAAAAPAAQAAAAIAAEAAAAQAAQAAAALAAIAAAARAAQABAAIAAEAAAASAAQABAALAAIAAAASAAMABAALAAIAAAARAAMABAAIAAEAAAAQAAMAAAALAAIAAAAPAAMAAAAIAAEAAAAOAAMABAALAAIAAAANAAMABAAJAAIAAAAKAAMABAAJAAIAAAAJAAMABAAJAAIAAAALAAMABAAJAAIAAAAMAAMABAAJAAIAAAABAAUAAAAIAAMAAAACAAUAAAALAAMAAAD8/wUABAAIAAEAAAD9/wUABAAJAAIAAAD+/wUABAAJAAIAAAD//wUABAAJAAIAAAAAAAUABAALAAIAAAAAAAYABAAGAAEAAAABAAYABAAKAAAAAAACAAYABAAKAAAAAAADAAYABAAFAAEAAAADAAUABAAIAAEAAAD8/wYABAAIAAEAAAD9/wYABAAJAAIAAAD+/wYABAAJAAIAAAD//wYABAAJAAIAAAD//wcABAAJAAMAAAAAAAcABAAJAAMAAAASAAcABAALAAMAAAASAAYABAALAAIAAAARAAcABAAJAAMAAAARAAYABAAFAAEAAAAQAAcABAAJAAMAAAAQAAYABAAKAAAAAAAPAAcABAAJAAMAAAAPAAYABAAKAAAAAAAOAAcABAAJAAMAAAAOAAYABAAGAAEAAAANAAcABAAJAAMAAAANAAYABAAJAAIAAAAMAAcABAAJAAMAAAAMAAYABAAJAAIAAAALAAcABAAJAAMAAAALAAYABAAJAAIAAAAKAAcABAAJAAMAAAAKAAYABAAJAAIAAAAJAAcABAAJAAMAAAAJAAYABAAJAAIAAAAIAAcABAAJAAMAAAAIAAYABAAJAAIAAAAHAAcABAAJAAMAAAAHAAYABAAJAAIAAAAGAAcABAAJAAMAAAAGAAYABAAJAAIAAAAFAAcABAAJAAMAAAAFAAYABAAJAAIAAAAEAAcABAAJAAMAAAAEAAYABAAJAAIAAAADAAcABAAJAAMAAAACAAcABAAJAAMAAAABAAcABAAJAAMAAAD+/wcABAAJAAMAAAD9/wcABAAJAAMAAAD8/wcABAAIAAMAAAASAAUABAALAAIAAAARAAUABAAIAAEAAAAQAAUAAAALAAMAAAAPAAUAAAAIAAMAAAAOAAUABAALAAIAAAANAAUABAAJAAIAAAAMAAUABAAJAAIAAAALAAUABAAJAAIAAAAKAAUABAAJAAIAAAAJAAUABAAJAAIAAAAIAAUABAAJAAIAAAAHAAUABAAJAAIAAAAGAAUABAAJAAIAAAAFAAUABAAJAAIAAAAEAAUABAAJAAIAAAAFAP//BAAKAAAAAAAEAP//BAAKAAAAAAA=")
+tile_map_data = PackedByteArray("AAARAP3/AAADAAMAAAAQAP3/AAACAAMAAAAPAP3/AAACAAMAAAAOAP3/AAACAAMAAAANAP3/AAACAAMAAAAMAP3/AAALAAEAAAALAP3/AAAJAAIAAAAKAP3/AAAJAAIAAAAJAP3/AAAJAAIAAAAKAP7/AAAJAAIAAAAKAPz/AAAJAAIAAAAJAP7/AAAJAAIAAAAJAPz/AAAJAAIAAAAIAP7/AAAIAAEAAAAIAP3/AAAIAAIAAAAIAPz/AAAIAAEAAAALAP//AAAJAAMAAAALAP7/AAAJAAIAAAALAPz/AAAJAAIAAAALAPv/AAAKAAAAAAAKAP//AAAKAAMAAAAKAPv/AAAJAAAAAAAJAP//AAAJAAMAAAAJAPv/AAAKAAAAAAAIAP//AAAIAAMAAAAIAPv/AAAIAAAAAAAHAP//BAALAAIAAAAHAP7/BAALAAAAAAAHAP3/AAACAAMAAAAHAPz/BAALAAMAAAAHAPv/BAALAAIAAAAJAPr/BAALAAMAAAAJAPn/BAALAAIAAAAJAPj/BAALAAIAAAAJAPf/BAALAAIAAAAJAPb/BAALAAAAAAARAAAABAALAAIAAAAQAAAABAAJAAIAAAAPAAAABAAJAAIAAAAOAAAABAAJAAIAAAANAAAABAAIAAIAAAAMAAAABAACAAMAAAALAAAABAABAAMAAAAKAAAAAAAAAAEAAAAJAAAABAADAAMAAAAIAAAABAACAAMAAAAHAAAABAALAAEAAAAGAAAABAAJAAIAAAARAP//BAALAAIAAAARAP7/BAALAAAAAAAQAP//BAAJAAIAAAAQAP7/BAAKAAAAAAAPAP//BAAJAAIAAAAPAP7/BAAKAAAAAAAOAP//BAAJAAIAAAAOAP7/BAAKAAAAAAANAP//BAAIAAEAAAANAP7/BAAIAAAAAAAMAP//AAALAAMAAAAMAP7/AAALAAIAAAAGAP//BAAFAAEAAAAGAP7/BAAIAAAAAAAGAP3/AAACAAMAAAAGAPz/BAAJAAMAAAAGAPv/BAAJAAIAAAAGAPr/BAAJAAIAAAAFAP//BAAKAAAAAAAFAP7/AAALAAMAAAAFAP3/AAAGAAAAAAAFAPz/BAAJAAMAAAAFAPv/BAAJAAIAAAAFAPr/BAAJAAIAAAAFAAAABAAJAAIAAAAIAPr/BAAJAAMAAAAIAPn/BAAJAAIAAAAIAPj/BAAJAAIAAAAIAPf/BAAJAAIAAAAIAPb/BAAKAAAAAAAHAPr/BAAGAAIAAAAHAPn/BAAJAAIAAAAHAPj/BAAJAAIAAAAHAPf/BAAJAAIAAAAHAPb/BAAKAAAAAAAGAPn/BAAJAAIAAAAGAPj/BAAJAAIAAAAGAPf/BAAJAAIAAAAGAPb/BAAKAAAAAAAFAPn/BAAJAAIAAAAFAPj/BAAJAAIAAAAFAPf/BAAJAAIAAAAFAPb/BAAKAAAAAAAOAPr/BAAJAAIAAAAOAPn/BAAJAAIAAAAOAPj/BAAJAAIAAAAOAPf/BAAJAAIAAAAOAPb/BAAKAAAAAAANAPr/BAAFAAIAAAANAPn/BAAJAAIAAAANAPj/BAAJAAIAAAANAPf/BAAJAAIAAAANAPb/BAAKAAAAAAAMAPr/BAAJAAMAAAAMAPn/BAAJAAIAAAAMAPj/BAAJAAIAAAAMAPf/BAAJAAIAAAAMAPb/BAAKAAAAAAALAPr/BAAIAAMAAAALAPn/BAAIAAEAAAALAPj/BAAIAAEAAAALAPf/BAAIAAEAAAALAPb/BAAIAAAAAAAKAPr/AAAAAAEAAAAKAPn/AAAAAAEAAAAKAPj/AAAAAAEAAAAKAPf/AAAAAAEAAAAKAPb/AAAAAAAAAAARAPz/BAALAAMAAAARAPv/BAALAAIAAAAQAPz/BAAJAAMAAAAQAPv/BAAJAAIAAAAPAPz/BAAJAAMAAAAPAPv/BAAJAAIAAAAOAPz/BAAJAAMAAAAOAPv/BAAJAAIAAAANAPz/BAAIAAMAAAANAPv/BAAIAAEAAAAMAPz/AAALAAIAAAAMAPv/AAALAAAAAAARAPr/BAALAAIAAAARAPn/BAALAAIAAAARAPj/BAALAAIAAAARAPf/BAALAAIAAAARAPb/BAALAAAAAAAQAPr/BAAJAAIAAAAQAPn/BAAJAAIAAAAQAPj/BAAJAAIAAAAQAPf/BAAJAAIAAAAQAPb/BAAKAAAAAAAPAPr/BAAJAAIAAAAPAPn/BAAJAAIAAAAPAPj/BAAJAAIAAAAPAPf/BAAJAAIAAAAPAPb/BAAKAAAAAAAGAAQABAAJAAIAAAAGAAMABAAJAAIAAAAGAAIABAAJAAIAAAAGAAEABAAJAAIAAAAFAAQABAAJAAIAAAAFAAMABAAJAAIAAAAFAAIABAAJAAIAAAAFAAEABAAJAAIAAAAEAAQABAAJAAIAAAAEAAMABAAJAAIAAAAEAAIABAAJAAIAAAAEAAEABAAJAAIAAAAEAAAABAAJAAIAAAAEAP//BAAKAAAAAAAEAP7/AAAIAAMAAAAEAP3/AAAFAAAAAAAEAPz/BAAJAAMAAAAEAPr/BAAJAAIAAAAEAPn/BAAJAAIAAAAEAPj/BAAJAAIAAAAEAPf/BAAJAAIAAAAEAPb/BAAKAAAAAAADAAQABAAIAAEAAAADAAMABAAIAAEAAAADAAIABAAIAAEAAAADAAEABAAIAAEAAAADAAAABAAIAAEAAAADAP//BAAEAAEAAAADAP7/BAAAAAAAAAADAP3/AAACAAMAAAADAPz/BAAJAAMAAAADAPv/BAAJAAIAAAADAPr/BAAJAAIAAAADAPn/BAAJAAIAAAADAPj/BAAJAAIAAAADAPf/BAAJAAIAAAADAPb/BAAKAAAAAAACAAQAAAALAAIAAAACAAMAAAALAAIAAAACAAIAAAALAAIAAAACAAEAAAALAAIAAAACAAAAAAALAAIAAAACAP//AAALAAIAAAACAP7/AAALAAIAAAACAP3/AAAGAAAAAAACAPz/BAAJAAMAAAACAPv/BAAJAAIAAAACAPr/BAAJAAIAAAACAPn/BAAJAAIAAAACAPj/BAAJAAIAAAACAPf/BAAJAAIAAAACAPb/BAAKAAAAAAABAAQAAAAIAAEAAAABAAMAAAAIAAEAAAABAAIAAAAIAAEAAAABAAEAAAAIAAEAAAABAAAAAAAIAAEAAAABAP//AAAIAAEAAAABAP7/AAAIAAEAAAABAP3/AAAFAAAAAAABAPz/BAAJAAMAAAABAPv/BAAJAAIAAAABAPr/BAAJAAIAAAABAPn/BAAJAAIAAAABAPj/BAAJAAIAAAABAPf/BAAJAAIAAAABAPb/BAAKAAAAAAAAAAQABAALAAIAAAAAAAMABAAHAAEAAAAAAAIABAAAAAEAAAAAAAEABAAAAAEAAAAAAAAABAAAAAEAAAAAAP//BAAAAAEAAAAAAP7/BAAAAAAAAAAAAP3/AAACAAMAAAAAAPz/BAAJAAMAAAAAAPv/BAAJAAIAAAAAAPr/BAAJAAIAAAAAAPn/BAAJAAIAAAAAAPj/BAAJAAIAAAAAAPf/BAAJAAIAAAAAAPb/BAAKAAAAAAARAAQABAALAAIAAAARAAMABAALAAIAAAARAAIABAALAAIAAAARAAEABAALAAIAAAAQAAQABAAJAAIAAAAQAAMABAAJAAIAAAAQAAIABAAJAAIAAAAQAAEABAAJAAIAAAAPAAQABAAJAAIAAAAPAAMABAAJAAIAAAAPAAIABAAJAAIAAAAPAAEABAAJAAIAAAAOAAQABAAJAAIAAAAOAAMABAAJAAIAAAAOAAIABAAJAAIAAAAOAAEABAAJAAIAAAANAAQABAAIAAEAAAANAAMABAAIAAEAAAANAAIABAAIAAEAAAANAAEABAAIAAEAAAAMAAQAAAALAAIAAAAMAAMAAAALAAIAAAAMAAIAAAALAAIAAAAMAAEAAAALAAAAAAALAAQAAAAJAAIAAAALAAMAAAAJAAIAAAALAAIAAAAJAAIAAAALAAEAAAAKAAAAAAAKAAQAAAAJAAIAAAAKAAMAAAAJAAIAAAAKAAIAAAAJAAIAAAAKAAEAAAAJAAAAAAAJAAQAAAAJAAIAAAAJAAMAAAAJAAIAAAAJAAIAAAAJAAIAAAAJAAEAAAAKAAAAAAAIAAQAAAAIAAEAAAAIAAMAAAAIAAEAAAAIAAIAAAAIAAEAAAAIAAEAAAAIAAAAAAAHAAQABAALAAIAAAAHAAMABAALAAIAAAAHAAIABAALAAIAAAAHAAEABAALAAIAAAAEAPv/BAAJAAIAAAACAAUAAAALAAMAAAABAAUAAAAIAAMAAAD///3/AAAGAAAAAAD+//3/AAAFAAAAAAD//wIAAAALAAMAAAD//wEAAAALAAIAAAD//wAAAAALAAIAAAD/////AAALAAIAAAD///7/AAALAAIAAAD+/wIAAAAIAAMAAAD+/wEAAAAIAAEAAAD+/wAAAAAIAAEAAAD+////AAAIAAEAAAD+//7/AAAIAAEAAAAAAAUABAALAAIAAAD//wUABAAJAAIAAAD//wQABAAJAAIAAAD//wMABAAKAAAAAAD+/wUABAAJAAIAAAD+/wQABAAJAAIAAAD+/wMABAAKAAAAAAD9/wUABAAFAAEAAAD9/wQABAAIAAEAAAD9/wMABAAEAAEAAAD9/wIABAAAAAEAAAD9/wEABAAAAAEAAAD9/wAABAAAAAEAAAD9////BAAAAAEAAAD9//7/BAAAAAAAAAD9//3/AAACAAMAAAD9//z/BAAJAAMAAAD9//v/BAAJAAIAAAD9//r/BAAJAAIAAAD9//n/BAAJAAIAAAD9//j/BAAJAAIAAAD9//f/BAAJAAIAAAD9//b/BAAKAAAAAAD///z/BAAJAAMAAAD///v/BAAJAAIAAAD///r/BAAJAAIAAAD///n/BAAJAAIAAAD///j/BAAJAAIAAAD///f/BAAJAAIAAAD///b/BAAKAAAAAAD+//z/BAAJAAMAAAD+//v/BAAJAAIAAAD+//r/BAAJAAIAAAD+//n/BAAJAAIAAAD+//j/BAAJAAIAAAD+//f/BAAJAAIAAAD+//b/BAAKAAAAAAARAAUABAALAAIAAAAQAAUABAAJAAIAAAAPAAUABAAJAAIAAAAOAAUABAAJAAIAAAANAAUABAAIAAEAAAAMAAUAAAALAAMAAAALAAUAAAAJAAMAAAAKAAUAAAAJAAMAAAAJAAUAAAAJAAMAAAAIAAUAAAAIAAMAAAAHAAUABAALAAIAAAAGAAUABAAJAAIAAAAFAAUABAAJAAIAAAAEAAUABAAJAAIAAAADAAUABAAIAAEAAAARAAYABAALAAIAAAAQAAYABAAJAAIAAAAPAAYABAAJAAIAAAAOAAYABAAJAAIAAAANAAYABAAFAAEAAAAMAAYABAAKAAAAAAALAAYABAAKAAAAAAAKAAYABAAKAAAAAAAJAAYABAAKAAAAAAAIAAYABAAKAAAAAAAHAAYABAAGAAEAAAAGAAYABAAJAAIAAAAFAAYABAAJAAIAAAAEAAYABAAJAAIAAAADAAYABAAFAAEAAAACAAYABAAKAAAAAAABAAYABAAKAAAAAAAAAAYABAAGAAEAAAD//wYABAAJAAIAAAD+/wYABAAJAAIAAAD9/wYABAAJAAIAAAD8/wYABAAJAAIAAAD8/wUABAAKAAAAAAD8/wQAAAALAAMAAAD8/wMAAAALAAIAAAD8/wIAAAALAAIAAAD8/wEAAAALAAIAAAD8/wAAAAALAAIAAAD8////AAALAAIAAAD8//7/AAALAAIAAAD8//3/AAAGAAAAAAD8//z/BAAJAAMAAAD8//v/BAAJAAIAAAD8//r/BAAJAAIAAAD8//n/BAAJAAIAAAD8//j/BAAJAAIAAAD8//f/BAAJAAIAAAD8//b/BAAKAAAAAAD7/wYABAAJAAIAAAD7/wUABAAKAAAAAAD7/wQAAAAIAAMAAAD7/wMAAAAIAAEAAAD7/wIAAAAIAAEAAAD7/wEAAAAIAAEAAAD7/wAAAAAIAAEAAAD7////AAAIAAEAAAD7//7/AAAIAAEAAAD7//3/AAAFAAAAAAD7//z/BAAJAAMAAAD7//v/BAAJAAIAAAD7//r/BAAJAAIAAAD7//n/BAAJAAIAAAD7//j/BAAJAAIAAAD7//f/BAAJAAIAAAD7//b/BAAKAAAAAAD6/wYABAAJAAIAAAD6/wUABAAGAAEAAAD6/wQABAALAAIAAAD6/wMABAALAAIAAAD6/wIABAALAAIAAAD6/wEABAALAAIAAAD6/wAABAAHAAEAAAD6////BAAAAAEAAAD6//7/BAAAAAAAAAD6//3/AAACAAMAAAD6//z/BAAJAAMAAAD6//v/BAAJAAIAAAD6//r/BAAJAAIAAAD6//n/BAAJAAIAAAD6//j/BAAJAAIAAAD6//f/BAAJAAIAAAD6//b/BAAKAAAAAAD5/wYABAAJAAIAAAD5/wUABAAJAAIAAAD5/wQABAAJAAIAAAD5/wMABAAJAAIAAAD5/wIABAAJAAIAAAD5/wEABAAJAAIAAAD5/wAABAAKAAAAAAD5////AAALAAMAAAD5//7/AAALAAIAAAD5//3/AAAGAAAAAAD5//z/BAAJAAMAAAD5//v/BAAJAAIAAAD5//r/BAAJAAIAAAD5//n/BAAJAAIAAAD5//j/BAAJAAIAAAD5//f/BAAJAAIAAAD5//b/BAAKAAAAAAD4/wYABAAJAAIAAAD4/wUABAAJAAIAAAD4/wQABAAJAAIAAAD4/wMABAAJAAIAAAD4/wIABAAJAAIAAAD4/wEABAAJAAIAAAD4/wAABAAKAAAAAAD4////AAAIAAMAAAD4//7/AAAIAAEAAAD4//3/AAAIAAAAAAD4//z/BAAJAAMAAAD4//v/BAAJAAIAAAD4//r/BAAJAAIAAAD4//n/BAAJAAIAAAD4//j/BAAJAAIAAAD4//f/BAAJAAIAAAD4//b/BAAKAAAAAAD3/wYABAAJAAIAAAD3/wUABAAJAAIAAAD3/wQABAAJAAIAAAD3/wMABAAJAAIAAAD3/wIABAAJAAIAAAD3/wEABAAJAAIAAAD3/wAABAAGAAEAAAD3////BAALAAIAAAD3//7/BAALAAIAAAD3//3/BAALAAIAAAD3//z/BAAGAAIAAAD3//v/BAAJAAIAAAD3//r/BAAJAAIAAAD3//n/BAAJAAIAAAD3//j/BAAJAAIAAAD3//f/BAAJAAIAAAD3//b/BAAKAAAAAAD2/wYABAAIAAEAAAD2/wUABAAIAAEAAAD2/wQABAAIAAEAAAD2/wMABAAIAAEAAAD2/wIABAAIAAEAAAD2/wEABAAIAAEAAAD2/wAABAAIAAEAAAD2////BAAIAAEAAAD2//7/BAAIAAEAAAD2//3/BAAIAAEAAAD2//z/BAAIAAEAAAD2//v/BAAIAAEAAAD2//r/BAAIAAEAAAD2//n/BAAIAAEAAAD2//j/BAAIAAEAAAD2//f/BAAIAAEAAAD2//b/BAAIAAAAAAARAAcABAALAAMAAAAQAAcABAAJAAMAAAAPAAcABAAJAAMAAAAOAAcABAAJAAMAAAANAAcABAAJAAMAAAAMAAcABAAJAAMAAAALAAcABAAJAAMAAAAKAAcABAAJAAMAAAAJAAcABAAJAAMAAAAIAAcABAAJAAMAAAAHAAcABAAJAAMAAAAGAAcABAAJAAMAAAAFAAcABAAJAAMAAAAEAAcABAAJAAMAAAADAAcABAAJAAMAAAACAAcABAAJAAMAAAABAAcABAAJAAMAAAAAAAcABAAJAAMAAAD//wcABAAJAAMAAAD+/wcABAAJAAMAAAD9/wcABAAJAAMAAAD8/wcABAAJAAMAAAD7/wcABAAJAAMAAAD6/wcABAAJAAMAAAD5/wcABAAJAAMAAAD4/wcABAAJAAMAAAD3/wcABAAJAAMAAAD2/wcABAAIAAMAAAA=")
 tile_set = ExtResource("14_drjdw")
 
-[node name="Label" type="Label" parent="." unique_id=1809423916]
+[node name="Label" type="Label" parent="." unique_id=994263786]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -147,15 +155,18 @@ theme_override_font_sizes/font_size = 45
 text = "Party Members"
 horizontal_alignment = 1
 
-[node name="Label4" type="Label" parent="." unique_id=1592033794]
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = -96.000015
-offset_top = -272.0
-offset_right = 327.0
-offset_bottom = -77.0
-grow_vertical = 2
+[node name="Label4" type="Label" parent="." unique_id=2028346150]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 48.00003
+offset_top = -239.99997
+offset_right = 471.00003
+offset_bottom = -44.99997
+grow_horizontal = 2
+grow_vertical = 0
 scale = Vector2(0.286, 0.286)
 theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 45
@@ -163,7 +174,7 @@ text = "Z: Acept / Interact
 X: Cancel / Pause
 C: Run / Focus"
 
-[node name="Label2" type="Label" parent="." unique_id=419545999]
+[node name="Label2" type="Label" parent="." unique_id=1495247010]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -181,16 +192,16 @@ theme_override_font_sizes/font_size = 45
 text = "Market"
 horizontal_alignment = 1
 
-[node name="Label3" type="Label" parent="." unique_id=1293148125]
+[node name="Label3" type="Label" parent="." unique_id=654553411]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = 720.0
-offset_top = -192.0
-offset_right = 872.0
-offset_bottom = -129.0
+offset_left = -216.00003
+offset_top = -191.99998
+offset_right = -64.00003
+offset_bottom = -128.99998
 grow_horizontal = 2
 grow_vertical = 0
 scale = Vector2(0.286, 0.286)
@@ -221,36 +232,37 @@ character_prefab = ExtResource("16_wa54n")
 [node name="debug_merchant" parent="." unique_id=1455778858 node_paths=PackedStringArray("room_root") instance=ExtResource("11_mge5a")]
 position = Vector2(239, -65)
 room_root = NodePath("..")
+item_consumable_array = Array[ExtResource("25_nrwe1")]([SubResource("Resource_oqhrw")])
 
-[node name="debug_battle_1" type="Node2D" parent="." unique_id=1825413807 node_paths=PackedStringArray("character_node", "interactable", "fighter_array")]
-position = Vector2(768, -64)
+[node name="debug_battle_1" type="Node2D" parent="." unique_id=1437908354 node_paths=PackedStringArray("character_node", "interactable", "fighter_array")]
+position = Vector2(-192, -64)
 script = ExtResource("8_nrwe1")
 character_node = NodePath("character_actor1_1")
 interactable = NodePath("Interactable_Script")
 fighter_array = [NodePath("fighter_actor1_1")]
 
-[node name="character_actor1_1" parent="debug_battle_1" unique_id=1946633920 instance=ExtResource("16_eqicb")]
+[node name="character_actor1_1" parent="debug_battle_1" unique_id=1234637241 instance=ExtResource("16_eqicb")]
 
 [node name="fighter_actor1_1" parent="debug_battle_1" unique_id=1625553253 instance=ExtResource("3_y7wws")]
 visible = false
 
-[node name="Interactable_Script" type="Area2D" parent="debug_battle_1" unique_id=1267846100 node_paths=PackedStringArray("collider")]
+[node name="Interactable_Script" type="Area2D" parent="debug_battle_1" unique_id=184491086 node_paths=PackedStringArray("collider")]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("15_i281l")
 collider = NodePath("CollisionShape2D")
 metadata/_custom_type_script = "uid://owqve1pkfu5l"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_1/Interactable_Script" unique_id=997836226]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_1/Interactable_Script" unique_id=1912966089]
 shape = SubResource("CircleShape2D_nrwe1")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="debug_battle_1" unique_id=604283947]
+[node name="StaticBody2D" type="StaticBody2D" parent="debug_battle_1" unique_id=1069901890]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_1/StaticBody2D" unique_id=1475663254]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_1/StaticBody2D" unique_id=1311423302]
 shape = SubResource("CircleShape2D_k5qyk")
 
-[node name="debug_battle_2" type="Node2D" parent="." unique_id=1237931565 node_paths=PackedStringArray("character_node", "interactable", "fighter_array")]
-position = Vector2(768, -16)
+[node name="debug_battle_2" type="Node2D" parent="." unique_id=1817303796 node_paths=PackedStringArray("character_node", "interactable", "fighter_array")]
+position = Vector2(-192, -16)
 script = ExtResource("8_nrwe1")
 character_node = NodePath("character_actor1_8")
 interactable = NodePath("Interactable_Script")
@@ -261,23 +273,23 @@ fighter_array = [NodePath("fighter_actor1_8")]
 [node name="fighter_actor1_8" parent="debug_battle_2" unique_id=1791539970 instance=ExtResource("5_0654s")]
 visible = false
 
-[node name="Interactable_Script" type="Area2D" parent="debug_battle_2" unique_id=448472341 node_paths=PackedStringArray("collider")]
+[node name="Interactable_Script" type="Area2D" parent="debug_battle_2" unique_id=63252627 node_paths=PackedStringArray("collider")]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("15_i281l")
 collider = NodePath("CollisionShape2D")
 metadata/_custom_type_script = "uid://owqve1pkfu5l"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_2/Interactable_Script" unique_id=916937532]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_2/Interactable_Script" unique_id=808132124]
 shape = SubResource("CircleShape2D_nrwe1")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="debug_battle_2" unique_id=1577000156]
+[node name="StaticBody2D" type="StaticBody2D" parent="debug_battle_2" unique_id=749564752]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_2/StaticBody2D" unique_id=1568854356]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_2/StaticBody2D" unique_id=1959544950]
 shape = SubResource("CircleShape2D_k5qyk")
 
-[node name="debug_battle_3" type="Node2D" parent="." unique_id=1493029706 node_paths=PackedStringArray("character_node", "interactable", "fighter_array")]
-position = Vector2(768, 32)
+[node name="debug_battle_3" type="Node2D" parent="." unique_id=1941867853 node_paths=PackedStringArray("character_node", "interactable", "fighter_array")]
+position = Vector2(-192, 32)
 script = ExtResource("8_nrwe1")
 character_node = NodePath("character_actor2_7")
 interactable = NodePath("Interactable_Script")
@@ -288,23 +300,23 @@ fighter_array = [NodePath("fighter_actor2_7")]
 [node name="fighter_actor2_7" parent="debug_battle_3" unique_id=1413536528 instance=ExtResource("7_mtqd3")]
 visible = false
 
-[node name="Interactable_Script" type="Area2D" parent="debug_battle_3" unique_id=1404635761 node_paths=PackedStringArray("collider")]
+[node name="Interactable_Script" type="Area2D" parent="debug_battle_3" unique_id=1701484888 node_paths=PackedStringArray("collider")]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("15_i281l")
 collider = NodePath("CollisionShape2D")
 metadata/_custom_type_script = "uid://owqve1pkfu5l"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_3/Interactable_Script" unique_id=418306451]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_3/Interactable_Script" unique_id=1706338132]
 shape = SubResource("CircleShape2D_nrwe1")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="debug_battle_3" unique_id=1897978170]
+[node name="StaticBody2D" type="StaticBody2D" parent="debug_battle_3" unique_id=261832333]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_3/StaticBody2D" unique_id=880181137]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_3/StaticBody2D" unique_id=254641393]
 shape = SubResource("CircleShape2D_k5qyk")
 
-[node name="debug_battle_4" type="Node2D" parent="." unique_id=1666794539 node_paths=PackedStringArray("character_node", "interactable", "fighter_array")]
-position = Vector2(768, 80)
+[node name="debug_battle_4" type="Node2D" parent="." unique_id=380629375 node_paths=PackedStringArray("character_node", "interactable", "fighter_array")]
+position = Vector2(-192, 80)
 script = ExtResource("8_nrwe1")
 character_node = NodePath("character_actor3_8")
 interactable = NodePath("Interactable_Script")
@@ -315,23 +327,23 @@ fighter_array = [NodePath("fighter_actor3_8")]
 [node name="fighter_actor3_8" parent="debug_battle_4" unique_id=1861804174 instance=ExtResource("9_5aghj")]
 visible = false
 
-[node name="Interactable_Script" type="Area2D" parent="debug_battle_4" unique_id=2141803127 node_paths=PackedStringArray("collider")]
+[node name="Interactable_Script" type="Area2D" parent="debug_battle_4" unique_id=1693255372 node_paths=PackedStringArray("collider")]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("15_i281l")
 collider = NodePath("CollisionShape2D")
 metadata/_custom_type_script = "uid://owqve1pkfu5l"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_4/Interactable_Script" unique_id=25165632]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_4/Interactable_Script" unique_id=23355561]
 shape = SubResource("CircleShape2D_nrwe1")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="debug_battle_4" unique_id=221813770]
+[node name="StaticBody2D" type="StaticBody2D" parent="debug_battle_4" unique_id=2114299188]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_4/StaticBody2D" unique_id=962702363]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_4/StaticBody2D" unique_id=499980116]
 shape = SubResource("CircleShape2D_k5qyk")
 
-[node name="debug_battle_5" type="Node2D" parent="." unique_id=1273300414 node_paths=PackedStringArray("character_node", "interactable", "fighter_array")]
-position = Vector2(768, 128)
+[node name="debug_battle_5" type="Node2D" parent="." unique_id=837570881 node_paths=PackedStringArray("character_node", "interactable", "fighter_array")]
+position = Vector2(-192, 128)
 script = ExtResource("8_nrwe1")
 character_node = NodePath("character_monster_1")
 interactable = NodePath("Interactable_Script")
@@ -342,29 +354,29 @@ fighter_array = [NodePath("fighter_monster_1"), NodePath("fighter_monster_2"), N
 [node name="fighter_monster_1" parent="debug_battle_5" unique_id=1711747710 instance=ExtResource("25_4bgsx")]
 visible = false
 
-[node name="fighter_monster_2" parent="debug_battle_5" unique_id=610101317 instance=ExtResource("25_4bgsx")]
+[node name="fighter_monster_2" parent="debug_battle_5" unique_id=1876038469 instance=ExtResource("25_4bgsx")]
 visible = false
 
-[node name="fighter_monster_3" parent="debug_battle_5" unique_id=948998345 instance=ExtResource("25_4bgsx")]
+[node name="fighter_monster_3" parent="debug_battle_5" unique_id=1370876850 instance=ExtResource("25_4bgsx")]
 visible = false
 
-[node name="Interactable_Script" type="Area2D" parent="debug_battle_5" unique_id=415501046 node_paths=PackedStringArray("collider")]
+[node name="Interactable_Script" type="Area2D" parent="debug_battle_5" unique_id=71734601 node_paths=PackedStringArray("collider")]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("15_i281l")
 collider = NodePath("CollisionShape2D")
 metadata/_custom_type_script = "uid://owqve1pkfu5l"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_5/Interactable_Script" unique_id=972655998]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_5/Interactable_Script" unique_id=1769253250]
 shape = SubResource("CircleShape2D_nrwe1")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="debug_battle_5" unique_id=1010703391]
+[node name="StaticBody2D" type="StaticBody2D" parent="debug_battle_5" unique_id=545598719]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_5/StaticBody2D" unique_id=2048463628]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_5/StaticBody2D" unique_id=772105405]
 shape = SubResource("CircleShape2D_k5qyk")
 
-[node name="debug_battle_6" type="Node2D" parent="." unique_id=532988246 node_paths=PackedStringArray("character_node", "interactable", "fighter_array")]
-position = Vector2(768, 168)
+[node name="debug_battle_6" type="Node2D" parent="." unique_id=564805302 node_paths=PackedStringArray("character_node", "interactable", "fighter_array")]
+position = Vector2(-192, 168)
 script = ExtResource("8_nrwe1")
 character_node = NodePath("character_monster_2")
 interactable = NodePath("Interactable_Script")
@@ -372,50 +384,50 @@ fighter_array = [NodePath("fighter_monster_1"), NodePath("fighter_monster_2"), N
 
 [node name="character_monster_2" parent="debug_battle_6" unique_id=478762636 instance=ExtResource("20_gifvk")]
 
-[node name="fighter_monster_1" parent="debug_battle_6" unique_id=1463554900 instance=ExtResource("25_4bgsx")]
+[node name="fighter_monster_1" parent="debug_battle_6" unique_id=2002935321 instance=ExtResource("25_4bgsx")]
 visible = false
 
-[node name="fighter_monster_2" parent="debug_battle_6" unique_id=224688936 instance=ExtResource("25_4bgsx")]
+[node name="fighter_monster_2" parent="debug_battle_6" unique_id=379648370 instance=ExtResource("25_4bgsx")]
 visible = false
 
-[node name="fighter_monster_3" parent="debug_battle_6" unique_id=1182391358 instance=ExtResource("25_4bgsx")]
+[node name="fighter_monster_3" parent="debug_battle_6" unique_id=921217705 instance=ExtResource("25_4bgsx")]
 visible = false
 
-[node name="Interactable_Script" type="Area2D" parent="debug_battle_6" unique_id=2006110703 node_paths=PackedStringArray("collider")]
+[node name="Interactable_Script" type="Area2D" parent="debug_battle_6" unique_id=147163637 node_paths=PackedStringArray("collider")]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("15_i281l")
 collider = NodePath("CollisionShape2D")
 metadata/_custom_type_script = "uid://owqve1pkfu5l"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_6/Interactable_Script" unique_id=154505109]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_6/Interactable_Script" unique_id=1752913682]
 shape = SubResource("CircleShape2D_nrwe1")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="debug_battle_6" unique_id=1572621594]
+[node name="StaticBody2D" type="StaticBody2D" parent="debug_battle_6" unique_id=842990246]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_6/StaticBody2D" unique_id=158190449]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_battle_6/StaticBody2D" unique_id=1975105423]
 shape = SubResource("CircleShape2D_k5qyk")
 
-[node name="debug_item" type="Node2D" parent="." unique_id=468066386 node_paths=PackedStringArray("root_room", "interactable")]
-position = Vector2(-72, -120)
+[node name="debug_item" type="Node2D" parent="." unique_id=982357457 node_paths=PackedStringArray("root_room", "interactable")]
+position = Vector2(-336, -72)
 script = ExtResource("17_5dj4o")
 root_room = NodePath("..")
 interactable = NodePath("Interactable_Script")
 
 [node name="item" parent="debug_item" unique_id=1744063847 instance=ExtResource("18_3jtwg")]
 
-[node name="Interactable_Script" type="Area2D" parent="debug_item" unique_id=227358329 node_paths=PackedStringArray("collider")]
+[node name="Interactable_Script" type="Area2D" parent="debug_item" unique_id=1635912609 node_paths=PackedStringArray("collider")]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("15_i281l")
 collider = NodePath("CollisionShape2D")
 metadata/_custom_type_script = "uid://owqve1pkfu5l"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_item/Interactable_Script" unique_id=1330688881]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_item/Interactable_Script" unique_id=450414155]
 position = Vector2(0, -6)
 shape = SubResource("CircleShape2D_qeicn")
 
-[node name="debug_chest_1" type="Node2D" parent="." unique_id=425772522 node_paths=PackedStringArray("interactable", "chest_node")]
+[node name="debug_chest_1" type="Node2D" parent="." unique_id=108887847 node_paths=PackedStringArray("interactable", "chest_node")]
 position = Vector2(96, -72)
 script = ExtResource("24_wa54n")
 item_consumable = Array[ExtResource("25_nrwe1")]([SubResource("Resource_t7wg3")])
@@ -424,24 +436,24 @@ chest_node = NodePath("chest_1")
 
 [node name="chest_1" parent="debug_chest_1" unique_id=427411191 instance=ExtResource("25_wa54n")]
 
-[node name="Interactable_Script" type="Area2D" parent="debug_chest_1" unique_id=1395824670 node_paths=PackedStringArray("collider")]
+[node name="Interactable_Script" type="Area2D" parent="debug_chest_1" unique_id=128900791 node_paths=PackedStringArray("collider")]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("15_i281l")
 collider = NodePath("CollisionShape2D")
 metadata/_custom_type_script = "uid://owqve1pkfu5l"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_1/Interactable_Script" unique_id=1894687378]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_1/Interactable_Script" unique_id=1521351279]
 position = Vector2(-0.5, 5)
 shape = SubResource("RectangleShape2D_en4w2")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="debug_chest_1" unique_id=316873890]
+[node name="StaticBody2D" type="StaticBody2D" parent="debug_chest_1" unique_id=424192065]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_1/StaticBody2D" unique_id=964381934]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_1/StaticBody2D" unique_id=1681278481]
 position = Vector2(-0.5, -3.5)
 shape = SubResource("RectangleShape2D_lcbh6")
 
-[node name="debug_chest_2" type="Node2D" parent="." unique_id=9315766 node_paths=PackedStringArray("interactable", "chest_node")]
+[node name="debug_chest_2" type="Node2D" parent="." unique_id=172732846 node_paths=PackedStringArray("interactable", "chest_node")]
 position = Vector2(96, -24)
 script = ExtResource("24_wa54n")
 money = 500
@@ -450,24 +462,24 @@ chest_node = NodePath("chest_2")
 
 [node name="chest_2" parent="debug_chest_2" unique_id=1086276379 instance=ExtResource("26_wa54n")]
 
-[node name="Interactable_Script" type="Area2D" parent="debug_chest_2" unique_id=1785956733 node_paths=PackedStringArray("collider")]
+[node name="Interactable_Script" type="Area2D" parent="debug_chest_2" unique_id=487398734 node_paths=PackedStringArray("collider")]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("15_i281l")
 collider = NodePath("CollisionShape2D")
 metadata/_custom_type_script = "uid://owqve1pkfu5l"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_2/Interactable_Script" unique_id=2040250499]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_2/Interactable_Script" unique_id=774465681]
 position = Vector2(-0.5, 5)
 shape = SubResource("RectangleShape2D_gijw1")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="debug_chest_2" unique_id=716750264]
+[node name="StaticBody2D" type="StaticBody2D" parent="debug_chest_2" unique_id=1291230693]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_2/StaticBody2D" unique_id=711439032]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_2/StaticBody2D" unique_id=1267415123]
 position = Vector2(-0.5, -3.5)
 shape = SubResource("RectangleShape2D_3em1u")
 
-[node name="debug_chest_3" type="Node2D" parent="." unique_id=170351206 node_paths=PackedStringArray("interactable", "chest_node")]
+[node name="debug_chest_3" type="Node2D" parent="." unique_id=1425629565 node_paths=PackedStringArray("interactable", "chest_node")]
 position = Vector2(96, 24)
 script = ExtResource("24_wa54n")
 item_equip = Array[ExtResource("31_t7wg3")]([SubResource("Resource_mtqd3"), SubResource("Resource_ydket")])
@@ -476,24 +488,24 @@ chest_node = NodePath("chest_3")
 
 [node name="chest_3" parent="debug_chest_3" unique_id=1880470538 instance=ExtResource("27_nrwe1")]
 
-[node name="Interactable_Script" type="Area2D" parent="debug_chest_3" unique_id=978955978 node_paths=PackedStringArray("collider")]
+[node name="Interactable_Script" type="Area2D" parent="debug_chest_3" unique_id=977433457 node_paths=PackedStringArray("collider")]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("15_i281l")
 collider = NodePath("CollisionShape2D")
 metadata/_custom_type_script = "uid://owqve1pkfu5l"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_3/Interactable_Script" unique_id=1721843687]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_3/Interactable_Script" unique_id=830870743]
 position = Vector2(-0.5, 5)
 shape = SubResource("RectangleShape2D_5dj4o")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="debug_chest_3" unique_id=822417580]
+[node name="StaticBody2D" type="StaticBody2D" parent="debug_chest_3" unique_id=1727242153]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_3/StaticBody2D" unique_id=2024719362]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_3/StaticBody2D" unique_id=135519857]
 position = Vector2(-0.5, -3.5)
 shape = SubResource("RectangleShape2D_5t6d6")
 
-[node name="debug_chest_4" type="Node2D" parent="." unique_id=33032848 node_paths=PackedStringArray("interactable", "chest_node")]
+[node name="debug_chest_4" type="Node2D" parent="." unique_id=1741722516 node_paths=PackedStringArray("interactable", "chest_node")]
 position = Vector2(96, 72)
 script = ExtResource("24_wa54n")
 item_key = Array[ExtResource("34_5aghj")]([SubResource("Resource_5aghj")])
@@ -502,24 +514,24 @@ chest_node = NodePath("chest_4")
 
 [node name="chest_4" parent="debug_chest_4" unique_id=794171308 instance=ExtResource("28_4x7wb")]
 
-[node name="Interactable_Script" type="Area2D" parent="debug_chest_4" unique_id=476683484 node_paths=PackedStringArray("collider")]
+[node name="Interactable_Script" type="Area2D" parent="debug_chest_4" unique_id=1459103521 node_paths=PackedStringArray("collider")]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("15_i281l")
 collider = NodePath("CollisionShape2D")
 metadata/_custom_type_script = "uid://owqve1pkfu5l"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_4/Interactable_Script" unique_id=301062268]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_4/Interactable_Script" unique_id=47475635]
 position = Vector2(-0.5, 5)
 shape = SubResource("RectangleShape2D_3jtwg")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="debug_chest_4" unique_id=997749913]
+[node name="StaticBody2D" type="StaticBody2D" parent="debug_chest_4" unique_id=535949848]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_4/StaticBody2D" unique_id=1123237154]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_4/StaticBody2D" unique_id=994319575]
 position = Vector2(-0.5, -3.5)
 shape = SubResource("RectangleShape2D_5t6d6")
 
-[node name="debug_chest_5" type="Node2D" parent="." unique_id=7576842 node_paths=PackedStringArray("interactable", "chest_node")]
+[node name="debug_chest_5" type="Node2D" parent="." unique_id=50912243 node_paths=PackedStringArray("interactable", "chest_node")]
 position = Vector2(96, 120)
 script = ExtResource("24_wa54n")
 interactable = NodePath("Interactable_Script")
@@ -527,24 +539,24 @@ chest_node = NodePath("chest_5")
 
 [node name="chest_5" parent="debug_chest_5" unique_id=891662449 instance=ExtResource("29_s18a3")]
 
-[node name="Interactable_Script" type="Area2D" parent="debug_chest_5" unique_id=303448540 node_paths=PackedStringArray("collider")]
+[node name="Interactable_Script" type="Area2D" parent="debug_chest_5" unique_id=1791141181 node_paths=PackedStringArray("collider")]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("15_i281l")
 collider = NodePath("CollisionShape2D")
 metadata/_custom_type_script = "uid://owqve1pkfu5l"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_5/Interactable_Script" unique_id=723518413]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_5/Interactable_Script" unique_id=1698084667]
 position = Vector2(-0.5, 4.5)
 shape = SubResource("RectangleShape2D_4i4vq")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="debug_chest_5" unique_id=988511929]
+[node name="StaticBody2D" type="StaticBody2D" parent="debug_chest_5" unique_id=1492582715]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_5/StaticBody2D" unique_id=1533953021]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_5/StaticBody2D" unique_id=586289532]
 position = Vector2(-0.5, -3.5)
 shape = SubResource("RectangleShape2D_5t6d6")
 
-[node name="debug_chest_6" type="Node2D" parent="." unique_id=93882863 node_paths=PackedStringArray("interactable", "chest_node")]
+[node name="debug_chest_6" type="Node2D" parent="." unique_id=552454854 node_paths=PackedStringArray("interactable", "chest_node")]
 position = Vector2(96, 168)
 script = ExtResource("24_wa54n")
 interactable = NodePath("Interactable_Script")
@@ -552,24 +564,24 @@ chest_node = NodePath("chest_6")
 
 [node name="chest_6" parent="debug_chest_6" unique_id=873715396 instance=ExtResource("30_mge5a")]
 
-[node name="Interactable_Script" type="Area2D" parent="debug_chest_6" unique_id=608885265 node_paths=PackedStringArray("collider")]
+[node name="Interactable_Script" type="Area2D" parent="debug_chest_6" unique_id=447032251 node_paths=PackedStringArray("collider")]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("15_i281l")
 collider = NodePath("CollisionShape2D")
 metadata/_custom_type_script = "uid://owqve1pkfu5l"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_6/Interactable_Script" unique_id=725881678]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_6/Interactable_Script" unique_id=1732498326]
 position = Vector2(-0.5, 5)
 shape = SubResource("RectangleShape2D_t6jq3")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="debug_chest_6" unique_id=1550842651]
+[node name="StaticBody2D" type="StaticBody2D" parent="debug_chest_6" unique_id=225518806]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_6/StaticBody2D" unique_id=1216468536]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_6/StaticBody2D" unique_id=439033614]
 position = Vector2(-0.5, -3.5)
 shape = SubResource("RectangleShape2D_5t6d6")
 
-[node name="debug_chest_7" type="Node2D" parent="." unique_id=844388574 node_paths=PackedStringArray("interactable", "chest_node")]
+[node name="debug_chest_7" type="Node2D" parent="." unique_id=508784251 node_paths=PackedStringArray("interactable", "chest_node")]
 position = Vector2(96, 216)
 script = ExtResource("24_wa54n")
 interactable = NodePath("Interactable_Script")
@@ -577,24 +589,24 @@ chest_node = NodePath("chest_7")
 
 [node name="chest_7" parent="debug_chest_7" unique_id=1672904819 instance=ExtResource("31_q3qgc")]
 
-[node name="Interactable_Script" type="Area2D" parent="debug_chest_7" unique_id=936762705 node_paths=PackedStringArray("collider")]
+[node name="Interactable_Script" type="Area2D" parent="debug_chest_7" unique_id=1843632135 node_paths=PackedStringArray("collider")]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("15_i281l")
 collider = NodePath("CollisionShape2D")
 metadata/_custom_type_script = "uid://owqve1pkfu5l"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_7/Interactable_Script" unique_id=319854932]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_7/Interactable_Script" unique_id=1994554437]
 position = Vector2(-0.5, 5)
 shape = SubResource("RectangleShape2D_gifvk")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="debug_chest_7" unique_id=1882585235]
+[node name="StaticBody2D" type="StaticBody2D" parent="debug_chest_7" unique_id=6963507]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_7/StaticBody2D" unique_id=919020723]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_7/StaticBody2D" unique_id=255646444]
 position = Vector2(-0.5, -3.5)
 shape = SubResource("RectangleShape2D_va76y")
 
-[node name="debug_chest_8" type="Node2D" parent="." unique_id=48029941 node_paths=PackedStringArray("interactable", "chest_node")]
+[node name="debug_chest_8" type="Node2D" parent="." unique_id=677386542 node_paths=PackedStringArray("interactable", "chest_node")]
 position = Vector2(96, 264)
 script = ExtResource("24_wa54n")
 interactable = NodePath("Interactable_Script")
@@ -602,25 +614,33 @@ chest_node = NodePath("chest_8")
 
 [node name="chest_8" parent="debug_chest_8" unique_id=1982237010 instance=ExtResource("32_y7wws")]
 
-[node name="Interactable_Script" type="Area2D" parent="debug_chest_8" unique_id=126049056 node_paths=PackedStringArray("collider")]
+[node name="Interactable_Script" type="Area2D" parent="debug_chest_8" unique_id=1768246772 node_paths=PackedStringArray("collider")]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("15_i281l")
 collider = NodePath("CollisionShape2D")
 metadata/_custom_type_script = "uid://owqve1pkfu5l"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_8/Interactable_Script" unique_id=213420398]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_8/Interactable_Script" unique_id=11115928]
 position = Vector2(0.5, 3)
 shape = SubResource("RectangleShape2D_wa54n")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="debug_chest_8" unique_id=1640949174]
+[node name="StaticBody2D" type="StaticBody2D" parent="debug_chest_8" unique_id=1417240943]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_8/StaticBody2D" unique_id=1769655806]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="debug_chest_8/StaticBody2D" unique_id=2047788633]
 position = Vector2(0.5, -5)
 shape = SubResource("RectangleShape2D_qeicn")
 
-[node name="bonfire_debug" parent="." unique_id=1597409104 instance=ExtResource("39_oqhrw")]
-position = Vector2(368, -128)
+[node name="debug_bonfire" parent="." unique_id=1597409104 instance=ExtResource("39_oqhrw")]
+position = Vector2(504, -120)
 
-[node name="bonfire_debug2" parent="." unique_id=1601959940 instance=ExtResource("39_oqhrw")]
-position = Vector2(584, -128)
+[node name="debug_bonfire2" parent="." unique_id=1201039992 instance=ExtResource("39_oqhrw")]
+position = Vector2(504, 168)
+
+[node name="warp_right" parent="." unique_id=640123642 instance=ExtResource("41_t7wg3")]
+position = Vector2(840, -120)
+room_name = &"room_debug_2"
+
+[node name="warp_top" parent="." unique_id=975326947 instance=ExtResource("42_mtqd3")]
+position = Vector2(504, -456)
+room_name = "room_debug_3"

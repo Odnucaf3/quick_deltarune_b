@@ -80,7 +80,7 @@ func Start() -> void:
 #region OPTION SAVE SYSTEM
 func Save_OptionSaveData_Json() -> void:
 	DirAccess.make_dir_absolute(optionSaveData_path)
-	var _jsonString :String = JSON.stringify(optionSaveData_Json)
+	var _jsonString :String = JSON.stringify(optionSaveData_Json, "\t")
 	var _jsonFile: FileAccess = FileAccess.open(GetPath_OptionSaveData_Json(),FileAccess.WRITE)
 	_jsonFile.store_line(_jsonString)
 	_jsonFile.close()

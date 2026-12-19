@@ -55,6 +55,3 @@ var max_stored: int = 99
 @export var remove_status_dictionary: Dictionary[StringName, int]
 @export var add_status_dictionary: Dictionary[StringName, int]
 #-------------------------------------------------------------------------------
-func _init():
-	resource_local_to_scene = false
-#-------------------------------------------------------------------------------

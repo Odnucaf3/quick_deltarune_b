@@ -7,7 +7,8 @@ enum LOSE_STATE{YOU_RETRY, YOU_ESCAPE_TO_SAVEPOINT, YOU_GIVE_UP}
 #-------------------------------------------------------------------------------
 #region VARIABLES
 #-------------------------------------------------------------------------------
-var key_dictionary: Dictionary[String, int]
+var key_dictionary: Dictionary
+var save_spot_dictionary: Dictionary
 #-------------------------------------------------------------------------------
 @export var background_canvas_layer: CanvasLayer
 @export var main_canvas_layer: Main_CanvasLayer
@@ -82,6 +83,8 @@ var lock_on_offset: Vector2 = Vector2(30, -15)
 @export var lock_on_animation_player: AnimationPlayer
 @export var enemy_fighter_party: Array[Fighter_Node]
 @export var player_characterbody2d: CharacterBody2D
+@export var player_characterbody2d_collider: CollisionShape2D
+var player_characterbody2d_can_interact: bool = true
 var player_starting_position: Vector2
 @export var player_interactable_by_action_area2d: Area2D
 @export var player_interactable_by_action_collider: CollisionShape2D
@@ -479,6 +482,7 @@ var how_many_would_you_buy: int = 0
 #-------------------------------------------------------------------------------
 @export_category("Misc")
 @export var debug_label: Label
+@export var debug_room_name_label: Label
 var tween_Array: Array[Tween]
 #-------------------------------------------------------------------------------
 const v_scroll_value: float = 90
@@ -819,6 +823,7 @@ func Camera_Get_Target_Position() -> Vector2:
 #-------------------------------------------------------------------------------
 func Set_Room(_room:Room_Script):
 	_room.Set_Room()
+	Set_Current_Room_Name_in_Corner()
 	Set_Room_Camera_Limits(_room)
 #-------------------------------------------------------------------------------
 func Set_Room_Camera_Limits(_room:Room_Script):
@@ -4324,7 +4329,7 @@ func Blablabla() -> String:
 	var _s:String = ""
 	#_s += "\n"
 	#_s += "\n"
-	_s += Blablabla2()
+	#_s += Blablabla2()
 	return _s
 #-------------------------------------------------------------------------------
 func Blablabla2() -> String:
@@ -4447,21 +4452,24 @@ func Get_Alive_Fighter_and_Actions_Text(_name:String, _fighter_node_array:Array[
 	#-------------------------------------------------------------------------------
 	for _i in _fighter_node_array.size():
 		var _fighter_node: Fighter_Node = _fighter_node_array[_i]
-		var _fighter_serializable: Fighter_Serializable = _fighter_node.fighter_serializable_in_battle
 		#-------------------------------------------------------------------------------
-		if(_fighter_serializable != null):
-			_s += "----> * "+_name+" "+str(_i)
-			if(_fighter_serializable.hp >0):
-				_s += " (Alive): "
+		if(_fighter_node != null):
+			var _fighter_serializable: Fighter_Serializable = _fighter_node.fighter_serializable_in_battle
 			#-------------------------------------------------------------------------------
-			else:
-				_s += " (Dead): "
-			#-------------------------------------------------------------------------------
-			if(_fighter_node.action_serializable == null):
-				_s += "null"+"\n"
-			#-------------------------------------------------------------------------------
-			else:
-				_s += singleton.get_resource_filename(_fighter_node.action_serializable.action_resource)+"\n"
+			if(_fighter_serializable != null):
+				_s += "----> * "+_name+" "+str(_i)
+				if(_fighter_serializable.hp >0):
+					_s += " (Alive): "
+				#-------------------------------------------------------------------------------
+				else:
+					_s += " (Dead): "
+				#-------------------------------------------------------------------------------
+				if(_fighter_node.action_serializable == null):
+					_s += "null"+"\n"
+				#-------------------------------------------------------------------------------
+				else:
+					_s += singleton.get_resource_filename(_fighter_node.action_serializable.action_resource)+"\n"
+				#-------------------------------------------------------------------------------
 			#-------------------------------------------------------------------------------
 		#-------------------------------------------------------------------------------
 	#-------------------------------------------------------------------------------
@@ -4776,7 +4784,7 @@ func Get_Money_Label(_value:int) -> String:
 #-------------------------------------------------------------------------------
 #region MARKET MENU
 #-------------------------------------------------------------------------------
-func Open_Market(_merchant_name:String, _consumableitem_array:Array[Action_Serializable], _equipitem_array:Array[Equip_Serializable], _keyitem_array:Array[Key_Serializable]):
+func Open_Market(_merchant:Node, _consumableitem_array:Array[Action_Serializable], _equipitem_array:Array[Equip_Serializable], _keyitem_array:Array[Key_Serializable]):
 	item_menu.show()
 	Pause_On_0()
 	tp_bar.show()
@@ -4803,14 +4811,14 @@ func Open_Market(_merchant_name:String, _consumableitem_array:Array[Action_Seria
 			var _all_button: Button = Create_ConsumableItem_InMarket_Button(_consumableitem_array[_i])
 			#-------------------------------------------------------------------------------
 			var _consumable_selected_1: Callable = func():BuyMenu_Item_Consumable_Selected(_consumableitem_array[_i])
-			var _consumable_submit_1: Callable = func():BuyMenu_ItemConsumable_Submit(_consumable_button, _merchant_name, _consumableitem_array[_i])
+			var _consumable_submit_1: Callable = func():BuyMenu_ItemConsumable_Submit(_consumable_button, _merchant, _consumableitem_array[_i])
 			#-------------------------------------------------------------------------------
 			singleton.Set_Button_WSAD_Left_Right(_consumable_button, _consumable_selected_1, _consumable_submit_1, button_consumable_w, button_consumable_s, button_consumable_a, button_consumable_d)
 			item_menu_consumable_button_content.add_child(_consumable_button)
 			item_menu_consumable_button_array.append(_consumable_button)
 			#-------------------------------------------------------------------------------
 			var _all_select_1: Callable = func():BuyMenu_All_Item_Consumable_Selected(_consumableitem_array[_i])
-			var _all_submit_1: Callable = func():BuyMenu_ItemConsumable_Submit(_all_button, _merchant_name, _consumableitem_array[_i])
+			var _all_submit_1: Callable = func():BuyMenu_ItemConsumable_Submit(_all_button, _merchant, _consumableitem_array[_i])
 			#-------------------------------------------------------------------------------
 			singleton.Set_Button_WSAD_Left_Right(_all_button, _all_select_1, _all_submit_1, button_consumable_w, button_consumable_s, button_all_a, button_all_d)
 			item_menu_all_button_content.add_child(_all_button)
@@ -4837,14 +4845,14 @@ func Open_Market(_merchant_name:String, _consumableitem_array:Array[Action_Seria
 			var _all_button: Button = Create_EquipItem_InMarket_Button(_equipitem_array[_i])
 			#-------------------------------------------------------------------------------
 			var _equip_selected_1: Callable = func():BuyMenu_EquipItem_Selected(_equipitem_array[_i])
-			var _equip_submit_1: Callable = func():BuyMenu_EquipItem_Submit(_equip_button, _merchant_name, _equipitem_array[_i], _equip_button, _all_button)
+			var _equip_submit_1: Callable = func():BuyMenu_EquipItem_Submit(_equip_button, _merchant, _equipitem_array[_i], _equip_button, _all_button)
 			#-------------------------------------------------------------------------------
 			singleton.Set_Button_WSAD_Left_Right(_equip_button, _equip_selected_1, _equip_submit_1, button_equip_w, button_equip_s, button_equip_a, button_equip_d)
 			item_menu_equip_button_content.add_child(_equip_button)
 			item_menu_equip_button_array.append(_equip_button)
 			#-------------------------------------------------------------------------------
 			var _all_select_1: Callable = func():BuyMenu_All_EquipItem_Selected(_equipitem_array[_i])
-			var _all_submit_1: Callable = func():BuyMenu_EquipItem_Submit(_all_button, _merchant_name, _equipitem_array[_i], _equip_button, _all_button)
+			var _all_submit_1: Callable = func():BuyMenu_EquipItem_Submit(_all_button, _merchant, _equipitem_array[_i], _equip_button, _all_button)
 			#-------------------------------------------------------------------------------
 			singleton.Set_Button_WSAD_Left_Right(_all_button, _all_select_1, _all_submit_1, button_equip_w, button_equip_s, button_all_a, button_all_d)
 			item_menu_all_button_content.add_child(_all_button)
@@ -4870,14 +4878,14 @@ func Open_Market(_merchant_name:String, _consumableitem_array:Array[Action_Seria
 			var _all_button: Button = Create_KeyItem_InMarket_Button(_keyitem_array[_i])
 			#-------------------------------------------------------------------------------
 			var _key_selected_1: Callable = func():BuyMenu_KeyItem_Selected(_keyitem_array[_i])
-			var _key_submit_1: Callable = func():BuyMenu_KeyItem_Submit(_key_button, _merchant_name, _keyitem_array[_i], _key_button, _all_button)
+			var _key_submit_1: Callable = func():BuyMenu_KeyItem_Submit(_key_button, _merchant, _keyitem_array[_i], _key_button, _all_button)
 			#-------------------------------------------------------------------------------
 			singleton.Set_Button_WSAD_Left_Right(_key_button, _key_selected_1, _key_submit_1, button_key_w, button_key_s, button_key_a, button_key_d)
 			item_menu_key_button_content.add_child(_key_button)
 			item_menu_key_button_array.append(_key_button)
 			#-------------------------------------------------------------------------------
 			var _all_select_1: Callable = func():BuyMenu_All_KeyItem_Selected(_keyitem_array[_i])
-			var _all_submit_1: Callable = func():BuyMenu_KeyItem_Submit(_all_button, _merchant_name, _keyitem_array[_i], _key_button, _all_button)
+			var _all_submit_1: Callable = func():BuyMenu_KeyItem_Submit(_all_button, _merchant, _keyitem_array[_i], _key_button, _all_button)
 			#-------------------------------------------------------------------------------
 			singleton.Set_Button_WSAD_Left_Right(_all_button, _all_select_1, _all_submit_1, button_key_w, button_key_s, button_all_a, button_all_d)
 			item_menu_all_button_content.add_child(_all_button)
@@ -4953,7 +4961,7 @@ func BuyMenu_Item_Consumable_Selected(_item_serializable: Action_Serializable):
 	singleton.Common_Selected()
 	return
 #-------------------------------------------------------------------------------
-func BuyMenu_ItemConsumable_Submit(_button:Button, _merchant_name: String, _item_serializable: Action_Serializable):
+func BuyMenu_ItemConsumable_Submit(_button:Button, _merchant: Node, _item_serializable: Action_Serializable):
 	var _price: int = _item_serializable.action_resource.price
 	#-------------------------------------------------------------------------------
 	if(_price >= money_inventory.stored):
@@ -4972,7 +4980,7 @@ func BuyMenu_ItemConsumable_Submit(_button:Button, _merchant_name: String, _item
 			_item_serializable.hold -= how_many_would_you_buy
 			money_inventory.stored -= _final_price
 			#-------------------------------------------------------------------------------
-			var _id: String = Get_MerchantId_and_ItemId_and_Hold(_merchant_name, _item_serializable.action_resource)
+			var _id: String = Get_MerchantId_and_ItemId_and_Hold(_merchant, _item_serializable.action_resource)
 			key_dictionary[_id] = _item_serializable.stored
 			#-------------------------------------------------------------------------------
 			var _inventory_item_serializable: Action_Serializable = Add_ConsumableItem_to_Inventory(_item_serializable, how_many_would_you_buy)
@@ -5016,7 +5024,7 @@ func BuyMenu_EquipItem_Selected(_equip_serializable: Equip_Serializable):
 	singleton.Common_Selected()
 	return
 #-------------------------------------------------------------------------------
-func BuyMenu_EquipItem_Submit(_button:Button, _merchant_name: String, _equip_serializable: Equip_Serializable, _equipitem_button:Button, _allitem_button:Button):
+func BuyMenu_EquipItem_Submit(_button:Button, _merchant: Node, _equip_serializable: Equip_Serializable, _equipitem_button:Button, _allitem_button:Button):
 	var _price: int = _equip_serializable.equip_resource.price
 	#-------------------------------------------------------------------------------
 	if(_price >= money_inventory.stored or _equip_serializable.stored <= 0):
@@ -5035,7 +5043,7 @@ func BuyMenu_EquipItem_Submit(_button:Button, _merchant_name: String, _equip_ser
 			_equip_serializable.stored -= how_many_would_you_buy
 			money_inventory.stored -= _final_price
 			#-------------------------------------------------------------------------------
-			var _id: String = Get_MerchantId_and_ItemId_and_Hold(_merchant_name, _equip_serializable.equip_resource)
+			var _id: String = Get_MerchantId_and_ItemId_and_Hold(_merchant, _equip_serializable.equip_resource)
 			key_dictionary[_id] = _equip_serializable.stored
 			#-------------------------------------------------------------------------------
 			Change_EquipItem_Hold_Label(_equip_serializable, _equipitem_button)
@@ -5082,7 +5090,7 @@ func BuyMenu_KeyItem_Selected(_key_serializable: Key_Serializable):
 	singleton.Common_Selected()
 	return
 #-------------------------------------------------------------------------------
-func BuyMenu_KeyItem_Submit(_button:Button, _merchant_name: String, _key_serializable: Key_Serializable, _keyitem_button:Button, _allitem_button:Button):
+func BuyMenu_KeyItem_Submit(_button:Button, _merchant: Node, _key_serializable: Key_Serializable, _keyitem_button:Button, _allitem_button:Button):
 	var _price: int = _key_serializable.key_resource.price
 	#-------------------------------------------------------------------------------
 	if(_price >= money_inventory.stored or _key_serializable.stored <= 0):
@@ -5101,7 +5109,7 @@ func BuyMenu_KeyItem_Submit(_button:Button, _merchant_name: String, _key_seriali
 			_key_serializable.stored -= how_many_would_you_buy
 			money_inventory.stored -= _final_price
 			#-------------------------------------------------------------------------------
-			var _id: String = Get_MerchantId_and_ItemId_and_Hold(_merchant_name, _key_serializable.key_resource)
+			var _id: String = Get_MerchantId_and_ItemId_and_Hold(_merchant, _key_serializable.key_resource)
 			key_dictionary[_id] = _key_serializable.stored
 			#-------------------------------------------------------------------------------
 			Change_KeyItem_Hold_Label(_key_serializable, _keyitem_button)
@@ -5290,15 +5298,15 @@ func Print_How_Many_Do_You_Stored(_stored:int):
 #region GET ID FUNCTIONS
 #-------------------------------------------------------------------------------
 func Get_Item_Script_ID(_node:Node) -> String:
-	var _s: String = current_room.room_id+"_"+_node.name
+	var _s: String = current_room.get_path_to(_node)
 	return _s
 #-------------------------------------------------------------------------------
-func Get_Room_Path(_room_name:String) -> String:
-	return "res://Nodes/Prefabs/Rooms/"+_room_name+".tscn"
-#-------------------------------------------------------------------------------
-func Get_MerchantId_and_ItemId_and_Hold(_name:String, _resource:Resource) -> String:
-	var _id: String = current_room.room_id+"_"+_name+"_"+singleton.get_resource_filename(_resource)+"_hold"
-	return _id
+func Get_MerchantId_and_ItemId_and_Hold(_node:Node, _resource:Resource) -> String:
+	var _merchant_id: String = current_room.get_path_to(_node)
+	var _item_id: String = singleton.get_resource_filename(_resource)
+	var _merchant_and_item_id: String = _merchant_id+"_"+_item_id+"_hold"
+	#-------------------------------------------------------------------------------
+	return _merchant_and_item_id
 #-------------------------------------------------------------------------------
 #endregion
 #-------------------------------------------------------------------------------
@@ -9188,16 +9196,34 @@ func Save_All_Data(_save_spot:SaveSpot_Node):
 	#-------------------------------------------------------------------------------
 	Save_Friends()
 	#-------------------------------------------------------------------------------
-	Save_Room_and_SaveSpot(_save_spot)
+	Save_Current_SaveSpot(_save_spot)
+	Save_SaveSpot_Dictionary()
 	#-------------------------------------------------------------------------------
 	singleton.SaveCurrent_SaveData_Json()
 #-------------------------------------------------------------------------------
-func Save_Room_and_SaveSpot(_save_spot:SaveSpot_Node):
+func Save_Current_SaveSpot(_save_spot:SaveSpot_Node):
+	var _dictionaty: Dictionary = Get_SaveSpot_Dictionary_Value(current_room, _save_spot)
+	singleton.currentSaveData_Json.set("current_save_spot", _dictionaty)
+#-------------------------------------------------------------------------------
+func Add_SaveSpot_Dictionary(_save_spot:SaveSpot_Node):
+	var _key: String = Get_SaveSpot_Dictionary_Key(_save_spot)
+	var _value: Dictionary = Get_SaveSpot_Dictionary_Value(current_room, _save_spot)
+	#-------------------------------------------------------------------------------
+	save_spot_dictionary[_key] = _value
+#-------------------------------------------------------------------------------
+func Save_SaveSpot_Dictionary():
+	singleton.currentSaveData_Json.set("save_spot_dictionary", save_spot_dictionary)
+#-------------------------------------------------------------------------------
+func Get_SaveSpot_Dictionary_Key(_save_spot:SaveSpot_Node) -> String:
+	return Get_Current_Room_Node_Id(_save_spot)
+#-------------------------------------------------------------------------------
+func Get_SaveSpot_Dictionary_Value(_room:Room_Script, _save_spot:SaveSpot_Node) -> Dictionary:
 	var _dictionaty: Dictionary = {}
-	_dictionaty["room"] = current_room.scene_file_path
-	#_dictionaty["savespot"] = _save_spot.get_path_to(current_room)
-	_dictionaty["savespot"] = current_room.get_path_to(_save_spot)
-	singleton.currentSaveData_Json.set("current_savespot", _dictionaty)
+	#-------------------------------------------------------------------------------
+	_dictionaty["room_prefab"] = _room.scene_file_path
+	_dictionaty["save_spot"] = _room.get_path_to(_save_spot)
+	#-------------------------------------------------------------------------------
+	return _dictionaty
 #-------------------------------------------------------------------------------
 func Save_Keys_Dictionary():
 	singleton.currentSaveData_Json.set("key_dictionary", key_dictionary)
@@ -9257,10 +9283,10 @@ func Load_All_Data():
 		#-------------------------------------------------------------------------------
 		Load_Friends()
 		#-------------------------------------------------------------------------------
-		Load_Room_and_SaveSpot()
+		Load_Current_SaveSpot()
+		Load_SaveSpot_Dictionary()
 	#-------------------------------------------------------------------------------
 	else:
-		current_room.room_id = current_room.name
 		#-------------------------------------------------------------------------------
 		Set_Party_Equip_at_the_Start(ally_fighter_party)
 		#-------------------------------------------------------------------------------
@@ -9270,32 +9296,22 @@ func Load_All_Data():
 	#-------------------------------------------------------------------------------
 	Set_Fighter_0()
 #-------------------------------------------------------------------------------
-func Load_Room_and_SaveSpot():
-	var _dictionaty: Dictionary = singleton.currentSaveData_Json.get("current_savespot", {})
-	var _room_file_path: StringName = _dictionaty.get("room", "")
-	var _savespot_scene_path: String = _dictionaty.get("savespot", "")
+func Load_Current_SaveSpot():
+	var _dictionary: Dictionary = singleton.currentSaveData_Json.get("current_save_spot", {})
+	Teleport_to_SaveSpot_Dictionary(_dictionary)
+#-------------------------------------------------------------------------------
+func Teleport_to_SaveSpot_Dictionary(_dictionary: Dictionary):
+	var _room_path: String = _dictionary.get("room_prefab", "")
+	var _room_new: Room_Script = load(_room_path).instantiate() as Room_Script
 	#-------------------------------------------------------------------------------
-	var _new_room: Room_Script = load(_room_file_path).instantiate() as Room_Script
-	world_2d.call_deferred("add_child", _new_room)
-	current_room.queue_free()
+	var _save_spot_path: NodePath = _dictionary.get("save_spot", "")
+	var _save_spot: SaveSpot_Node = _room_new.get_node(_save_spot_path) as SaveSpot_Node
 	#-------------------------------------------------------------------------------
-	current_room = _new_room
-	current_room.room_id = _room_file_path
-	#-------------------------------------------------------------------------------
-	var _save_spot: SaveSpot_Node = current_room.get_node(_savespot_scene_path) as SaveSpot_Node
-	#-------------------------------------------------------------------------------
-	Player_Anim_Idle_1(ally_character_party[0], Vector2(0, 1))
-	ally_character_party[0].is_moving = false
-	ally_character_party[0].position = Vector2.ZERO
-	player_characterbody2d.global_position = _save_spot.offset.global_position
-	#-------------------------------------------------------------------------------
-	for _i in range(1, ally_character_party.size()):
-		Player_Anim_Idle_1(ally_character_party[_i], Vector2(0, 1))
-		ally_character_party[_i].is_moving = false
-		ally_character_party[_i].global_position = _save_spot.offset.global_position
-	#-------------------------------------------------------------------------------
-	Set_Room(current_room)
-	Camera_Set_Target_Position()
+	Teleport_to_Room_Common(_room_new, _save_spot.offset.global_position, Vector2(0, 1))
+#-------------------------------------------------------------------------------
+func Load_SaveSpot_Dictionary():
+	var _dictionary: Dictionary = singleton.currentSaveData_Json.get("save_spot_dictionary", {})
+	save_spot_dictionary = _dictionary
 #-------------------------------------------------------------------------------
 func Load_Keys_Dictionary():
 	key_dictionary.clear()
@@ -9372,6 +9388,7 @@ func Show_Current_Save_Data():
 #-------------------------------------------------------------------------------
 func Save_1_Menu_Set(_save_spot:SaveSpot_Node):
 	pause_menu_panel.show()
+	Add_SaveSpot_Dictionary(_save_spot)
 	Show_Current_Save_Data()
 	#-------------------------------------------------------------------------------
 	save_0_menu.show()
@@ -9382,9 +9399,11 @@ func Save_1_Menu_Set(_save_spot:SaveSpot_Node):
 	var _save_sumbit: Callable = func(): Save_1_Menu_Save_Button_Submit(_save_spot)
 	var _teleport_submit: Callable =func(): Teleport_Menu_Saved_Button_Submit()
 	var _back_sumbit: Callable = func(): Save_1_Menu_Back_Button_Submit()
+	#-------------------------------------------------------------------------------
 	singleton.Set_Button(save_1_menu_save_button, _selected, _save_sumbit)
 	singleton.Set_Button(save_1_menu_teleport_button, _selected, _teleport_submit)
 	singleton.Set_Button(save_1_menu_back_button, _selected, _back_sumbit)
+	#-------------------------------------------------------------------------------
 	main_canvas_layer.nothing_cancel = func(): pass
 	#-------------------------------------------------------------------------------
 	singleton.Move_to_Button(save_1_menu_save_button)
@@ -9426,21 +9445,20 @@ func Teleport_Menu_Set():
 	save_0_menu.hide()
 	main_canvas_layer.nothing_cancel = func(): Teleport_Menu_Any_Button_Cancel()
 	#-------------------------------------------------------------------------------
-	var _teleport_array: Array = singleton.currentSaveData_Json.get("teleport_place",[])
-	#-------------------------------------------------------------------------------
-	_teleport_array = [[], [], [], [], [], [], [], []]
-	#-------------------------------------------------------------------------------
-	if(_teleport_array.size() > 0):
+	if(save_spot_dictionary.size() > 0):
 		#-------------------------------------------------------------------------------
-		for _i in _teleport_array.size():
-			var _button: Button = Create_Button("  Place ["+str(_i)+"]")
+		for _i in save_spot_dictionary.size():
+			var _key: String = save_spot_dictionary.keys()[_i]
+			var _value: Dictionary = save_spot_dictionary.values()[_i]
+			#-------------------------------------------------------------------------------
+			var _button: Button = Create_Button("  "+tr(_key))
 			#-------------------------------------------------------------------------------
 			var _w: Callable = func():singleton.ScrollContainer_Up(teleport_menu_information_root)
 			#-------------------------------------------------------------------------------
 			var _s: Callable = func():singleton.ScrollContainer_Down(teleport_menu_information_root)
 			#-------------------------------------------------------------------------------
-			var _selected: Callable = func(): Teleport_Menu_Button_Selected(_teleport_array[_i])
-			var _submit: Callable = func(): singleton.Common_Canceled()
+			var _selected: Callable = func(): Teleport_Menu_Button_Selected(_key, _value)
+			var _submit: Callable = func(): Teleport_Menu_Button_Submit(_value)
 			#-------------------------------------------------------------------------------
 			singleton.Set_Button_WS(_button, _selected, _submit, _w, _s)
 			#-------------------------------------------------------------------------------
@@ -9450,12 +9468,13 @@ func Teleport_Menu_Set():
 		teleport_menu_information_root.show()
 	#-------------------------------------------------------------------------------
 	else:
+		var _button: Button = Create_Empty_Button()
 		#-------------------------------------------------------------------------------
 		var _selected: Callable = func(): singleton.Common_Selected()
 		var _submit: Callable = func(): singleton.Common_Canceled()
 		#-------------------------------------------------------------------------------
-		var _button: Button = Create_Empty_Button()
 		singleton.Set_Button(_button, _selected, _submit)
+		#-------------------------------------------------------------------------------
 		teleport_menu_button_content.add_child(_button)
 		teleport_menu_button_array.append(_button)
 		#-------------------------------------------------------------------------------
@@ -9465,9 +9484,9 @@ func Teleport_Menu_Set():
 	singleton.Move_to_Button_by_Submit(teleport_menu_button_array[0])
 	Disable_Item_Button_0(teleport_menu_button_0)
 #-------------------------------------------------------------------------------
-func Teleport_Menu_Button_Selected(_array:Array):
+func Teleport_Menu_Button_Selected(_key:String, _value:Dictionary):
 	singleton.Common_Selected()
-	Set_Teleport_Information(_array)
+	Set_Teleport_Information(_key, _value)
 #-------------------------------------------------------------------------------
 func Teleport_Menu_Any_Button_Cancel():
 	teleport_menu.hide()
@@ -9476,6 +9495,80 @@ func Teleport_Menu_Any_Button_Cancel():
 	singleton.Move_to_Button_by_Cancel(save_1_menu_teleport_button)
 	main_canvas_layer.nothing_cancel = func(): pass
 #-------------------------------------------------------------------------------
-func Set_Teleport_Information(_array:Array):
+func Set_Teleport_Information(_key:String, _value:Dictionary):
+	teleport_menu_information_id.text = "ID: ["+_key+"]"
 	teleport_menu_information_description_value.text = Blablabla()
 	teleport_menu_information_root.get_v_scroll_bar().value = 0
+#-------------------------------------------------------------------------------
+func Get_Current_Room_Node_Id(_node:Node) -> String:
+	var _room_name: String = Get_Current_Room_Id()
+	var _node_name: String = current_room.get_path_to(_node)
+	var _room_and_node_id: String = _room_name+"/"+_node_name
+	#-------------------------------------------------------------------------------
+	return _room_and_node_id
+#-------------------------------------------------------------------------------
+func Get_Current_Room_Id() -> String:
+	var _room_name: String = current_room.scene_file_path.get_file().trim_suffix('.tscn')
+	return _room_name
+#-------------------------------------------------------------------------------
+func Teleport_Menu_Button_Submit(_value:Dictionary):
+	pause_menu_panel.hide()
+	teleport_menu.hide()
+	singleton.Destroy_Button_Array(teleport_menu_button_array)
+	save_0_menu.hide()
+	singleton.Common_Submited()
+	main_canvas_layer.nothing_cancel = func(): pass
+	#-------------------------------------------------------------------------------
+	current_room.queue_free()
+	Teleport_to_SaveSpot_Dictionary(_value)
+	#-------------------------------------------------------------------------------
+	next_signal.emit()
+#-------------------------------------------------------------------------------
+func Get_Can_Player_Interact() -> bool:
+	return player_characterbody2d_can_interact
+#-------------------------------------------------------------------------------
+func Set_Can_Player_Interact(_b:bool):
+	player_characterbody2d_can_interact = _b
+	player_characterbody2d_collider.set_deferred("disabled", !_b)
+#-------------------------------------------------------------------------------
+func Warp_from_One_Room_to_Another(_room_name:String, _warp_path:NodePath, _direction:Vector2):
+	if(!Get_Can_Player_Interact()):
+		return
+	#-------------------------------------------------------------------------------
+	Set_Can_Player_Interact(false)
+	#-------------------------------------------------------------------------------
+	var _room_path: String = "res://Nodes/Prefabs/Rooms/"+_room_name+".tscn"
+	var _room_new: Room_Script = load(_room_path).instantiate() as Room_Script
+	#-------------------------------------------------------------------------------
+	var _warp_node: Warp_Node = _room_new.get_node(_warp_path) as Warp_Node
+	#-------------------------------------------------------------------------------
+	Teleport_to_Room_Common(_room_new, _warp_node.offset.global_position, _direction)
+	#-------------------------------------------------------------------------------
+	Set_Can_Player_Interact(true)
+#-------------------------------------------------------------------------------
+func Teleport_to_Room_Common(_room_new:Room_Script, _global_position:Vector2, _direction:Vector2):
+	current_room.queue_free()
+	#-------------------------------------------------------------------------------
+	world_2d.call_deferred("add_child", _room_new)
+	current_room = _room_new
+	#-------------------------------------------------------------------------------
+	anim_dir = _direction
+	#-------------------------------------------------------------------------------
+	Player_Anim_Idle_1(ally_character_party[0], _direction)
+	ally_character_party[0].is_moving = false
+	ally_character_party[0].position = Vector2.ZERO
+	#-------------------------------------------------------------------------------
+	player_characterbody2d.global_position = _global_position
+	#-------------------------------------------------------------------------------
+	for _i in range(1, ally_character_party.size()):
+		Player_Anim_Idle_1(ally_character_party[_i], _direction)
+		ally_character_party[_i].is_moving = false
+		ally_character_party[_i].global_position = _global_position
+	#-------------------------------------------------------------------------------
+	Set_Room(current_room)
+	Camera_Set_Target_Position()
+	#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
+func Set_Current_Room_Name_in_Corner():
+	debug_room_name_label.text = "ID: ["+Get_Current_Room_Id()+"]"
+#-------------------------------------------------------------------------------

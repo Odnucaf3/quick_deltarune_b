@@ -17,7 +17,7 @@ anchor_bottom = 0.5
 offset_left = -472.0
 offset_top = -88.0
 offset_right = 472.0
-offset_bottom = 88.0
+offset_bottom = 76.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_cjild")
@@ -41,18 +41,17 @@ theme_override_constants/margin_bottom = 4
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=438642787]
 layout_mode = 2
 
-[node name="Control" type="Control" parent="MarginContainer/HBoxContainer" unique_id=1242621677]
+[node name="Control" type="Control" parent="MarginContainer/HBoxContainer" unique_id=934301425]
 layout_mode = 2
 size_flags_horizontal = 3
-mouse_filter = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/Control" unique_id=1055077672]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
+anchors_preset = 9
 anchor_bottom = 1.0
-grow_horizontal = 2
+offset_right = 356.0
 grow_vertical = 2
+size_flags_horizontal = 3
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
@@ -62,8 +61,9 @@ theme_override_constants/margin_bottom = 15
 layout_mode = 2
 size_flags_vertical = 1
 text = "Save Slot #1
-Time: 2:00:00
-Completed: 100%"
+* Time: 2:00:00
+* Place: The land of the Lost Souls
+* Completed: 100%"
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=2047853799]
 layout_mode = 2

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bs1tp7ipd6xxs"]
+
+[ext_resource type="PackedScene" uid="uid://dkil7p5hd0ndd" path="res://Nodes/Prefabs/Rooms/room_debug.tscn" id="1_u0spn"]
+[ext_resource type="PackedScene" uid="uid://bnlk1i2qotjbw" path="res://Nodes/Prefabs/Rooms/room_debug_2.tscn" id="2_e3625"]
+[ext_resource type="PackedScene" uid="uid://b2xanrgdmhhlk" path="res://Nodes/Prefabs/Rooms/room_debug_3.tscn" id="45_vy162"]
+[ext_resource type="PackedScene" uid="uid://dybybvj43uid8" path="res://Nodes/Prefabs/Rooms/room_debug_4.tscn" id="46_y1dup"]
+
+[node name="whole_map" type="Node2D" unique_id=1392574616]
+
+[node name="room_debug" parent="." unique_id=1364586526 instance=ExtResource("1_u0spn")]
+
+[node name="room_debug_2" parent="." unique_id=1454484297 instance=ExtResource("2_e3625")]
+
+[node name="room_debug_3" parent="." unique_id=1151504224 instance=ExtResource("45_vy162")]
+
+[node name="room_debug_4" parent="." unique_id=1637795438 instance=ExtResource("46_y1dup")]

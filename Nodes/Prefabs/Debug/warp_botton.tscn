@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ihb8llx06ebx"]
+
+[ext_resource type="Script" uid="uid://bn5ig5p3vflvy" path="res://Scripts/Prefabs/warp_node.gd" id="1_uhtbr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bp7gi"]
+size = Vector2(144, 48)
+
+[node name="warp_botton" type="Node2D" unique_id=297259107 node_paths=PackedStringArray("area2d", "offset")]
+script = ExtResource("1_uhtbr")
+room_name = "room_debug_2"
+savespot_path = "warp_top"
+area2d = NodePath("Area2D")
+offset = NodePath("Marker2D")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=832004661]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1692016484]
+shape = SubResource("RectangleShape2D_bp7gi")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=16015297]
+position = Vector2(0, -40)

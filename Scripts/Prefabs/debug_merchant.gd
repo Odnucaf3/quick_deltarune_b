@@ -40,7 +40,7 @@ func Interaction():
 			await singleton.game_system.Dialogue_with_Face(_player_1_character_resource, "* Quiero Comprar.")
 			await singleton.game_system.Dialogue_with_Face(character_node.character_resource, "* Ok, te muestro lo que tengo.")
 			singleton.game_system.Dialogue_Close()
-			await singleton.game_system.Open_Market(interactable.name, item_consumable_array, item_equip_array, item_key_array)
+			await singleton.game_system.Open_Market(self, item_consumable_array, item_equip_array, item_key_array)
 			#-------------------------------------------------------------------------------
 			singleton.game_system.Dialogue_Open()
 			await singleton.game_system.Dialogue_with_Face(character_node.character_resource, "* Gracias, vuelva Pronto.")

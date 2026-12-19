@@ -54,6 +54,3 @@ class_name Status_Resource
 #	x=hold,y=cooldown,z=tp_cost
 @export var modifie_skill_resource_dictionary: Dictionary[Action_Resource, Vector3i]
 #-------------------------------------------------------------------------------
-func _init():
-	resource_local_to_scene = false
-#-------------------------------------------------------------------------------

@@ -5,6 +5,3 @@ class_name Status_Serializable
 var skill_serializable_array: Array[Action_Serializable]
 @export var turns: int = 1
 #-------------------------------------------------------------------------------
-func _init():
-	resource_local_to_scene = true
-#-------------------------------------------------------------------------------

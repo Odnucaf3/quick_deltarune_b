@@ -733,7 +733,7 @@ func SaveCurrent_SaveData_Json():
 func Save_SaveData_Json(_saveData:Dictionary, _index:int):
 	DirAccess.make_dir_absolute(saveData_path)
 	#-------------------------------------------------------------------------------
-	var _jsonString :String = JSON.stringify(_saveData)
+	var _jsonString :String = JSON.stringify(_saveData, "\t")
 	#-------------------------------------------------------------------------------
 	var _jsonFile: FileAccess = FileAccess.open(Get_SaveDataPath_Json(_index),FileAccess.WRITE)
 	_jsonFile.store_line(_jsonString)
@@ -803,6 +803,10 @@ func Show_SaveData_Informaiton(_save_index:int, _label:Label, _face_array:Array[
 		var _s: String = "Save Slot ["+str(_save_index)+"]"
 		_s += "\n"
 		_s += "* Time: 99:99:99"
+		_s += "\n"
+		var _current_save_spot: Dictionary = _save.get("current_save_spot", {})
+		var _room: String = _current_save_spot.get("room_prefab", "").get_file().trim_suffix('.tscn')
+		_s += "* Place: " +_room+"."
 		_s += "\n"
 		_s += "* Completed: 100%"
 		#-------------------------------------------------------------------------------

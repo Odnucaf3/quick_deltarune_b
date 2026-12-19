@@ -49,6 +49,3 @@ enum FIGHTER_CLASS{NONE, HEROE, WARRIOR, MAGICIAN, PRIEST}
 @export_category("Skills")
 @export var add_skill_resource_array: Array[Action_Resource]
 #-------------------------------------------------------------------------------
-func _init():
-	resource_local_to_scene = false
-#-------------------------------------------------------------------------------
