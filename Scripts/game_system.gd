@@ -85,7 +85,11 @@ var lock_on_offset: Vector2 = Vector2(30, -15)
 @export var player_characterbody2d: CharacterBody2D
 @export var player_characterbody2d_collider: CollisionShape2D
 var player_characterbody2d_can_interact: bool = true
-var player_starting_position: Vector2
+#-------------------------------------------------------------------------------
+var saved_room_path: String
+var saved_save_spot_path: String
+var saved_global_position: Vector2
+#-------------------------------------------------------------------------------
 @export var player_interactable_by_action_area2d: Area2D
 @export var player_interactable_by_action_collider: CollisionShape2D
 var isSlowMotion: bool = false
@@ -510,7 +514,6 @@ func _ready() -> void:
 	Pause_Off_1()
 	main_canvas_layer.show()
 	background_canvas_layer.show()
-	player_starting_position = player_characterbody2d.global_position
 	#-------------------------------------------------------------------------------
 	black_screen_override.show()
 	battle_box.hide()
@@ -945,7 +948,7 @@ func PauseMenu_Close():
 func Create_Fighter_Button(_fighter_node:Fighter_Node) -> Fighter_Button:
 	var _party_button: Fighter_Button = fighter_button_prefab.instantiate() as Fighter_Button
 	#-------------------------------------------------------------------------------
-	var _character_resource: Character_Resource = _fighter_node.character_resource
+	var _character_resource: Character_Resource = _fighter_node.character_node.character_resource
 	var _fighter_serializable: Fighter_Serializable = _fighter_node.fighter_serializable
 	#-------------------------------------------------------------------------------
 	_party_button.face.texture = _character_resource.face
@@ -1083,7 +1086,7 @@ func Pause_Menu_Statistics_Fighter_Button_Submit(_fighter_index:int):
 	var _fighter_serializable: Fighter_Serializable = _fighter_node.fighter_serializable
 	var _cancel:Callable = func():Pause_Statistics_Menu_Main_Button_Cancel(_fighter_index)
 	#-------------------------------------------------------------------------------
-	Pause_Statistics_Menu_Set(_fighter_node.character_resource, _fighter_serializable, _cancel)
+	Pause_Statistics_Menu_Set(_fighter_node.character_node.character_resource, _fighter_serializable, _cancel)
 	statistics_menu_information_root.get_v_scroll_bar().value = 0
 #-------------------------------------------------------------------------------
 func Pause_Menu_Statistics_Fighter_Button_Cancel():
@@ -4308,7 +4311,7 @@ func Set_Idiome():
 	for _i in ally_button_array.size():
 		#-------------------------------------------------------------------------------
 		if(ally_button_array[_i] != null):
-			var _character_resource: Character_Resource = ally_fighter_party[_i].character_resource
+			var _character_resource: Character_Resource = ally_fighter_party[_i].character_node.character_resource
 			Fighter_Button_Set_Information_and_Idiome(ally_button_array[_i], _character_resource, ally_fighter_party[_i].fighter_serializable)
 		#-------------------------------------------------------------------------------
 	#-------------------------------------------------------------------------------
@@ -4405,10 +4408,10 @@ func AnimationTree_StateMachine_Reply(_animation_tree:AnimationTree, _state_mach
 func Face_Fighter_Left(_user:Fighter_Node, _b:bool):
 	#-------------------------------------------------------------------------------
 	if(_b):
-		_user.pivot.scale.x = -1
+		_user.character_node.pivot.scale.x = -1
 	#-------------------------------------------------------------------------------
 	else:
-		_user.pivot.scale.x = 1
+		_user.character_node.pivot.scale.x = 1
 	#-------------------------------------------------------------------------------
 	_user.is_facing_left = _b
 #-------------------------------------------------------------------------------
@@ -4445,6 +4448,9 @@ func Debug_Information() -> void:
 	_s += "Enemy Bullets Enabled: " + str(enabled_enemy_bullets_array.size())+"\n"
 	_s += "Enemy Bullets Disabled: " + str(disabled_enemy_bullets_array.size())+"\n"
 	_s += "-------------------------------------------------------\n"
+	_s += "Saved Room path: " + saved_room_path+"\n"
+	_s += "Saved Save Spot Path: " + saved_save_spot_path+"\n"
+	_s += "Saved Global Position: " + str(saved_global_position)+"\n"
 	debug_label.text = _s
 #-------------------------------------------------------------------------------
 func Get_Alive_Fighter_and_Actions_Text(_name:String, _fighter_node_array:Array[Fighter_Node]) ->String:
@@ -4510,7 +4516,7 @@ func B_Dialogue_Test():
 	Dialogue_Enter()
 	await Seconds(0.3)
 	Dialogue_Open()
-	var _character: Character_Resource = ally_fighter_party[0].character_resource
+	var _character: Character_Resource = ally_fighter_party[0].character_node.character_resource
 	await Dialogue_with_Face(_character, "* Hello, this is a B test dialogue.")
 	await Dialogue("* This dialogue text, uses Tweens [delay=5] instead of loops.")
 	await Dialogue_with_Face(_character, "* And now... im gonna test if this is better or the other.")
@@ -5476,11 +5482,9 @@ func Set_Fighter_Before_Battle(_fighter_node_array:Array[Fighter_Node]):
 		#-------------------------------------------------------------------------------
 		Set_Fighter_Status_UI_in_Battle(_fighter_node_array[_i])
 		#-------------------------------------------------------------------------------
-		_fighter_ui.global_position = Get_Position_in_Canvas_Layer(_fighter_node_array[_i].global_position)
-		#-------------------------------------------------------------------------------
-		var _character_resource: Character_Resource = _fighter_node_array[_i].character_resource
+		var _character_resource: Character_Resource = _fighter_node_array[_i].character_node.character_resource
 		var _name: String = Get_Tr_Character_Name(_character_resource)
-		var _level: String = "[Lv."+str(_fighter_node_array[_i].fighter_serializable_in_battle.level)+"]"
+		var _level: String = "[Nv."+str(_fighter_node_array[_i].fighter_serializable_in_battle.level)+"]"
 		_fighter_ui.button.text = "  "+_name+" "+_level+"  "
 		#-------------------------------------------------------------------------------
 		_fighter_ui.button.show()
@@ -5547,15 +5551,13 @@ func Set_All_Fighters_Position_Common(_x1:float, _x2:float, _y1:float, _y2:float
 		var _y: float = camera_size.y * (_y1 + (_i+1) * _ally_dy)
 		#-------------------------------------------------------------------------------
 		var _final_position: Vector2 = _camera_center + Vector2(_x, _y)
-		var _final_position_ui: Vector2 = Get_Position_in_Canvas_Layer(_final_position)
 		#-------------------------------------------------------------------------------
 		_tween.parallel().tween_property(ally_fighter_party[_i], "global_position", _final_position, _timer)
-		_tween.parallel().tween_property(ally_fighter_party[_i].fighter_ui, "global_position", _final_position_ui, _timer)
 	#-------------------------------------------------------------------------------
 	var _enemy_dx: float = (_x2-_x1) / (enemy_fighter_party.size()+1)
 	var _enemy_dy: float = (_y2-_y1) / (enemy_fighter_party.size()+1)
 	#-------------------------------------------------------------------------------
-	for _i in enemy_fighter_party.size():	
+	for _i in enemy_fighter_party.size():
 		Face_Fighter_Left(enemy_fighter_party[_i], true)
 		#-------------------------------------------------------------------------------
 		enemy_fighter_party[_i].z_index = battle_layer
@@ -5565,10 +5567,8 @@ func Set_All_Fighters_Position_Common(_x1:float, _x2:float, _y1:float, _y2:float
 		var _y: float = camera_size.y * (_y1 + (_i+1) * _enemy_dy)
 		#-------------------------------------------------------------------------------
 		var _final_position: Vector2 = _camera_center + Vector2(_x, _y)
-		var _final_position_ui: Vector2 = Get_Position_in_Canvas_Layer(_final_position)
 		#-------------------------------------------------------------------------------
 		_tween.parallel().tween_property(enemy_fighter_party[_i], "global_position", _final_position, _timer)
-		_tween.parallel().tween_property(enemy_fighter_party[_i].fighter_ui, "global_position", _final_position_ui, _timer)
 	#-------------------------------------------------------------------------------
 	await _tween.finished
 #-------------------------------------------------------------------------------
@@ -5642,56 +5642,56 @@ func Play_Fighter_Animation_Attack_Weapon(_fighter_node:Fighter_Node):
 		match(_weeapon.myWEAPON_TYPE):
 			#-------------------------------------------------------------------------------
 			Equip_Resource.WEAPON_TYPE.NONE:
-				await AnimationTree_StateMachine_Set(_fighter_node.animation_tree, state_machine_layer_1, "Attack_Hand")
+				await AnimationTree_StateMachine_Set(_fighter_node.character_node.animation_tree, state_machine_layer_1, "Attack_Hand")
 			#-------------------------------------------------------------------------------
 			Equip_Resource.WEAPON_TYPE.DAGGER:
-				await AnimationTree_StateMachine_Set(_fighter_node.animation_tree, state_machine_layer_1, "Attack_Dagger")
+				await AnimationTree_StateMachine_Set(_fighter_node.character_node.animation_tree, state_machine_layer_1, "Attack_Dagger")
 			#-------------------------------------------------------------------------------
 			Equip_Resource.WEAPON_TYPE.SWORD:
-				await AnimationTree_StateMachine_Set(_fighter_node.animation_tree, state_machine_layer_1, "Attack_Sword")
+				await AnimationTree_StateMachine_Set(_fighter_node.character_node.animation_tree, state_machine_layer_1, "Attack_Sword")
 			#-------------------------------------------------------------------------------
 			Equip_Resource.WEAPON_TYPE.MAZE:
-				await AnimationTree_StateMachine_Set(_fighter_node.animation_tree, state_machine_layer_1, "Attack_Maze")
+				await AnimationTree_StateMachine_Set(_fighter_node.character_node.animation_tree, state_machine_layer_1, "Attack_Maze")
 			#-------------------------------------------------------------------------------
 			Equip_Resource.WEAPON_TYPE.STAFF:
-				await AnimationTree_StateMachine_Set(_fighter_node.animation_tree, state_machine_layer_1, "Attack_Staff")
+				await AnimationTree_StateMachine_Set(_fighter_node.character_node.animation_tree, state_machine_layer_1, "Attack_Staff")
 			#-------------------------------------------------------------------------------
 		#-------------------------------------------------------------------------------
 	#-------------------------------------------------------------------------------
 	else:
-		await AnimationTree_StateMachine_Set(_fighter_node.animation_tree, state_machine_layer_1, "Attack_Hand")
+		await AnimationTree_StateMachine_Set(_fighter_node.character_node.animation_tree, state_machine_layer_1, "Attack_Hand")
 	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
 func Play_Fighter_Animation_Cast(_fighter_node:Fighter_Node):
-	await AnimationTree_StateMachine_Set(_fighter_node.animation_tree, state_machine_layer_1, "Cast")
+	await AnimationTree_StateMachine_Set(_fighter_node.character_node.animation_tree, state_machine_layer_1, "Cast")
 #-------------------------------------------------------------------------------
 func Play_Fighter_Animation_Idle(_fighter_node:Fighter_Node):
-	AnimationTree_StateMachine_Set(_fighter_node.animation_tree, state_machine_layer_1, "Idle")
+	AnimationTree_StateMachine_Set(_fighter_node.character_node.animation_tree, state_machine_layer_1, "Idle")
 #-------------------------------------------------------------------------------
 func Play_Fighter_Animation_Charge(_fighter_node:Fighter_Node):
-	AnimationTree_StateMachine_Set(_fighter_node.animation_tree, state_machine_layer_1, "Charge")
+	AnimationTree_StateMachine_Set(_fighter_node.character_node.animation_tree, state_machine_layer_1, "Charge")
 #-------------------------------------------------------------------------------
 func Play_Fighter_Animation_Casting(_fighter_node:Fighter_Node):
-	AnimationTree_StateMachine_Set(_fighter_node.animation_tree, state_machine_layer_1, "Casting")
+	AnimationTree_StateMachine_Set(_fighter_node.character_node.animation_tree, state_machine_layer_1, "Casting")
 #-------------------------------------------------------------------------------
 func Play_Fighter_Animation_Guard(_fighter_node:Fighter_Node):
-	AnimationTree_StateMachine_Set(_fighter_node.animation_tree, state_machine_layer_1, "Guard")
+	AnimationTree_StateMachine_Set(_fighter_node.character_node.animation_tree, state_machine_layer_1, "Guard")
 #-------------------------------------------------------------------------------
 func Play_Fighter_Animation_Hurt(_fighter_node:Fighter_Node):
 	#-------------------------------------------------------------------------------
 	if(Has_Status_Guard(_fighter_node.fighter_serializable_in_battle)):
-		AnimationTree_StateMachine_Set(_fighter_node.animation_tree, state_machine_layer_1, "Hurt_2")
+		AnimationTree_StateMachine_Set(_fighter_node.character_node.animation_tree, state_machine_layer_1, "Hurt_2")
 	#-------------------------------------------------------------------------------
 	else:
-		AnimationTree_StateMachine_Set(_fighter_node.animation_tree, state_machine_layer_1, "Hurt_2")
+		AnimationTree_StateMachine_Set(_fighter_node.character_node.animation_tree, state_machine_layer_1, "Hurt_2")
 	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
 func Play_Fighter_Animation_Heal(_fighter_node:Fighter_Node):
-	AnimationTree_StateMachine_Set(_fighter_node.animation_tree, "override_StateMachine/", "Heal")
-	AnimationTree_OneShot_Set(_fighter_node.animation_tree, "Heal_OneShot/", true)
+	AnimationTree_StateMachine_Set(_fighter_node.character_node.animation_tree, "override_StateMachine/", "Heal")
+	AnimationTree_OneShot_Set(_fighter_node.character_node.animation_tree, "Heal_OneShot/", true)
 #-------------------------------------------------------------------------------
 func Play_Fighter_Animation_Down(_fighter_node:Fighter_Node):
-	AnimationTree_StateMachine_Set(_fighter_node.animation_tree, state_machine_layer_1, "Down")
+	AnimationTree_StateMachine_Set(_fighter_node.character_node.animation_tree, state_machine_layer_1, "Down")
 #-------------------------------------------------------------------------------
 func Create_All_Fighter_UI():
 	#-------------------------------------------------------------------------------
@@ -5725,7 +5725,8 @@ func Create_Fighter_UI(_fighter_node:Fighter_Node, _fighter_ui_prefab:PackedScen
 	singleton.Destroy_Childrens(_fighter_ui.status_ui_container)
 	#-------------------------------------------------------------------------------
 	_fighter_node.fighter_ui = _fighter_ui
-	battle_ui.add_child(_fighter_ui)
+	_fighter_ui.scale = Vector2.ONE/camera.zoom
+	_fighter_node.character_node.add_child(_fighter_ui)
 #-------------------------------------------------------------------------------
 #endregion
 #-------------------------------------------------------------------------------
@@ -5862,7 +5863,7 @@ func Enter_and_Retry_Battle_Common_1():
 	await Fade_Out_Override()
 	#-------------------------------------------------------------------------------
 	turn_counter = 1
-	tp = 50
+	tp = 10
 	Set_TP_Bar(tp)
 	Dialogue_Null()
 	dialogue_menu.show()
@@ -5907,6 +5908,8 @@ func You_Win_Fade_In():
 	Delete_All_Fighters_UI()
 	Hide_Fighters(ally_fighter_party)
 	Hide_Fighters(enemy_fighter_party)
+	#-------------------------------------------------------------------------------
+	Remove_Party_All_Status_in_Battle(ally_fighter_party)
 	#-------------------------------------------------------------------------------
 	Set_Fighter_After_Battle(ally_fighter_party)
 	#Set_Fighter_After_Battle(enemy_fighter_party)
@@ -5971,14 +5974,6 @@ func You_Escape_Fade_In():
 	Dialogue_Close()
 	Enable_Pause_Input()
 #-------------------------------------------------------------------------------
-func Move_Allies_and_Camera_to_Starting_Position():
-	Set_Ally_Party_Position(player_starting_position)
-	Player_Anim_Idle_0(ally_character_party[0], Vector2(0, -1))
-	ally_character_party[0].is_moving = false
-	ally_character_party[0].is_running = false
-	Player_Anim_Idle_1(ally_character_party[0], anim_dir)
-	Camera_Set_Target_Position()
-#-------------------------------------------------------------------------------
 func Escape_Common():
 	is_in_dialogue = false
 	battle_background_root.hide()
@@ -5991,6 +5986,7 @@ func Escape_Common():
 	Hide_Fighters(ally_fighter_party)
 	Hide_Fighters(enemy_fighter_party)
 	#-------------------------------------------------------------------------------
+	#Remove_Party_All_Status_in_Battle(ally_fighter_party)
 	#Set_Fighter_After_Battle(ally_fighter_party)
 	#Set_Fighter_After_Battle(enemy_fighter_party)
 	#-------------------------------------------------------------------------------
@@ -6264,12 +6260,10 @@ func Step_Forward_Common(_user:Fighter_Node, _offset_x:float):
 	var _timer: float = 0.15
 	#-------------------------------------------------------------------------------
 	var _final_position: Vector2 = Vector2(_offset_x, 0)
-	var _final_position_ui: Vector2 = _final_position * camera.zoom
 	#-------------------------------------------------------------------------------
 	var _tween: Tween = create_tween()
 	#-------------------------------------------------------------------------------
-	_tween.parallel().tween_property(_user.pivot, "position", _final_position, _timer)
-	_tween.parallel().tween_property(_user.fighter_ui.pivot, "position", _final_position_ui, _timer)
+	_tween.parallel().tween_property(_user.character_node, "position", _final_position, _timer)
 	#-------------------------------------------------------------------------------
 	await _tween.finished
 #-------------------------------------------------------------------------------
@@ -6290,7 +6284,7 @@ func Play_Action_Animation(_animation_prefab:PackedScene, _target:Fighter_Node):
 	if(_animation_prefab != null):
 		var _animation_node: Action_Effect = _animation_prefab.instantiate() as Action_Effect
 		world_2d.add_child(_animation_node)
-		_animation_node.global_position = _target.pivot.global_position
+		_animation_node.global_position = _target.character_node.pivot.global_position
 		_animation_node.z_index = battle_layer + 1
 		_animation_node.animation_player.play("RESET")
 		await _animation_node.animation_player.animation_finished
@@ -6317,7 +6311,7 @@ func Fail_Action_for_Lack_of_TP(_user:Fighter_Node):
 	await Seconds(0.3)
 #-------------------------------------------------------------------------------
 func Fail_Action_for_Lack_of_Action(_user:Fighter_Node):
-	var _character_resource: Character_Resource = _user.character_resource
+	var _character_resource: Character_Resource = _user.character_node.character_resource
 	var _user_name: String = Get_Tr_Character_Name(_character_resource)
 	var _s: String = "* "+Text_Color_Yellow(_user_name)+" no pude hacer una acción."
 	await Dialogue_Override(_s)
@@ -6571,7 +6565,7 @@ func B_Set_RPG_Calculation_3_Part_2(_user:Fighter_Node, _target:Fighter_Node, _v
 #-------------------------------------------------------------------------------
 func Flying_PopUp_Miss(_user:Fighter_Node):
 	Flying_PopUp(_user, "Miss")
-	AnimationTree_StateMachine_Set(_user.animation_tree, state_machine_layer_1, "Miss")
+	AnimationTree_StateMachine_Set(_user.character_node.animation_tree, state_machine_layer_1, "Miss")
 	singleton.Play_SFX_Miss()
 #-------------------------------------------------------------------------------
 func B_Set_RPG_Calculation_2(_user:Fighter_Node, _target:Fighter_Node, _value:int, _affinity:int, _elemental:Action_Resource.ELEMENT, _effect:Action_Resource.EFFECT, _can_critic:bool, _remove_status_dictionary: Dictionary[StringName, int], _add_status_dictionary: Dictionary[StringName, int]):
@@ -6919,7 +6913,7 @@ func Down_Effect(_fighter_array:Array[Fighter_Node], _index: int):
 	Play_Fighter_Animation_Down(_fighter_node)
 	#-------------------------------------------------------------------------------
 	#_fighter_node.fighter_ui.hp_root.hide()
-	await _fighter_node.animation_tree.animation_finished
+	await _fighter_node.character_node.animation_tree.animation_finished
 	#-------------------------------------------------------------------------------
 	if(_fighter_node.disapears_after_death):
 		was_fighter_removed_from_battle = true
@@ -6960,6 +6954,12 @@ func Has_Status_Guard(_fighter_serializable: Fighter_Serializable) -> bool:
 	#-------------------------------------------------------------------------------
 	return false
 #-------------------------------------------------------------------------------
+func Remove_Party_All_Status_in_Battle(_fighter_Node_array: Array[Fighter_Node]):
+	#-------------------------------------------------------------------------------
+	for _i in _fighter_Node_array.size():
+		Remove_All_Status_in_Battle(_fighter_Node_array[_i].fighter_serializable_in_battle)
+	#-------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
 func Remove_All_Status_in_Battle(_fighter_serializable: Fighter_Serializable):
 	#-------------------------------------------------------------------------------
 	for _i in range(_fighter_serializable.status_serializable_array.size()-1,-1,-1):
@@ -6974,7 +6974,7 @@ func Flying_PopUp_Add_Down(_user: Fighter_Node):
 #endregion
 #-------------------------------------------------------------------------------
 func Show_Ally_Action(_fighter_node:Fighter_Node):
-	var _character_resource: Character_Resource = _fighter_node.character_resource
+	var _character_resource: Character_Resource = _fighter_node.character_node.character_resource
 	var _user_name: String = Get_Tr_Character_Name(_character_resource)
 	var _s: String = "* "+Text_Color_Yellow(_user_name)+" utiliza "
 	#-------------------------------------------------------------------------------
@@ -7033,7 +7033,7 @@ func Get_Target_Name(_target:Fighter_Node) -> String:
 		_s = "Nadie."
 	#-------------------------------------------------------------------------------
 	else:
-		var _character_resource: Character_Resource = _target.character_resource
+		var _character_resource: Character_Resource = _target.character_node.character_resource
 		var _target_name:String = Get_Tr_Character_Name(_character_resource)
 		_s = _target_name
 	#-------------------------------------------------------------------------------
@@ -7933,7 +7933,7 @@ func Battle_Menu_Statistics_Target_Button_Submit(_button:Button, _user:Fighter_N
 	statistics_menu.show()
 	var _cancel:Callable = func():Battle_Menu_Statistics_Menu_Button_Cancel(_button, _user)
 	main_canvas_layer.nothing_cancel = _cancel
-	Pause_Statistics_Menu_Set(_target.character_resource, _target.fighter_serializable_in_battle, _cancel)
+	Pause_Statistics_Menu_Set(_target.character_node.character_resource, _target.fighter_serializable_in_battle, _cancel)
 	statistics_menu_information_root.get_v_scroll_bar().value = 0
 	singleton.Move_to_Button_by_Submit(statistics_menu_button_0)
 #-------------------------------------------------------------------------------
@@ -8012,7 +8012,8 @@ func Get_Position_in_Canvas_Layer(_global_position:Vector2) -> Vector2:
 #endregion
 #-------------------------------------------------------------------------------
 func Lock_On(_target: Fighter_Node):
-	lock_on.show()
+	#lock_on.show()
+	lock_on.hide()
 	lock_on_animation_player.play("Idle")
 	lock_on.global_position = _target.global_position + Vector2(0, lock_on_offset.y)
 	#-------------------------------------------------------------------------------
@@ -8627,7 +8628,8 @@ func Player_Recieve_Bullet_Damage(_bullet:Bullet_Node, _user:Fighter_Node):
 	var _add_status: Dictionary[StringName, int] = {}
 	#-------------------------------------------------------------------------------
 	var _alive_target_array:Array[Fighter_Node] = Get_Alive_Fighter_Party_in_Battle(ally_fighter_party)
-	var _target_type: Action_Resource.TARGET = Action_Resource.TARGET.ENEMY_RANDOM
+	#var _target_type: Action_Resource.TARGET = Action_Resource.TARGET.ENEMY_RANDOM
+	var _target_type: Action_Resource.TARGET = Action_Resource.TARGET.ENEMY_ALL
 	#-------------------------------------------------------------------------------
 	match(_target_type):
 		Action_Resource.TARGET.ENEMY_1:
@@ -8897,7 +8899,7 @@ func Spawn_Label_in_User_2(_user:Fighter_Node, _is_enemy:bool, _index:int) -> Po
 	else:
 		_popup = ally_pop_up_prefab.instantiate() as Pop_Up_Node
 	#-------------------------------------------------------------------------------
-	var _global_position: Vector2 = _user.pivot.global_position
+	var _global_position: Vector2 = _user.character_node.pivot.global_position
 	_popup.label.add_theme_font_size_override("font_size", 24)
 	_global_position.y -= 6.0 * camera.zoom.y * float(_index)
 	_popup.scale = Vector2.ONE/ camera.zoom
@@ -9079,7 +9081,6 @@ func Stage1_Fire1():
 		#-------------------------------------------------------------------------------
 		for _i in _enemy_party_alive.size():
 			_tween.tween_callback(func():
-				#Animation_StateMachine(_enemy_party_alive[_i].animation_tree, "Base_StateMachine/", "Shot")
 				var _damage: int = 20
 				Stage1_Fire1_Bullet1(_enemy_party_alive[_i], _i, _damage, Action_Resource.ATRIBUTE.MAGICAL, Action_Resource.ELEMENT.EARTH, _mirror)
 			)
@@ -9171,7 +9172,7 @@ func Generic_Battle_Loop(_array_fighter_array:Array[Fighter_Node], _callable:Cal
 				#-------------------------------------------------------------------------------
 				LOSE_STATE.YOU_ESCAPE_TO_SAVEPOINT:
 					await You_Escape_Fade_Out()
-					await Move_Allies_and_Camera_to_Starting_Position()
+					Go_To_SaveSpot_When_You_Lose()
 					await You_Escape_Fade_In()
 				#-------------------------------------------------------------------------------
 				LOSE_STATE.YOU_GIVE_UP:
@@ -9290,11 +9291,25 @@ func Load_All_Data():
 		#-------------------------------------------------------------------------------
 		Set_Party_Equip_at_the_Start(ally_fighter_party)
 		#-------------------------------------------------------------------------------
-		#Save_All_Data("player_starting_position")
+		saved_room_path = current_room.scene_file_path
+		saved_save_spot_path = ""
+		saved_global_position = player_characterbody2d.global_position
+		#Save_All_Data("saved_global_position")
 		#-------------------------------------------------------------------------------
 		#singleton.SaveCurrent_SaveData_Json()
 	#-------------------------------------------------------------------------------
 	Set_Fighter_0()
+#-------------------------------------------------------------------------------
+func Go_To_SaveSpot_When_You_Lose():
+	var _room_new: Room_Script = load(saved_room_path).instantiate() as Room_Script
+	#-------------------------------------------------------------------------------
+	if(saved_save_spot_path != ""):
+		var _save_spot: SaveSpot_Node = _room_new.get_node(saved_save_spot_path as NodePath) as SaveSpot_Node
+		Teleport_to_Room_Common(_room_new, _save_spot.offset.global_position, Vector2(0, 1))
+	#-------------------------------------------------------------------------------
+	else:
+		Teleport_to_Room_Common(_room_new, saved_global_position, Vector2(0, 1))
+	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
 func Load_Current_SaveSpot():
 	var _dictionary: Dictionary = singleton.currentSaveData_Json.get("current_save_spot", {})
@@ -9306,6 +9321,9 @@ func Teleport_to_SaveSpot_Dictionary(_dictionary: Dictionary):
 	#-------------------------------------------------------------------------------
 	var _save_spot_path: NodePath = _dictionary.get("save_spot", "")
 	var _save_spot: SaveSpot_Node = _room_new.get_node(_save_spot_path) as SaveSpot_Node
+	#-------------------------------------------------------------------------------
+	saved_room_path = _room_path
+	saved_save_spot_path = _save_spot_path as String
 	#-------------------------------------------------------------------------------
 	Teleport_to_Room_Common(_room_new, _save_spot.offset.global_position, Vector2(0, 1))
 #-------------------------------------------------------------------------------
@@ -9388,7 +9406,11 @@ func Show_Current_Save_Data():
 #-------------------------------------------------------------------------------
 func Save_1_Menu_Set(_save_spot:SaveSpot_Node):
 	pause_menu_panel.show()
+	#-------------------------------------------------------------------------------
 	Add_SaveSpot_Dictionary(_save_spot)
+	saved_room_path = current_room.scene_file_path
+	saved_save_spot_path = current_room.get_path_to(_save_spot) as String
+	#-------------------------------------------------------------------------------
 	Show_Current_Save_Data()
 	#-------------------------------------------------------------------------------
 	save_0_menu.show()
@@ -9571,4 +9593,13 @@ func Teleport_to_Room_Common(_room_new:Room_Script, _global_position:Vector2, _d
 #-------------------------------------------------------------------------------
 func Set_Current_Room_Name_in_Corner():
 	debug_room_name_label.text = "ID: ["+Get_Current_Room_Id()+"]"
+#-------------------------------------------------------------------------------
+func Get_Key_Dictionary_Value(_node:Node) -> int:
+	var _key: String = Get_Item_Script_ID(_node)
+	var _value: int = singleton.game_system.key_dictionary.get(_key, -1)
+	return _value
+#-------------------------------------------------------------------------------
+func Set_Key_Dictionary_Value(_node:Node, _value: int):
+	var _key: String = Get_Item_Script_ID(_node)
+	singleton.game_system.key_dictionary.set(_key, _value)
 #-------------------------------------------------------------------------------

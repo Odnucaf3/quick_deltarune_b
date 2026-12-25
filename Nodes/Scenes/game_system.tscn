@@ -26,9 +26,9 @@
 [ext_resource type="PackedScene" uid="uid://blqgcpcafrvkc" path="res://Nodes/Prefabs/Fighters/fighter_actor3_8.tscn" id="22_5rrxs"]
 [ext_resource type="Resource" uid="uid://blm178xewop8y" path="res://Resources/Keys/key_0.tres" id="22_en4w2"]
 [ext_resource type="PackedScene" uid="uid://bjsor4g3goyfi" path="res://Nodes/Prefabs/Fighters/fighter_actor2_7.tscn" id="23_jvut7"]
-[ext_resource type="PackedScene" uid="uid://8iy8u3lpjxn6" path="res://Nodes/Prefabs/Characters/character_actor3_8.tscn" id="24_5rrxs"]
-[ext_resource type="PackedScene" uid="uid://bfqheulypgfmg" path="res://Nodes/Prefabs/Characters/character_actor2_7.tscn" id="26_jvut7"]
-[ext_resource type="PackedScene" uid="uid://bdygb23nu78k5" path="res://Nodes/Prefabs/Characters/character_actor1_1.tscn" id="27_0ol08"]
+[ext_resource type="PackedScene" uid="uid://8iy8u3lpjxn6" path="res://Nodes/Prefabs/Characters/character_npc_actor3_8.tscn" id="24_5rrxs"]
+[ext_resource type="PackedScene" uid="uid://bfqheulypgfmg" path="res://Nodes/Prefabs/Characters/character_npc_actor2_7.tscn" id="26_jvut7"]
+[ext_resource type="PackedScene" uid="uid://bdygb23nu78k5" path="res://Nodes/Prefabs/Characters/character_npc_actor1_1.tscn" id="27_0ol08"]
 [ext_resource type="Script" uid="uid://bcch2fq7bh15d" path="res://Scripts/Resources/equip_serializable.gd" id="27_b6a3y"]
 [ext_resource type="Script" uid="uid://d3hprek0h2f38" path="res://Scripts/Prefabs/hitbox_node.gd" id="29_wunun"]
 [ext_resource type="Script" uid="uid://crnvc8j6ghppf" path="res://Scripts/canvas_layer.gd" id="31_en4w2"]
@@ -40,7 +40,7 @@
 [ext_resource type="Theme" uid="uid://cof2v378gb86t" path="res://Themes/tp_bar_theme.tres" id="35_4yjru"]
 [ext_resource type="PackedScene" uid="uid://tqfhaixo2dwx" path="res://Nodes/Prefabs/Fighters/fighter_actor1_1.tscn" id="35_n53vq"]
 [ext_resource type="Theme" uid="uid://dkaas12c836ew" path="res://Themes/tab_theme.tres" id="36_5668i"]
-[ext_resource type="PackedScene" uid="uid://dh35qte4xnkie" path="res://Nodes/Prefabs/Characters/character_actor1_8.tscn" id="36_altm3"]
+[ext_resource type="PackedScene" uid="uid://dh35qte4xnkie" path="res://Nodes/Prefabs/Characters/character_npc_actor1_8.tscn" id="36_altm3"]
 [ext_resource type="Texture2D" uid="uid://cpunk4hlu1ht6" path="res://Assets/rpg_maker_mv/img/battlebacks1/Sand.png" id="37_seov8"]
 [ext_resource type="Texture2D" uid="uid://c48s8jigbshfq" path="res://Assets/rpg_maker_mv/img/parallaxes/BlueSky.png" id="40_8m6hh"]
 [ext_resource type="Texture2D" uid="uid://irn8ptiey1uk" path="res://Assets/freebies_mv_ready_ace_icons/IconSet/IconSet_77.png" id="43_acn20"]
@@ -529,7 +529,7 @@ item_consumable_inventory = Array[ExtResource("54_brd8x")]([SubResource("Resourc
 item_equip_inventory = Array[ExtResource("27_b6a3y")]([SubResource("Resource_pbmux"), SubResource("Resource_8ld1n")])
 money_inventory = SubResource("Resource_hdd08")
 ally_fighter_party = [NodePath("World_2D/player_characterbody2d/fighter_actor1_1"), NodePath("World_2D/player_characterbody2d/fighter_actor1_8"), NodePath("World_2D/player_characterbody2d/fighter_actor2_7"), NodePath("World_2D/player_characterbody2d/fighter_actor3_8")]
-ally_character_party = [NodePath("World_2D/player_characterbody2d/character_actor1_1"), NodePath("World_2D/player_characterbody2d/character_actor1_8"), NodePath("World_2D/player_characterbody2d/character_actor2_7"), NodePath("World_2D/player_characterbody2d/character_actor3_8")]
+ally_character_party = [NodePath("World_2D/player_characterbody2d/character_npc_actor1_1"), NodePath("World_2D/player_characterbody2d/character_npc_actor1_8"), NodePath("World_2D/player_characterbody2d/character_npc_actor2_7"), NodePath("World_2D/player_characterbody2d/character_npc_actor3_8")]
 lock_on = NodePath("World_2D/lock_on")
 lock_on_animation_player = NodePath("World_2D/lock_on/AnimationPlayer")
 player_characterbody2d = NodePath("World_2D/player_characterbody2d")
@@ -778,7 +778,7 @@ dialogue_menu_audio = NodePath("main_canvas_layer/dialogue_menu/dialogue_menu_au
 dialogue_sfx_narrator = ExtResource("69_ggk8j")
 button_next = NodePath("main_canvas_layer/dialogue_menu/VBoxContainer/HBoxContainer/Control/button_next")
 save_0_menu = NodePath("main_canvas_layer/save_0_menu")
-save_0_menu_save_label = NodePath("main_canvas_layer/save_0_menu/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/Label")
+save_0_menu_save_label = NodePath("main_canvas_layer/save_0_menu/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Control/MarginContainer/Label")
 save_0_menu_save_face_array = [NodePath("main_canvas_layer/save_0_menu/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/TextureRect"), NodePath("main_canvas_layer/save_0_menu/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/TextureRect2"), NodePath("main_canvas_layer/save_0_menu/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/TextureRect3"), NodePath("main_canvas_layer/save_0_menu/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/TextureRect4")]
 save_0_menu_save_level_label = [NodePath("main_canvas_layer/save_0_menu/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/TextureRect/Label"), NodePath("main_canvas_layer/save_0_menu/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/TextureRect2/Label"), NodePath("main_canvas_layer/save_0_menu/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/TextureRect3/Label"), NodePath("main_canvas_layer/save_0_menu/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/TextureRect4/Label")]
 save_1_menu = NodePath("main_canvas_layer/save_0_menu/VBoxContainer/Control/save_1_menu")
@@ -900,11 +900,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 2013.9861
-offset_bottom = 1132.8672
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.5, 0.5)
 texture = ExtResource("55_ngqpa")
 expand_mode = 1
 stretch_mode = 1
@@ -916,11 +913,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 2013.9861
-offset_bottom = 1132.8672
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.5, 0.5)
 texture = ExtResource("55_ngqpa")
 expand_mode = 1
 stretch_mode = 1
@@ -946,6 +940,17 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("12_xm4vn")
 expand_mode = 1
+
+[node name="Panel" type="Panel" parent="World_2D/battle_background_root/Panel2" unique_id=2055649797]
+visible = false
+self_modulate = Color(0, 0, 0, 0.21568628)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qeicn")
 
 [node name="battle_background_dark_panel" type="Panel" parent="World_2D/battle_background_root" unique_id=615616082]
 self_modulate = Color(0, 0, 0, 0)
@@ -1027,15 +1032,15 @@ collision_layer = 2
 position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_3em1u")
 
-[node name="character_actor1_1" parent="World_2D/player_characterbody2d" unique_id=1234637241 instance=ExtResource("27_0ol08")]
+[node name="character_npc_actor1_1" parent="World_2D/player_characterbody2d" unique_id=1234637241 instance=ExtResource("27_0ol08")]
 
-[node name="character_actor1_8" parent="World_2D/player_characterbody2d" unique_id=1388025439 instance=ExtResource("36_altm3")]
+[node name="character_npc_actor1_8" parent="World_2D/player_characterbody2d" unique_id=1388025439 instance=ExtResource("36_altm3")]
 visible = false
 
-[node name="character_actor2_7" parent="World_2D/player_characterbody2d" unique_id=650441401 instance=ExtResource("26_jvut7")]
+[node name="character_npc_actor2_7" parent="World_2D/player_characterbody2d" unique_id=650441401 instance=ExtResource("26_jvut7")]
 visible = false
 
-[node name="character_actor3_8" parent="World_2D/player_characterbody2d" unique_id=957001427 instance=ExtResource("24_5rrxs")]
+[node name="character_npc_actor3_8" parent="World_2D/player_characterbody2d" unique_id=957001427 instance=ExtResource("24_5rrxs")]
 visible = false
 
 [node name="player_interactable_by_action_area2d" type="Area2D" parent="World_2D/player_characterbody2d" unique_id=1318832158]
@@ -4898,15 +4903,23 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="main_canvas_layer/save_0_menu/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1046310272]
+[node name="Control" type="Control" parent="main_canvas_layer/save_0_menu/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=113262075]
 layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="main_canvas_layer/save_0_menu/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Control" unique_id=1046310272]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 308.0
+grow_vertical = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="Label" type="Label" parent="main_canvas_layer/save_0_menu/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer" unique_id=2097277939]
+[node name="Label" type="Label" parent="main_canvas_layer/save_0_menu/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Control/MarginContainer" unique_id=2097277939]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1

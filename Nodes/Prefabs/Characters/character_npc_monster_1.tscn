@@ -6,7 +6,7 @@
 [ext_resource type="AnimationLibrary" uid="uid://r3f3d7dp0g40" path="res://Animation Players/character_0_animation_player.res" id="4_0c78r"]
 [ext_resource type="AnimationNodeBlendTree" uid="uid://ctq50mofvnv8d" path="res://Animation Trees/character_0_animation_tree.tres" id="5_n40fg"]
 
-[node name="character_monster_1" type="Node2D" unique_id=1394058482 node_paths=PackedStringArray("animation_tree", "pivot")]
+[node name="character_npc_monster_1" type="Node2D" unique_id=1394058482 node_paths=PackedStringArray("animation_tree", "pivot")]
 script = ExtResource("1_2hx55")
 character_resource = ExtResource("2_7fhoc")
 animation_tree = NodePath("AnimationTree")

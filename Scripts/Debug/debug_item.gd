@@ -10,7 +10,7 @@ func Interaction():
 	singleton.game_system.Dialogue_Enter_and_Open()
 	#-------------------------------------------------------------------------------
 	var _text: String = (tr("dynamic_text_test")).format({
-		actor = singleton.game_system.Get_Tr_Character_Name(singleton.game_system.ally_fighter_party[0].character_resource),
+		actor = singleton.game_system.Get_Tr_Character_Name(singleton.game_system.ally_fighter_party[0].character_node.character_resource),
 		objeto = tr("text_consumable_items"),
 		mapa = root_room.name
 	})

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bagnnf7kjk1qy"]
+
+[ext_resource type="Script" uid="uid://cll6ilrja3wgu" path="res://Scripts/Prefabs/character_node.gd" id="1_hloca"]
+[ext_resource type="Resource" uid="uid://d2ajfdau30qjq" path="res://Resources/Characters/character_monster_3.tres" id="2_hloca"]
+[ext_resource type="Texture2D" uid="uid://ok0glfhgsd3e" path="res://Assets/rpg_maker_mv/img/characters/Monster_3.png" id="3_qtd3q"]
+[ext_resource type="AnimationLibrary" uid="uid://r3f3d7dp0g40" path="res://Animation Players/character_0_animation_player.res" id="4_wdmiy"]
+[ext_resource type="AnimationNodeBlendTree" uid="uid://ctq50mofvnv8d" path="res://Animation Trees/character_0_animation_tree.tres" id="5_hwaht"]
+
+[node name="character_npc_monster_3" type="Node2D" unique_id=1059823962 node_paths=PackedStringArray("animation_tree", "pivot")]
+script = ExtResource("1_hloca")
+character_resource = ExtResource("2_hloca")
+animation_tree = NodePath("AnimationTree")
+pivot = NodePath("pivot")
+
+[node name="pivot" type="Node2D" parent="." unique_id=1879387296]
+
+[node name="Sprite2D" type="Sprite2D" parent="pivot" unique_id=992378041]
+texture = ExtResource("3_qtd3q")
+offset = Vector2(0, -24)
+hframes = 3
+vframes = 5
+frame = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=704707516]
+libraries/ = ExtResource("4_wdmiy")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=96181430]
+tree_root = ExtResource("5_hwaht")
+anim_player = NodePath("../AnimationPlayer")
+parameters/base_StateMachine/Idle/blend_position = Vector2(0, 0)
+parameters/base_StateMachine/Idle/observer = null
+parameters/base_StateMachine/Run/blend_position = Vector2(0, 0)
+parameters/base_StateMachine/Run/observer = null
+parameters/base_StateMachine/Walk/blend_position = Vector2(0, 0)
+parameters/base_StateMachine/Walk/observer = null

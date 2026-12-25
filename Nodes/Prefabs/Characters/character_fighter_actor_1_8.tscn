@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://p7w1lv4e8vhb"]
+
+[ext_resource type="Script" uid="uid://cll6ilrja3wgu" path="res://Scripts/Prefabs/character_node.gd" id="1_dk7i0"]
+[ext_resource type="Resource" uid="uid://bocdvkjkfumg7" path="res://Resources/Characters/character_actor1_8.tres" id="2_vm4wa"]
+[ext_resource type="Texture2D" uid="uid://bqxl5ee2d1m78" path="res://Assets/rpg_maker_mv/img/sv_actors/Actor1_8.png" id="3_0o8b4"]
+[ext_resource type="Texture2D" uid="uid://djbkeitsvqbwi" path="res://Assets/rpg_maker_mv/img/system/Weapons1.png" id="4_x42s4"]
+[ext_resource type="Texture2D" uid="uid://cbghq67k7wvat" path="res://Assets/rpg_maker_mv/img/animations/Recovery5.png" id="5_ruk8k"]
+[ext_resource type="AnimationLibrary" uid="uid://bcbebcim4avkv" path="res://Animation Players/actor_animation_player.res" id="6_j4122"]
+[ext_resource type="AnimationNodeBlendTree" uid="uid://cxbe8urskrxd5" path="res://Animation Trees/actor_animation_tree.tres" id="7_30gq8"]
+
+[node name="character_fighter_actor1_8" type="Node2D" unique_id=920071171 node_paths=PackedStringArray("animation_tree", "pivot")]
+script = ExtResource("1_dk7i0")
+character_resource = ExtResource("2_vm4wa")
+animation_tree = NodePath("AnimationTree")
+pivot = NodePath("pivot")
+
+[node name="pivot" type="Node2D" parent="." unique_id=942303643]
+
+[node name="scalable" type="Node2D" parent="pivot" unique_id=1873006390]
+scale = Vector2(0.8, 0.8)
+
+[node name="actor" type="Sprite2D" parent="pivot/scalable" unique_id=929108247]
+texture = ExtResource("3_0o8b4")
+offset = Vector2(0, -32)
+flip_h = true
+hframes = 9
+vframes = 6
+
+[node name="weapon" type="Sprite2D" parent="pivot/scalable" unique_id=798611944]
+visible = false
+position = Vector2(20, -29.999998)
+texture = ExtResource("4_x42s4")
+flip_h = true
+hframes = 6
+vframes = 6
+
+[node name="heal" type="Sprite2D" parent="pivot/scalable" unique_id=1164774372]
+visible = false
+self_modulate = Color(0, 1, 0, 1)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("5_ruk8k")
+offset = Vector2(0, -39.999996)
+hframes = 5
+vframes = 6
+frame = 10
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1236522059]
+libraries/ = ExtResource("6_j4122")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=108974973]
+tree_root = ExtResource("7_30gq8")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Heal_OneShot/active = false
+parameters/Heal_OneShot/internal_active = false
+parameters/Heal_OneShot/request = 0
+parameters/Heal_OneShot/observer = null

@@ -1,14 +1,10 @@
 extends Node2D
 class_name Fighter_Node
 #-------------------------------------------------------------------------------
-@export var character_resource: Character_Resource
+@export var character_node: Character_Node
 var fighter_ui: Fighter_UI
 @export var fighter_serializable: Fighter_Serializable
 var fighter_serializable_in_battle: Fighter_Serializable
-#-------------------------------------------------------------------------------
-@export var animation_tree: AnimationTree
-@export var pivot: Node2D
-@export var actor_sprite: Sprite2D
 #-------------------------------------------------------------------------------
 # This is used for skills to infor who are ally and who are enemies
 var action_serializable: Action_Serializable

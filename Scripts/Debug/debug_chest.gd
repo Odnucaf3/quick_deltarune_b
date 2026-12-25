@@ -14,7 +14,7 @@ func _ready() -> void:
 	interactable.interactable_by_action = func(): Interaction()
 #-------------------------------------------------------------------------------
 func Set_Chest_Starting_Animation():
-	var key_value: int = Get_Key_Dictionary_Value(self)
+	var key_value: int = singleton.game_system.Get_Key_Dictionary_Value(self)
 	#-------------------------------------------------------------------------------
 	if(key_value == 1):
 		Chest_Animation("Opened")
@@ -26,12 +26,12 @@ func Set_Chest_Starting_Animation():
 	#-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
 func Interaction():
-	var key_value: int = Get_Key_Dictionary_Value(self)
+	var key_value: int = singleton.game_system.Get_Key_Dictionary_Value(self)
 	#-------------------------------------------------------------------------------
 	if(key_value != 1):
 		singleton.game_system.Dialogue_Enter_and_Open()
 		Chest_Open()
-		Set_Key_Dictionary_Value(self, 1)
+		singleton.game_system.Set_Key_Dictionary_Value(self, 1)
 		interactable.collider.disabled = true
 		#-------------------------------------------------------------------------------
 		var _total_size = item_consumable.size() + item_equip.size() + item_key.size() + money
@@ -125,13 +125,4 @@ func Chest_Open():
 #-------------------------------------------------------------------------------
 func Chest_Animation(_s:String):
 	singleton.game_system.AnimationTree_StateMachine_Set(chest_node.animation_tree, "", _s)
-#-------------------------------------------------------------------------------
-func Get_Key_Dictionary_Value(_node:Node) -> int:
-	var _key: String = _node.get_path()
-	var _value: int = singleton.currentSaveData_Json.get(_key, -1)
-	return _value
-#-------------------------------------------------------------------------------
-func Set_Key_Dictionary_Value(_node:Node, _value: int):
-	var _key: String = _node.get_path()
-	singleton.currentSaveData_Json.set(_key, _value)
 #-------------------------------------------------------------------------------

@@ -1,53 +1,19 @@
 [gd_scene format=3 uid="uid://coq254ffrmvdd"]
 
 [ext_resource type="Script" uid="uid://c1wb7ijwddv6c" path="res://Scripts/Prefabs/fighter_node.gd" id="1_qusuq"]
-[ext_resource type="Resource" uid="uid://8ekf6ymleltr" path="res://Resources/Characters/character_monster_1.tres" id="2_4pwq6"]
 [ext_resource type="Resource" uid="uid://bjqm63d3ctcaa" path="res://Resources/Fighters/fighter_0_0.tres" id="3_krjvs"]
 [ext_resource type="Script" uid="uid://cficx40bscg6i" path="res://Scripts/Resources/fighter_serializable.gd" id="4_63hy0"]
+[ext_resource type="PackedScene" uid="uid://b1m8xsol6bs8s" path="res://Nodes/Prefabs/Characters/character_fighter_monster_1.tscn" id="5_bpdyy"]
 [ext_resource type="Script" uid="uid://dgjc1ifai0l5f" path="res://Scripts/Resources/status_serializable.gd" id="5_nhp68"]
-[ext_resource type="Texture2D" uid="uid://fhdo5upeivy" path="res://Assets/rpg_maker_mv/img/sv_enemies/Bat.png" id="6_krjvs"]
-[ext_resource type="Texture2D" uid="uid://cbghq67k7wvat" path="res://Assets/rpg_maker_mv/img/animations/Recovery5.png" id="7_jnkbr"]
-[ext_resource type="AnimationLibrary" uid="uid://c2kbe7x44mru0" path="res://Animation Players/monster_animation_player.res" id="7_x82ga"]
-[ext_resource type="AnimationNodeBlendTree" uid="uid://b74ntx4jwtv4i" path="res://Animation Trees/monster_animation_tree.tres" id="8_4pwq6"]
 
 [sub_resource type="Resource" id="Resource_3em1u"]
 script = ExtResource("4_63hy0")
 fighter_resource = ExtResource("3_krjvs")
 metadata/_custom_type_script = "uid://cficx40bscg6i"
 
-[node name="fighter_monster_1" type="Node2D" unique_id=1711747710 node_paths=PackedStringArray("animation_tree", "pivot", "actor_sprite")]
+[node name="fighter_monster_1" type="Node2D" unique_id=1711747710 node_paths=PackedStringArray("character_node")]
 script = ExtResource("1_qusuq")
-character_resource = ExtResource("2_4pwq6")
+character_node = NodePath("character_fighter_monster_1")
 fighter_serializable = SubResource("Resource_3em1u")
-animation_tree = NodePath("AnimationTree")
-pivot = NodePath("pivot")
-actor_sprite = NodePath("pivot/anchor/actor")
 
-[node name="pivot" type="Node2D" parent="." unique_id=478944608]
-
-[node name="anchor" type="Node2D" parent="pivot" unique_id=339655241]
-scale = Vector2(0.5, 0.5)
-
-[node name="actor" type="Sprite2D" parent="pivot/anchor" unique_id=1982685399]
-texture = ExtResource("6_krjvs")
-offset = Vector2(-25, -74.99999)
-
-[node name="heal" type="Sprite2D" parent="pivot/anchor" unique_id=1924488434]
-visible = false
-self_modulate = Color(0, 1, 0, 1)
-texture = ExtResource("7_jnkbr")
-offset = Vector2(0, -96)
-hframes = 5
-vframes = 6
-frame = 10
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=941712500]
-libraries/ = ExtResource("7_x82ga")
-
-[node name="AnimationTree" type="AnimationTree" parent="." unique_id=259010437]
-tree_root = ExtResource("8_4pwq6")
-anim_player = NodePath("../AnimationPlayer")
-parameters/Heal_OneShot/active = false
-parameters/Heal_OneShot/internal_active = false
-parameters/Heal_OneShot/request = 0
-parameters/Heal_OneShot/observer = null
+[node name="character_fighter_monster_1" parent="." unique_id=162783820 instance=ExtResource("5_bpdyy")]

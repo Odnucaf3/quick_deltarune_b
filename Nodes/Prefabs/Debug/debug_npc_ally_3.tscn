@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bsq22guu7ohfn" path="res://Scripts/Prefabs/debug_npc_ally.gd" id="1_6txkx"]
 [ext_resource type="Resource" uid="uid://uy6dxv70r723" path="res://Resources/Fighters/fighter_3_0.tres" id="2_g53vg"]
 [ext_resource type="PackedScene" uid="uid://bjsor4g3goyfi" path="res://Nodes/Prefabs/Fighters/fighter_actor2_7.tscn" id="3_entbe"]
-[ext_resource type="PackedScene" uid="uid://bfqheulypgfmg" path="res://Nodes/Prefabs/Characters/character_actor2_7.tscn" id="4_ms878"]
+[ext_resource type="PackedScene" uid="uid://bfqheulypgfmg" path="res://Nodes/Prefabs/Characters/character_npc_actor2_7.tscn" id="4_ms878"]
 [ext_resource type="Script" uid="uid://owqve1pkfu5l" path="res://Scripts/interactable_script.gd" id="5_0ap4k"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lcbh6"]

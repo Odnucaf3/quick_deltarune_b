@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://diq3sgx0bcxot"]
 
 [ext_resource type="Script" uid="uid://b8qfgtifb8gaq" path="res://Scripts/Prefabs/debug_merchant.gd" id="1_y2xyx"]
-[ext_resource type="PackedScene" uid="uid://dww54cprv41qi" path="res://Nodes/Prefabs/Characters/character_actor1_4.tscn" id="2_y2xyx"]
+[ext_resource type="PackedScene" uid="uid://dww54cprv41qi" path="res://Nodes/Prefabs/Characters/character_npc_actor1_4.tscn" id="2_y2xyx"]
 [ext_resource type="Script" uid="uid://owqve1pkfu5l" path="res://Scripts/interactable_script.gd" id="3_gnyw8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5t6d6"]

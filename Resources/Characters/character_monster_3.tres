@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Character_Resource" format=3 uid="uid://d2ajfdau30qjq"]
+
+[ext_resource type="Texture2D" uid="uid://duslrti7ry0ss" path="res://Assets/rpg_maker_mv/img/faces/Monster_3.png" id="1_ybhs1"]
+[ext_resource type="Script" uid="uid://bhx63qkff2khj" path="res://Scripts/Resources/character_resource.gd" id="2_3rcvo"]
+[ext_resource type="AudioStream" uid="uid://dbvp7708tegam" path="res://Assets/ralsei-talk.mp3" id="3_jp0s2"]
+
+[resource]
+script = ExtResource("2_3rcvo")
+face = ExtResource("1_ybhs1")
+voice = ExtResource("3_jp0s2")
+metadata/_custom_type_script = "uid://bhx63qkff2khj"

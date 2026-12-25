@@ -25,7 +25,7 @@ save_menu_scroll_container = NodePath("CanvasLayer/save_menu/VBoxContainer/Panel
 save_menu_content = NodePath("CanvasLayer/save_menu/VBoxContainer/PanelContainer/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer")
 save_button_prefab = ExtResource("4_cghyu")
 load_0_menu = NodePath("CanvasLayer/load_0_menu")
-load_0_menu_save_label = NodePath("CanvasLayer/load_0_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/Label")
+load_0_menu_save_label = NodePath("CanvasLayer/load_0_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer/Control/MarginContainer/Label")
 load_0_menu_save_face_texture_array = [NodePath("CanvasLayer/load_0_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer/TextureRect"), NodePath("CanvasLayer/load_0_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer/TextureRect2"), NodePath("CanvasLayer/load_0_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer/TextureRect3"), NodePath("CanvasLayer/load_0_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer/TextureRect4")]
 load_0_menu_save_level_label_array = [NodePath("CanvasLayer/load_0_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer/TextureRect/Label"), NodePath("CanvasLayer/load_0_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer/TextureRect2/Label"), NodePath("CanvasLayer/load_0_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer/TextureRect3/Label"), NodePath("CanvasLayer/load_0_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer/TextureRect4/Label")]
 load_1_menu = NodePath("CanvasLayer/load_0_menu/MarginContainer/VBoxContainer/load_1_menu")
@@ -217,15 +217,23 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/load_0_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2034258434]
+[node name="Control" type="Control" parent="CanvasLayer/load_0_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=696984592]
 layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/load_0_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer/Control" unique_id=2034258434]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 214.0
+grow_vertical = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="Label" type="Label" parent="CanvasLayer/load_0_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer" unique_id=1152445632]
+[node name="Label" type="Label" parent="CanvasLayer/load_0_menu/MarginContainer/VBoxContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer/Control/MarginContainer" unique_id=1152445632]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1

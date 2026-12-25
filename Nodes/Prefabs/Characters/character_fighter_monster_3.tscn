@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://ck2enfeecs0yc"]
+
+[ext_resource type="Script" uid="uid://cll6ilrja3wgu" path="res://Scripts/Prefabs/character_node.gd" id="1_6m6c7"]
+[ext_resource type="Resource" uid="uid://d2ajfdau30qjq" path="res://Resources/Characters/character_monster_3.tres" id="2_6m6c7"]
+[ext_resource type="Texture2D" uid="uid://diahmet7vqh8h" path="res://Assets/rpg_maker_mv/img/sv_enemies/Orc.png" id="3_h2bu4"]
+[ext_resource type="Texture2D" uid="uid://cbghq67k7wvat" path="res://Assets/rpg_maker_mv/img/animations/Recovery5.png" id="4_725e1"]
+[ext_resource type="AnimationLibrary" uid="uid://c2kbe7x44mru0" path="res://Animation Players/monster_animation_player.res" id="5_6ubyh"]
+[ext_resource type="AnimationNodeBlendTree" uid="uid://b74ntx4jwtv4i" path="res://Animation Trees/monster_animation_tree.tres" id="6_2xm7i"]
+
+[node name="character_fighter_monster_3" type="Node2D" unique_id=2108875452 node_paths=PackedStringArray("animation_tree", "pivot")]
+script = ExtResource("1_6m6c7")
+character_resource = ExtResource("2_6m6c7")
+animation_tree = NodePath("AnimationTree")
+pivot = NodePath("pivot")
+
+[node name="pivot" type="Node2D" parent="." unique_id=968096410]
+
+[node name="scalable" type="Node2D" parent="pivot" unique_id=1860328854]
+scale = Vector2(0.5, 0.5)
+
+[node name="actor" type="Sprite2D" parent="pivot/scalable" unique_id=1469783068]
+texture = ExtResource("3_h2bu4")
+offset = Vector2(-8, -137)
+
+[node name="heal" type="Sprite2D" parent="pivot/scalable" unique_id=730806889]
+visible = false
+self_modulate = Color(0, 1, 0, 1)
+scale = Vector2(2, 2)
+texture = ExtResource("4_725e1")
+offset = Vector2(0, -63.999996)
+hframes = 5
+vframes = 6
+frame = 10
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=189540200]
+libraries/ = ExtResource("5_6ubyh")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1782953993]
+tree_root = ExtResource("6_2xm7i")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Heal_OneShot/active = false
+parameters/Heal_OneShot/internal_active = false
+parameters/Heal_OneShot/request = 0
+parameters/Heal_OneShot/observer = null

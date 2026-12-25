@@ -99,7 +99,8 @@ states/Heal/position = Vector2(446, 100)
 transitions = ["Heal", "End", SubResource("AnimationNodeStateMachineTransition_w76vj")]
 
 [resource]
-graph_offset = Vector2(-551.1841, 89.78445)
+graph_offset = Vector2(-269.56024, -45.12127)
+nodes/output/position = Vector2(480, 140)
 nodes/base_StateMachine/node = SubResource("AnimationNodeStateMachine_gfpqv")
 nodes/base_StateMachine/position = Vector2(-240, 60)
 nodes/Heal_OneShot/node = SubResource("AnimationNodeOneShot_r58hj")
